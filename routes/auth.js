@@ -54,7 +54,7 @@ router.post('/login', (req, res) => {
     }
 
     const token = generateToken(user);
-    res.json({ success: true, message: 'ورود موفق', data: { token, user: { id: user.id, name: user.name, phone: user.phone } } });
+    res.json({ success: true, message: 'ورود موفق', data: { token, user: { id: user.id, name: user.name, phone: user.phone, role: user.role } } });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
