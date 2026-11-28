@@ -1,6 +1,6 @@
 [build]
   publish = "public"
-  command = "npm install && node scripts/build-netlify.js"
+  command = "npm ci --ignore-scripts --no-audit --no-fund && node scripts/build-netlify.js"
 
 [build.environment]
   NODE_VERSION = "24"
