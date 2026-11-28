@@ -226,6 +226,10 @@
       
       if (d.success) {
         localStorage.setItem('farhan_auth', JSON.stringify({ name: d.data.user.name, phone: d.data.user.phone, role: d.data.user.role }));
+        localStorage.setItem('fp_token', d.data.token);
+        if (d.data.user.role === 'admin') {
+          localStorage.setItem('admin_token', d.data.token);
+        }
         if (document.getElementById('rememberMe').checked) {
           localStorage.setItem('fp_remember', phone);
         }

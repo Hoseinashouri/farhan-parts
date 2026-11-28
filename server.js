@@ -200,6 +200,11 @@ function ensureAdmin() {
 }
 if (!IS_NETLIFY) ensureAdmin();
 
+// Blog preview placeholder (no published posts yet)
+app.get('/api/blog/posts', (req, res) => {
+  res.json({ success: true, data: [] });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ success: true, status: 'ok', timestamp: new Date().toISOString(), uptime: process.uptime() });

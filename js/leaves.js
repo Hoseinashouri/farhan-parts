@@ -5,7 +5,11 @@
   const canvas = document.createElement('canvas');
   canvas.id = 'leaves-canvas';
   canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;opacity:0.7';
-  document.body.appendChild(canvas);
+  if (document.body) {
+    document.body.appendChild(canvas);
+  } else {
+    document.addEventListener('DOMContentLoaded', () => document.body.appendChild(canvas), { once: true });
+  }
   
   const ctx = canvas.getContext('2d');
   let W, H;

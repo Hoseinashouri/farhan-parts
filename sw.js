@@ -1,14 +1,13 @@
-﻿const CACHE_NAME = 'farhan-parts-v11';
+﻿const CACHE_NAME = 'farhan-parts-v12';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/shop-full.html',
-  '/product.html',
+  '/product.html?id=FP-001',
   '/about.html',
   '/contact.html',
   '/blog.html',
   '/checkout.html',
-  '/404.html',
   '/payment-gateway.html',
   '/faq.html',
   '/login.html',
@@ -27,7 +26,7 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.allSettled(STATIC_ASSETS.map(url => cache.add(url)))));
   self.skipWaiting();
 });
 
