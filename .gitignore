@@ -5,3 +5,6 @@ netlify/server/public/
 *.log
 admin_token.txt
 deploy-farhanparts.zip
+
+# Local Netlify folder
+.netlify

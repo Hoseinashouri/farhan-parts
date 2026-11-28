@@ -291,17 +291,17 @@ function renderGenericPage(html, filePath, query) {
   const key = path.basename(filePath);
   const meta = names[key];
   const canonical = key === 'index.html' ? '/' : '/' + key;
-  const private = ['checkout.html', 'login.html', 'account.html', 'wishlist.html', 'payment-gateway.html', '404.html'].includes(key);
+  const isPrivate = ['checkout.html', 'login.html', 'account.html', 'wishlist.html', 'payment-gateway.html', '404.html'].includes(key);
   if (meta) {
     html = setTitle(html, meta[1]);
     html = setDescription(html, meta[2]);
   }
   html = injectHead(html, {
     canonical,
-    robots: private ? 'noindex, follow' : 'index, follow',
+    robots: isPrivate ? 'noindex, follow' : 'index, follow',
     jsonLd: key === 'blog.html' ? [globalJsonLd(), articleJsonLd(), contentArticleJsonLd()] : [globalJsonLd()]
   });
-  return { html, private };
+  return { html, private: isPrivate };
 }
 
 function sitemapXml(products) {
