@@ -6,14 +6,13 @@ import cors from 'cors';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
-import sharp from 'sharp';
 import { initDB, flushDB } from '../../models/db.js';
 import app from '../../server.js';
 
 // Keep runtime dependencies visible to Netlify's server bundler. The app itself
 // loads them with CommonJS require(), which the ESM bundle tracer cannot see.
 globalThis.__farhanPartsDeps = {
-  getStore, express, cookieParser, cors, jwt, bcrypt, multer, sharp
+  getStore, express, cookieParser, cors, jwt, bcrypt, multer
 };
 
 // Load persisted store data from Netlify Blobs before the app accepts traffic.
