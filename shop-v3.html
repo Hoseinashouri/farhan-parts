@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: #0f0f0f; 
+      color: #fff; 
+      font-family: Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 3px solid #e8590c;
+    }
+    .logo {
+      font-size: 42px;
+      font-weight: bold;
+      color: #e8590c;
+    }
+    .subtitle {
+      color: #888;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #e8590c;
+      border-color: #e8590c;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    
+    .product-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 1px solid #2a2a2a;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(232,89,12,0.25);
+      border-color: #e8590c;
+    }
+    
+    .product-image {
+      height: 240px;
+      background: #0f0f0f;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.08);
+    }
+    .discount-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #e53e3e;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    
+    .product-body {
+      padding: 18px;
+    }
+    .product-brand {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .product-name {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+      height: 45px;
+      overflow: hidden;
+    }
+    
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #2a2a2a;
+    }
+    .price-current {
+      color: #e8590c;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .add-to-cart-btn {
+      background: #e8590c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .add-to-cart-btn:hover {
+      background: #d14d0a;
+      transform: scale(1.05);
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 80px;
+      color: #666;
+      font-size: 18px;
+    }
+    .loading::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 40px;
+      border: 3px solid #333;
+      border-top-color: #e8590c;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    .result-info {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      padding: 20px;
+      border-top: 1px solid #2a2a2a;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">FARHAN PART</div>
+    <div class="subtitle">فروشگاه تخصصی لوازم یدکی خودرو</div>
+  </div>
+
+  <div class="container">
+    <div class="filters" id="categoryFilters">
+      <button class="filter-btn active" onclick="filterByCategory('all')">همه محصولات</button>
+      <button class="filter-btn" onclick="filterByCategory('brakes')">ترمز</button>
+      <button class="filter-btn" onclick="filterByCategory('suspension')">جلوبندی</button>
+      <button class="filter-btn" onclick="filterByCategory('engine')">موتوری</button>
+      <button class="filter-btn" onclick="filterByCategory('consumable')">مصرفی</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <div class="loading">در حال بارگذاری...</div>
+    </div>
+
+    <div class="result-info" id="resultInfo"></div>
+  </div>
+
+  <script>
+    let allProducts = [];
+    
+    async function loadShop() {
+      try {
+        const response = await fetch('http://localhost:3000/api/products');
+        
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        
+        const json = await response.json();
+        
+        if (json.success && json.data && json.data.length > 0) {
+          allProducts = json.data;
+          renderProducts(allProducts);
+        } else {
+          document.getElementById('productsGrid').innerHTML = 
+            '<div class="loading" style="color:#e53e3e;">محصولی یافت نشد</div>';
+        }
+      } catch (error) {
+        console.error('Load error:', error);
+        document.getElementById('productsGrid').innerHTML = 
+          '<div class="loading" style="color:#e53e3e;">خطا در بارگذاری: ' + error.message + '</div>';
+      }
+    }
+    
+    function formatPrice(price) {
+      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' تومان';
+    }
+    
+    function renderProducts(products) {
+      const grid = document.getElementById('productsGrid');
+      
+      if (!products || products.length === 0) {
+        grid.innerHTML = '<div class="loading">محصولی یافت نشد</div>';
+        document.getElementById('resultInfo').textContent = '';
+        return;
+      }
+      
+      grid.innerHTML = products.map(product => {
+        const priceStr = formatPrice(product.price);
+        const originalPrice = product.originalPrice ? formatPrice(product.originalPrice) : null;
+        const discountBadge = product.discount > 0 
+          ? '<span class="discount-badge">' + product.discount + '% تخفیف</span>' 
+          : '';
+        
+        // Build image URL
+        let imgSrc = '';
+        if (product.image) {
+          imgSrc = '/uploads/' + product.image.split('/').pop();
+        }
+        
+        const imgHtml = imgSrc 
+          ? '<img src="' + imgSrc + '" alt="' + escapeHtml(product.name) + '" onerror="this.parentElement.innerHTML=\'<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#666;font-size:14px\\'>تصویر موجود نیست</div>\'">'
+          : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#666;">بدون تصویر</div>';
+        
+        return '<article class="product-card">' +
+          discountBadge +
+          '<div class="product-image">' + imgHtml + '</div>' +
+          '<div class="product-body">' +
+            '<div class="product-brand">' + escapeHtml(product.brand || 'بدون برند') + '</div>' +
+            '<h3 class="product-name">' + escapeHtml(product.name) + '</h3>' +
+            '<div class="product-footer">' +
+              '<div>' +
+                '<span class="price-current">' + priceStr + '</span>' +
+                (originalPrice ? '<span style="text-decoration:line-through;color:#666;font-size:12px;margin-right:8px">' + originalPrice + '</span>' : '') +
+              '</div>' +
+              '<button class="add-to-cart-btn" onclick="addToCart(\'\' + product.id + \'', \'\'' + escapeHtml(product.name) + '\')">'+
+                '🛒 خرید' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      
+      document.getElementById('resultInfo').textContent = 'نمایش ' + products.length + ' محصول';
+    }
+    
+    function filterByCategory(catId) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Filter
+      const filtered = catId === 'all' 
+        ? allProducts 
+        : allProducts.filter(p => p.category === catId);
+      
+      renderProducts(filtered);
+    }
+    
+    function addToCart(productId, productName) {
+      // Simple cart addition
+      let cart = JSON.parse(localStorage.getItem('farhan_cart') || '{}');
+      
+      if (cart[productId]) {
+        cart[productId].qty++;
+      } else {
+        cart[productId] = { name: productName, qty: 1 };
+      }
+      
+      localStorage.setItem('farhan_cart', JSON.stringify(cart));
+      
+      // Button feedback
+      const btn = event.target;
+      const original = btn.textContent;
+      btn.textContent = '✓ اضافه شد';
+      btn.style.background = '#48bb78';
+      
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+      }, 1500);
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // Start loading
+    loadShop();
+  </script>
+</body>
+</html>

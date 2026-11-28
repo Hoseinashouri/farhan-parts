@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیگیری سفارش | فرهان پارت</title>
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <style>
+    .track-box { max-width:600px; margin:60px auto; }
+    .track-result { display:none; margin-top:32px; }
+    .track-step { display:flex; gap:16px; margin-bottom:0; position:relative; }
+    .track-step::before { content:''; position:absolute; right:17px; top:38px; bottom:-20px; width:2px; background:var(--border-color); }
+    .track-step:last-child::before { display:none; }
+    .track-dot { width:36px; height:36px; border-radius:50%; background:var(--bg-elevated); border:2px solid var(--border-color); display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;z-index:1;transition:all 0.3s; }
+    .track-step.done .track-dot { background:var(--success);border-color:var(--success); }
+    .track-step.active .track-dot { background:var(--accent-primary);border-color:var(--accent-primary);animation:pulse 1.5s infinite; }
+    @keyframes pulse {0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0.5)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
+    .track-info { padding-top:6px; }
+    .track-title { font-size:14px;font-weight:700; }
+    .track-date { font-size:12px;color:var(--text-muted);margin-top:2px; }
+    .order-items-list { background:var(--bg-card);border-radius:var(--radius-lg);border:1px solid var(--border-color);overflow:hidden;margin-top:16px; }
+    .oi-row { display:flex;justify-content:space-between;padding:10px 16px;font-size:13px;border-bottom:1px solid var(--border-color); }
+    .oi-row:last-child { border:none; }
+    .oi-row.total { background:var(--bg-elevated);font-weight:700; }
+  </style>
+</head>
+<body>
+
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+      <div class="header-actions">
+        <button class="header-btn" id="loginBtn">👤</button>
+        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link">خانه</a></li>
+      <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+      <li class="nav-item">
+        <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+        <div class="mega-menu">
+          <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+          <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+          <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+          <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+          <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+          <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+        </div>
+      </li>
+      <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+      <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+      <li><a href="blog.html" class="nav-link">مجله</a></li>
+      <li><a href="contact.html" class="nav-link">تماس</a></li>
+    </ul>  </nav>
+
+<main style="padding:40px 0">
+  <div class="container">
+    <div class="track-box">
+      <nav class="breadcrumb" style="margin-bottom:20px"><a href="index.html">خانه</a><span class="sep">/</span><span class="current">پیگیری سفارش</span></nav>
+      <h1 style="font-size:22px;font-weight:900;margin-bottom:8px">📦 پیگیری سفارش</h1>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:24px">کد سفارش و شماره موبایل خود را وارد کنید</p>
+      
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:28px">
+        <div style="display:flex;gap:12px;margin-bottom:16px">
+          <div style="flex:1">
+            <label class="field-label" style="margin-bottom:6px">کد سفارش</label>
+            <input class="field-input" id="trackOrderId" placeholder="مثلاً FP-24051" maxlength="12" style="width:100%">
+          </div>
+          <div style="flex:1">
+            <label class="field-label" style="margin-bottom:6px">شماره موبایل</label>
+            <input class="field-input" id="trackPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" style="width:100%">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="trackOrder()">🔍 جستجو</button>
+      </div>
+      
+      <div class="track-result" id="trackResult">
+        <div id="trackError" style="display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--danger);padding:16px;border-radius:var(--radius-lg);margin-top:16px;text-align:center"></div>
+        <div id="trackSuccess" style="display:none">
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);overflow:hidden">
+            <div style="padding:20px;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+              <div>
+                <div style="font-size:16px;font-weight:900" id="tOrderId"></div>
+                <div style="font-size:12px;color:var(--text-muted)" id="tDate"></div>
+              </div>
+              <span class="status-badge" id="tStatus"></span>
+            </div>
+            <div style="padding:24px">
+              <div id="tTimeline"></div>
+            </div>
+          </div>
+          <div class="order-items-list" id="tItems" style="margin-top:16px"></div>
+          <div style="text-align:center;margin-top:16px">
+            <button class="btn btn-outline btn-sm" onclick="printInvoice()" style="margin-left:8px">🖨️ چاپ فاکتور</button>
+            <a href="tel:09150770031" class="btn btn-primary btn-sm">📞 تماس با پشتیبانی</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" style="padding:20px 0">
+  <div class="container"><span style="font-size:12px;color:var(--text-muted)">© ۱۴۰۵ فرهان پارت</span></div>
+
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+<script src="js/main.js?v=22"></script>
+<script src="js/cart.js?v=8"></script>
+<script src="js/payment.js?v=1"></script>
+<script>
+function renderTrackedOrder(o) {
+  document.getElementById('trackError').style.display='none';
+  document.getElementById('trackSuccess').style.display='none';
+
+  document.getElementById('tOrderId').textContent='سفارش #' + o.id;
+  document.getElementById('tDate').textContent=new Date(o.created_at).toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});
+
+  const statusMap={pending:[0,0],'processing':[1,1],shipped:[2,2],delivered:[3,3],cancelled:[-1,0],payment_failed:[0,0]};
+  const steps=['ثبت سفارش','پرداخت','ارسال','تحویل'];
+  const curStep=statusMap[o.status]||[0,0];
+
+  const statusEl=document.getElementById('tStatus');
+  const statusNames={pending:'در انتظار پرداخت',processing:'در حال پردازش',shipped:'ارسال شده',delivered:'تحویل شده',cancelled:'لغو شده',payment_failed:'پرداخت ناموفق'};
+  const statusColors={pending:'status-pending',processing:'status-processing',shipped:'',delivered:'status-delivered',cancelled:''};
+  statusEl.className='status-badge '+(statusColors[o.status]||'');
+  statusEl.textContent=statusNames[o.status]||o.status;
+
+  document.getElementById('tTimeline').innerHTML=steps.map((s,i)=>{
+    const done=i<curStep[0];const act=i===curStep[1];
+    return `<div class="track-step ${done?'done':''} ${act?'active':''}">
+      <div class="track-dot">${done?'✓':act?s:'○'}</div>
+      <div class="track-info"><div class="track-title">${s}</div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('tItems').innerHTML=(o.items||[]).map(it=>`
+    <div class="oi-row"><span>${it.name} × ${it.quantity}</span><span>${(it.price*it.quantity).toLocaleString()} تومان</span></div>
+  `).join('')+`<div class="oi-row total"><span>مبلغ کل</span><span>${o.total.toLocaleString()} تومان</span></div>`;
+
+  document.getElementById('trackSuccess').style.display='';
+}
+
+async function trackOrder() {
+  const orderId = document.getElementById('trackOrderId').value.trim();
+  const phone = document.getElementById('trackPhone').value.trim();
+  if(!orderId||!phone){alert('لطفاً هر دو فیلد را پر کنید');return;}
+
+  // Simulation orders live in localStorage; server orders live in data/db.json.
+  const localOrder = window.FPPay ? FPPay.getOrder(orderId) : null;
+  if (localOrder && (!localOrder.user_phone || localOrder.user_phone === phone)) {
+    renderTrackedOrder(localOrder);
+    return;
+  }
+
+  const r = await fetch('/api/orders/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_id:orderId,phone})});
+  const d = await r.json();
+
+  if(!d.success){
+    document.getElementById('trackError').textContent=d.message||'سفارشی با این مشخصات یافت نشد';
+    document.getElementById('trackError').style.display='';
+    document.getElementById('trackSuccess').style.display='none';
+    return;
+  }
+  renderTrackedOrder(d.data || d.order);
+}
+
+function printInvoice() { window.print(); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const preset = new URLSearchParams(location.search).get('order_id');
+  if (preset) document.getElementById('trackOrderId').value = preset;
+});
+</script>
+</body>
+</html>

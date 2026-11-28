@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت | فرهان پارت</title>
+  <link rel="stylesheet" href="../css/main.css?v=10">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="../js/numbers.js?v=1"></script>
+  <style>
+    body { display: flex; min-height: 100vh; background: #f1f5f9; }
+    .admin-sidebar { width: 270px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); padding: 0; position: fixed; right: 0; top: 0; bottom: 0; overflow-y: auto; z-index: 50; box-shadow: -4px 0 20px rgba(0,0,0,0.15); }
+    .sidebar-header { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .sidebar-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .sidebar-logo-icon { width: 44px; height: 44px; background: linear-gradient(135deg, #f97316, #ef4444); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: white; }
+    .sidebar-logo-text { color: white; }
+    .sidebar-logo-text h2 { font-size: 16px; font-weight: 800; margin: 0; }
+    .sidebar-logo-text span { font-size: 10px; opacity: 0.5; display: block; }
+    
+    .sidebar-nav { padding: 16px 12px; }
+    .nav-section-title { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3); padding: 12px 12px 6px; text-transform: uppercase; letter-spacing: 1px; }
+    .admin-nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.2s; margin-bottom: 2px; user-select: none; }
+    .admin-nav-item:hover { background: rgba(255,255,255,0.08); color: white; transform: translateX(-4px); }
+    .admin-nav-item.active { background: linear-gradient(135deg, rgba(249,115,22,0.3), rgba(239,68,68,0.2)); color: #fb923c; border: 1px solid rgba(249,115,22,0.2); }
+    .admin-nav-item.dragging { opacity: 0.5; transform: scale(0.98); }
+    .nav-badge { background: var(--danger); color: white; font-size: 11px; padding: 2px 8px; border-radius: var(--radius-full); margin-right: auto; }
+    
+    .admin-main { flex: 1; margin-right: 270px; padding: 30px; overflow-y: auto; }
+    
+    /* Cards */
+    .stat-card { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; transition: all 0.3s; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .stat-value { font-size: 36px; font-weight: 900; background: linear-gradient(135deg, #ea580c, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: #64748b; font-weight: 600; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    
+    /* Tables */
+    .data-table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .data-table th { background: linear-gradient(135deg, #fef3c7, #fff7ed); padding: 14px 16px; text-align: right; font-size: 12px; font-weight: 800; color: #92400e; border-bottom: 2px solid #fed7aa; }
+    .data-table td { padding: 14px 16px; border-top: 1px solid #f1f5f9; font-size: 13px; color: #334155; }
+    .data-table tr:hover td { background: #fffbeb; }
+    
+    /* Badges */
+    .badge { padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .badge-success { background: #dcfce7; color: #16a34a; }
+    .badge-warning { background: #fef3c7; color: #d97706; }
+    .badge-danger { background: #fee2e2; color: #dc2626; }
+    .badge-info { background: #dbeafe; color: #2563eb; }
+    
+    /* Admin Header */
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .hidden { display: none !important; }
+    
+    /* Modals */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+    .modal-overlay.active { display: flex; }
+    .admin-modal { background: white; border-radius: 24px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: modalIn 0.3s ease; }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .admin-modal-header { padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .admin-modal-header h3 { font-size: 18px; font-weight: 800; }
+    .admin-modal-body { padding: 24px; }
+    
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 20px; border-radius: 12px; font-size: 13px; font-weight: 700; transition: all 0.2s; border: 2px solid transparent; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #ea580c, #ef4444); color: white; box-shadow: 0 4px 12px rgba(234,88,12,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(234,88,12,0.4); }
+    .btn-outline { background: white; border-color: #e2e8f0; color: #475569; }
+    .btn-outline:hover { border-color: #ea580c; color: #ea580c; }
+    .btn-sm { padding: 6px 14px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .btn-danger { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+    .btn-danger:hover { background: #dc2626; color: white; }
+    
+    /* Forms */
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .field-input { width: 100%; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; color: #0f172a; font-size: 14px; transition: all 0.2s; outline: none; }
+    .field-input:focus { border-color: #ea580c; background: white; }
+    
+    /* Notification Bell */
+    .notif-bell { position: relative; cursor: pointer; padding: 8px; border-radius: 12px; transition: all 0.2s; }
+    .notif-bell:hover { background: rgba(234,88,12,0.1); }
+    .notif-bell svg { width: 22px; height: 22px; color: #64748b; }
+    .notif-count { position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; background: #ef4444; color: white; border-radius: 50%; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .notif-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-width: 320px; display: none; z-index: 200; overflow: hidden; }
+    .notif-dropdown.show { display: block; animation: slideDown 0.2s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .notif-dropdown-header { padding: 16px; background: linear-gradient(135deg, #fef3c7, #fff7ed); border-bottom: 1px solid #fed7aa; }
+    .notif-dropdown-header h4 { font-size: 14px; font-weight: 800; margin: 0; }
+    .notif-list { max-height: 300px; overflow-y: auto; }
+    .notif-item { padding: 14px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: background 0.2s; }
+    .notif-item:hover { background: #fffbeb; }
+    .notif-item.unread { background: rgba(234,88,12,0.04); }
+    .notif-item-title { font-size: 13px; font-weight: 700; color: #1e293b; }
+    .notif-item-time { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+    
+    /* Drag & Drop Styles */
+    .drag-handle { cursor: grab; color: #94a3b8; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+    .drag-handle:hover { background: #fef3c7; color: #ea580c; }
+    .drag-handle:active { cursor: grabbing; }
+    .nav-draggable { cursor: grab; }
+    .nav-draggable.dragging { opacity: 0.4; transform: scale(0.98); }
+    .nav-draggable.drag-over { border-top: 2px solid #f97316; }
+    
+    /* User Avatar */
+    .user-avatar { width: 36px; height: 36px; background: linear-gradient(135deg, #ea580c, #ef4444); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 14px; }
+    
+    /* Role Selector */
+    .role-selector { display: flex; gap: 8px; }
+    .role-btn { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; border: 2px solid #e2e8f0; background: white; color: #64748b; }
+    .role-btn.active { border-color: #ea580c; background: #fff7ed; color: #ea580c; }
+    .role-btn[data-role="admin"].active { border-color: #7c3aed; background: #f5f3ff; color: #7c3aed; }
+    .role-btn[data-role="editor"].active { border-color: #0ea5e9; background: #eff6ff; color: #0ea5e9; }
+    .role-btn[data-role="viewer"].active { border-color: #10b981; background: #f0fdf4; color: #10b981; }
+    
+    @media(max-width:768px){ .admin-sidebar{width:220px;} .admin-main{margin-right:220px;padding:20px;} .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="admin-sidebar">
+  <div class="sidebar-header">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon">F</div>
+      <div class="sidebar-logo-text">
+        <h2>فرهان پارت</h2>
+        <span>پنل مدیریت پیشرفته</span>
+      </div>
+    </a>
+  </div>
+  <nav class="sidebar-nav" id="sideNav">
+    <div class="nav-section-title">📊 اصلی</div>
+    <div class="admin-nav-item active nav-draggable" data-page="dashboard" draggable="true" onclick="showPage('dashboard')">
+      <span>📊</span> داشبورد
+    </div>
+    <div class="admin-nav-item nav-draggable" data-page="orders" draggable="true" onclick="showPage('orders')">
+      <span>📦</span> سفارش‌ها
+      <span class="nav-badge" id="pendingOrdersBadge">0</span>
+    </div>
+    <div class="admin-nav-item nav-draggable" data-page="products" draggable="true" onclick="showPage('products')">
+      <span>🛒</span> محصولات
+    </div>
+    
+    <div class="nav-section-title">👥 کاربران</div>
+    <div class="admin-nav-item nav-draggable" data-page="users" draggable="true" onclick="showPage('users')">
+      <span>👤</span> مدیریت کاربران
+    </div>
+    
+    <div class="nav-section-title">⚙️ تنظیمات</div>
+    <div class="admin-nav-item nav-draggable" data-page="notifications" draggable="true" onclick="showPage('notifications')">
+      <span>🔔</span> اعلان‌ها
+    </div>
+    <div class="admin-nav-item nav-draggable" data-page="settings" draggable="true" onclick="showPage('settings')">
+      <span>⚙️</span> تنظیمات سایت
+    </div>
+    <div class="admin-nav-item nav-draggable" data-page="import" draggable="true" onclick="openImportModal()">
+      <span>📤</span> وارد کردن محصول
+    </div>
+    
+    <div style="margin-top:24px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08)">
+      <div class="admin-nav-item" onclick="logoutAdmin()" style="color:rgba(239,68,68,0.8)">
+        <span>🚪</span> خروج
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="admin-main">
+  
+  <!-- Top Bar -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;background:white;border-radius:16px;padding:16px 24px;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+    <div>
+      <h1 style="font-size:20px;font-weight:900;color:#0f172a" id="pageTitle">داشبورد</h1>
+      <span style="font-size:12px;color:#94a3b8" id="currentDate"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <!-- Notifications -->
+      <div style="position:relative" id="notifContainer">
+        <div class="notif-bell" onclick="toggleNotifDropdown()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count" id="notifCount" style="display:none">0</span>
+        </div>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-dropdown-header">
+            <h4>🔔 اعلان‌های جدید</h4>
+          </div>
+          <div class="notif-list" id="notifList">
+            <div style="padding:20px;text-align:center;color:#94a3b8;font-size:13px">در حال بارگذاری...</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Admin Profile -->
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="user-avatar" id="adminAvatar">م</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#1e293b" id="adminName">مدیر سیستم</div>
+          <div style="font-size:11px;color:#94a3b8">مدیر کل</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD PAGE ===== -->
+  <div id="page-dashboard">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value" id="stat-products">-</div><div class="stat-label">🛒 محصولات</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-orders">-</div><div class="stat-label">📦 سفارش‌ها</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-revenue">-</div><div class="stat-label">💰 درآمد (تومان)</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-users">-</div><div class="stat-label">👥 کاربران</div></div>
+    </div>
+    
+    <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+      <a href="/api/products/export/csv" class="btn btn-outline" target="_blank">📥 دانلود CSV محصولات</a>
+      <button class="btn btn-primary" onclick="openImportModal()">📤 وارد کردن از فایل</button>
+      <button class="btn btn-outline" onclick="refreshDashboard()">🔄 تازه‌سازی</a>
+    </div>
+    
+    <div style="background:white;border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px">📋 آخرین سفارش‌ها</h2>
+      <table class="data-table">
+        <thead><tr><th>کد</th><th>مشتری</th><th>تلفن</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+        <tbody id="recentOrdersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== ORDERS PAGE ===== -->
+  <div id="page-orders" class="hidden">
+    <div class="admin-header">
+      <h2 style="font-size:20px;font-weight:900">📦 مدیریت سفارش‌ها</h2>
+      <button class="btn btn-outline btn-sm" onclick="loadOrders()">🔄 تازه‌سازی</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>کد</th><th>مشتری</th><th>تلفن</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+      <tbody id="ordersTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== PRODUCTS PAGE ===== -->
+  <div id="page-products" class="hidden">
+    <div class="admin-header">
+      <h2 style="font-size:20px;font-weight:900">🛒 مدیریت محصولات</h2>
+      <button class="btn btn-primary" onclick="openProductModal()">+ محصول جدید</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>کد</th><th>نام محصول</th><th>برند</th><th>قیمت</th><th>تخفیف</th><th>موجودی</th><th>عملیات</th></tr></thead>
+      <tbody id="productsTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== USERS PAGE ===== -->
+  <div id="page-users" class="hidden">
+    <div class="admin-header">
+      <h2 style="font-size:20px;font-weight:900">👥 مدیریت کاربران</h2>
+      <button class="btn btn-outline btn-sm" onclick="loadUsers()">🔄 تازه‌سازی</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>نام</th><th>شماره موبایل</th><th>نقش</th><th>تعداد سفارش</th><th>تاریخ عضویت</th><th>عملیات</th></tr></thead>
+      <tbody id="usersTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== NOTIFICATIONS PAGE ===== -->
+  <div id="page-notifications" class="hidden">
+    <div class="admin-header">
+      <h2 style="font-size:20px;font-weight:900">🔔 تنظیمات اعلان‌ها</h2>
+    </div>
+    <div style="background:white;border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <div class="field-group">
+        <label class="field-label">فعال‌سازی اعلان‌ها</label>
+        <select class="field-input" id="notifEnabled" onchange="saveNotifConfig()">
+          <option value="true">فعال ✅</option>
+          <option value="false">غیرفعال ❌</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">آدرس وب‌هوک (اختیاری — برای ارسال به تلگرام/دیگر سرویس‌ها)</label>
+        <input type="url" class="field-input" id="notifWebhook" placeholder="https://your-webhook-url.com/notify">
+      </div>
+      <button class="btn btn-primary" onclick="saveNotifConfig()">💾 ذخیره تنظیمات</button>
+      <button class="btn btn-outline" onclick="testNotification()" style="margin-right:8px">🧪 تست اعلان</button>
+      
+      <div style="margin-top:24px;padding:16px;background:#fef3c7;border-radius:12px;font-size:13px;line-height:2">
+        <strong>💡 راهنما:</strong><br>
+        • هنگام ثبت سفارش جدید، اعلان در پنل نمایش داده می‌شود<br>
+        • با تنظیم وب‌هوک، اعلان به تلگرام یا سرویس مورد نظر شما ارسال می‌شود<br>
+        • مثال وب‌هوک تلگرام: <code style="background:white;padding:2px 6px;border-radius:4px">https://api.telegram.org/botYOUR_TOKEN/sendMessage</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS PAGE ===== -->
+  <div id="page-settings" class="hidden">
+    <div class="admin-header">
+      <h2 style="font-size:20px;font-weight:900">⚙️ تنظیمات سایت</h2>
+    </div>
+    <div style="background:white;border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06)">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:16px">🎨 تم و ظاهر</h3>
+      <div class="field-group">
+        <label class="field-label">تم پیش‌فرض سایت</label>
+        <select class="field-input" id="defaultTheme">
+          <option value="light">روشن (پیش‌فرض جدید)</option>
+          <option value="dark">تیره</option>
+          <option value="blue">آبی</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 ذخیره</button>
+      
+      <hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0">
+      
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:16px">🖱️ چیدمان منو (Drag & Drop)</h3>
+      <p style="font-size:13px;color:#64748b;margin-bottom:16px">روی آیتم‌ها بکشید و رها کنید تا ترتیب منو تغییر کند.</p>
+      <div id="menuOrderList" style="background:#f8fafc;border-radius:12px;padding:12px"></div>
+      <button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="saveMenuOrder()">💾 ذخیره چیدمان</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== IMPORT MODAL ===== -->
+<div class="modal-overlay" id="importModal">
+  <div class="admin-modal" style="max-width:700px">
+    <div class="admin-modal-header">
+      <h3>📤 وارد کردن محصولات</h3>
+      <button onclick="closeImportModal()" style="color:#94a3b8;font-size:20px">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <div style="background:#fef3c7;border-radius:12px;padding:16px;margin-bottom:16px;font-size:13px;line-height:2;color:#92400e">
+        <strong>📋 راهنمای فرمت:</strong><br>
+        • <strong>CSV:</strong> سطر اول عناوین ستون‌ها (id, name, price, category...)<br>
+        • <strong>JSON:</strong> آرایه‌ای از اشیاء<br>
+        • ستون‌های فارسی هم خودکار تطبیق داده می‌شوند
+      </div>
+      <div class="field-group">
+        <label class="field-label">فرمت فایل</label>
+        <select class="field-input" id="importFormat" onchange="onFormatChange()">
+          <option value="csv">CSV / TSV</option>
+          <option value="json">JSON</option>
+          <option value="sample">نمونه فایل</option>
+        </select>
+      </div>
+      <div class="field-group" id="delimiterGroup">
+        <label class="field-label">جداساز</label>
+        <select class="field-input" id="importDelimiter">
+          <option value=",">وکام (,)</option>
+          <option value=";">نقطه ویرگول (;)</option>
+          <option value="\t">Tab</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">محتوای فایل</label>
+        <textarea id="importData" rows="8" style="width:100%;padding:12px;background:#f8fafc;border:2px solid #e2e8f0;border-radius:12px;color:#0f172a;font-family:monospace;font-size:12px;resize:vertical;direction:ltr;text-align:left" placeholder="داده‌ها را اینجا قرار دهید..."></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="file" id="importFile" accept=".csv,.tsv,.json,.txt" style="display:none" onchange="handleFileUpload(event)">
+        <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📁 انتخاب فایل</button>
+        <button class="btn btn-primary" onclick="submitImport()">🚀 شروع واردات</button>
+        <button class="btn btn-outline" onclick="previewSample()">👁️ نمونه</button>
+      </div>
+      <div id="importResult" style="margin-top:16px;padding:16px;border-radius:12px;display:none;font-size:13px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="productModal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 id="productModalTitle">محصول جدید</h3>
+      <button onclick="closeProductModal()" style="color:#94a3b8;font-size:20px">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="productId">
+        <div class="field-group"><label class="field-label">نام محصول</label><input type="text" class="field-input" id="pName" required></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field-group"><label class="field-label">کد کالا</label><input type="text" class="field-input" id="pSku" required></div>
+          <div class="field-group"><label class="field-label">برند</label><input type="text" class="field-input" id="pBrand"></div>
+        </div>
+        <div class="field-group"><label class="field-label">دسته‌بندی</label><input type="text" class="field-input" id="pCategory" placeholder="مثال: brakes, suspension"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field-group"><label class="field-label">قیمت (تومان)</label><input type="text" class="field-input price-input" id="pPrice" required placeholder="مثال: 16,900,000"></div>
+          <div class="field-group"><label class="field-label">درصد تخفیف</label><input type="number" class="field-input" id="pDiscount" value="0" min="0" max="100"></div>
+        </div>
+        <div class="field-group"><label class="field-label">توضیحات</label><textarea class="field-input" id="pDesc" rows="3" style="resize:vertical"></textarea></div>
+        <div class="checkbox-group" style="margin-bottom:16px"><input type="checkbox" id="pStock" checked><label for="pStock" style="font-size:13px">موجود در انبار</label></div>
+        <button type="submit" class="btn btn-primary btn-block">💾 ذخیره محصول</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ORDER STATUS MODAL ===== -->
+<div class="modal-overlay" id="orderStatusModal">
+  <div class="admin-modal" style="max-width:400px">
+    <div class="admin-modal-header">
+      <h3>تغییر وضعیت سفارش</h3>
+      <button onclick="closeOrderModal()" style="color:#94a3b8;font-size:20px">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <input type="hidden" id="orderStatusId">
+      <div class="field-group"><label class="field-label">وضعیت</label>
+        <select class="field-input" id="orderStatusSelect">
+          <option value="pending">در انتظار پرداخت</option>
+          <option value="processing">در حال پردازش</option>
+          <option value="shipped">ارسال شده</option>
+          <option value="delivered">تحویل شده ✅</option>
+          <option value="cancelled">لغو شده ❌</option>
+        </select>
+      </div>
+      <div class="field-group"><label class="field-label">کد رهگیری</label><input type="text" class="field-input" id="orderTracking" placeholder="اختیاری"></div>
+      <button class="btn btn-primary btn-block" onclick="updateOrderStatus()">ثبت تغییرات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== USER EDIT MODAL ===== -->
+<div class="modal-overlay" id="userEditModal">
+  <div class="admin-modal" style="max-width:450px">
+    <div class="admin-modal-header">
+      <h3>✏️ ویرایش کاربر</h3>
+      <button onclick="closeUserModal()" style="color:#94a3b8;font-size:20px">✕</button>
+    </div>
+    <div class="admin-modal-body">
+      <input type="hidden" id="editUserId">
+      <div style="text-align:center;margin-bottom:20px">
+        <div class="user-avatar" id="editUserAvatar" style="width:60px;height:60px;font-size:24px;margin:0 auto 12px">ع</div>
+        <div id="editUserName" style="font-size:16px;font-weight:800"></div>
+        <div id="editUserPhone" style="font-size:13px;color:#94a3b8"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">سطح دسترسی</label>
+        <div class="role-selector">
+          <button class="role-btn" data-role="customer" onclick="selectRole('customer')">👤 مشتری</button>
+          <button class="role-btn" data-role="viewer" onclick="selectRole('viewer')">👁️ ناظر</button>
+          <button class="role-btn" data-role="editor" onclick="selectRole('editor')">✏️ ویرایشگر</button>
+          <button class="role-btn" data-role="admin" onclick="selectRole('admin')">👑 مدیر</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:20px">
+        <button class="btn btn-primary btn-block" onclick="saveUserRole()">💾 ذخیره</button>
+        <button class="btn btn-danger" onclick="deleteUser()" style="margin-right:auto">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+let currentPage = 'dashboard';
+let usersData = [];
+let currentRole = 'customer';
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Auth check
+  const token = localStorage.getItem('admin_token') || document.cookie.match(/token=([^;]+)/)?.[1];
+  if (!token) { window.location.href = '../login.html'; return; }
+  
+  // Date
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fa-IR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  
+  // Init price inputs
+  document.querySelectorAll('.price-input').forEach(el => applyThousandSeparator(el));
+  
+  // Load data
+  loadDashboard();
+  initDragAndDrop();
+  loadNotifications();
+  loadNotifConfig();
+});
+
+// ===== NAVIGATION =====
+function showPage(page) {
+  currentPage = page;
+  document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page-' + page)?.classList.remove('hidden');
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  
+  const titles = { dashboard:'داشبورد', orders:'سفارش‌ها', products:'محصولات', users:'مدیریت کاربران', notifications:'اعلان‌ها', settings:'تنظیمات' };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+  
+  // Load page data
+  if (page === 'dashboard') loadDashboard();
+  if (page === 'orders') loadOrders();
+  if (page === 'products') loadProducts();
+  if (page === 'users') loadUsers();
+}
+
+// ===== API HELPERS =====
+async function apiFetch(url, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...opts.headers };
+  const token = localStorage.getItem('admin_token') || document.cookie.match(/token=([^;]+)/)?.[1];
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(url, { ...opts, headers });
+  return await res.json();
+}
+
+function getStatusClass(status) {
+  const map = { pending:'badge-warning', processing:'badge-info', shipped:'badge-info', delivered:'badge-success', cancelled:'badge-danger' };
+  return map[status] || 'badge-warning';
+}
+function getStatusText(status) {
+  const map = { pending:'در انتظار', processing:'پردازش', shipped:'ارسال شده', delivered:'تحویل شده', cancelled:'لغو شده' };
+  return map[status] || status;
+}
+
+// ===== DASHBOARD =====
+async function loadDashboard() {
+  const [products, orders, usersRes] = await Promise.all([
+    apiFetch(`${API}/products?limit=100`),
+    apiFetch(`${API}/orders`),
+    apiFetch(`${API}/admin/users`)
+  ]);
+  
+  const totalRevenue = orders.data?.reduce((s,o) => s + (o.total||0), 0) || 0;
+  document.getElementById('stat-products').textContent = toPersianNum(products.data?.length || 0);
+  document.getElementById('stat-orders').textContent = toPersianNum(orders.data?.length || 0);
+  document.getElementById('stat-revenue').textContent = toPersianNum(Math.round(totalRevenue).toLocaleString());
+  document.getElementById('stat-users').textContent = toPersianNum(usersRes.data?.length || 0);
+  
+  // Pending orders badge
+  const pending = orders.data?.filter(o => o.status === 'pending').length || 0;
+  const badge = document.getElementById('pendingOrdersBadge');
+  badge.textContent = toPersianNum(pending);
+  badge.style.display = pending > 0 ? 'flex' : 'none';
+  
+  // Recent orders
+  const tbody = document.getElementById('recentOrdersBody');
+  const recent = (orders.data || []).slice(0, 5);
+  tbody.innerHTML = recent.map(o => `
+    <tr>
+      <td><code style="color:#ea580c;font-weight:700">${o.id}</code></td>
+      <td>${o.user_name || '—'}</td>
+      <td>${o.user_phone || '—'}</td>
+      <td style="color:#ea580c;font-weight:700">${toPersianNum((o.total||0).toLocaleString())}</td>
+      <td><span class="badge ${getStatusClass(o.status)}">${getStatusText(o.status)}</span></td>
+      <td>${new Date(o.created_at).toLocaleDateString('fa-IR')}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8">سفارشی وجود ندارد</td></tr>';
+}
+
+async function refreshDashboard() { loadDashboard(); showToast('🔄 داشبورد تازه‌سازی شد', 'info'); }
+
+// ===== ORDERS =====
+async function loadOrders() {
+  const res = await apiFetch(`${API}/orders`);
+  const tbody = document.getElementById('ordersTableBody');
+  tbody.innerHTML = (res.data || []).map(o => `
+    <tr>
+      <td><code style="color:#ea580c;font-weight:700">${o.id}</code></td>
+      <td>${o.user_name || '—'}</td>
+      <td dir="ltr">${o.user_phone || '—'}</td>
+      <td style="color:#ea580c;font-weight:700">${toPersianNum((o.total||0).toLocaleString())} تومان</td>
+      <td><span class="badge ${getStatusClass(o.status)}">${getStatusText(o.status)}</span></td>
+      <td>${new Date(o.created_at).toLocaleDateString('fa-IR')}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick='openOrderStatus("${o.id}", "${o.status}")'>تنظیم وضعیت</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;color:#94a3b8">سفarishi vojod nadarad</td></tr>';
+}
+
+function openOrderStatus(id, status) {
+  document.getElementById('orderStatusId').value = id;
+  document.getElementById('orderStatusSelect').value = status;
+  document.getElementById('orderStatusModal').classList.add('active');
+}
+function closeOrderModal() { document.getElementById('orderStatusModal').classList.remove('active'); }
+
+async function updateOrderStatus() {
+  const id = document.getElementById('orderStatusId').value;
+  const status = document.getElementById('orderStatusSelect').value;
+  const tracking = document.getElementById('orderTracking').value;
+  await apiFetch(`${API}/orders/${id}/status`, { method: 'PUT', body: JSON.stringify({ status, tracking_code: tracking }) });
+  closeOrderModal();
+  loadOrders();
+  loadDashboard();
+  showToast('✅ وضعیت سفارش بروزرسانی شد', 'success');
+}
+
+// ===== PRODUCTS =====
+async function loadProducts() {
+  const res = await apiFetch(`${API}/products?limit=100`);
+  const tbody = document.getElementById('productsTableBody');
+  tbody.innerHTML = (res.data || []).map(p => `
+    <tr>
+      <td><code style="color:#ea580c">${p.sku || p.id}</code></td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</td>
+      <td>${p.brand || '—'}</td>
+      <td style="color:#ea580c;font-weight:700">${toPersianNum((p.price||0).toLocaleString())}</td>
+      <td>${p.discount ? p.discount + '%' : '—'}</td>
+      <td><span class="badge ${p.stock !== false ? 'badge-success' : 'badge-danger'}">${p.stock !== false ? 'موجود' : 'ناموجود'}</span></td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick='editProduct(${JSON.stringify(p).replace(/'/g, "\\'")})'>✏️</button>
+        <button class="btn btn-sm" style="background:#fee2e2;color:#dc2626" onclick="deleteProduct('${p.id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function editProduct(p) {
+  document.getElementById('productModalTitle').textContent = '✏️ ویرایش محصول';
+  document.getElementById('productId').value = p.id || '';
+  document.getElementById('pName').value = p.name || '';
+  document.getElementById('pSku').value = p.sku || '';
+  document.getElementById('pPrice').value = formatPrice(p.price);
+  document.getElementById('pDiscount').value = p.discount || 0;
+  document.getElementById('pDesc').value = p.description || '';
+  document.getElementById('pStock').checked = p.stock !== false;
+  document.getElementById('productModal').classList.add('active');
+}
+
+function openProductModal() {
+  document.getElementById('productModalTitle').textContent = '➕ محصول جدید';
+  document.getElementById('productForm').reset();
+  document.getElementById('productId').value = '';
+  document.getElementById('productModal').classList.add('active');
+}
+
+function closeProductModal() { document.getElementById('productModal').classList.remove('active'); }
+
+async function saveProduct(e) {
+  e.preventDefault();
+  const id = document.getElementById('productId').value;
+  const data = {
+    name: document.getElementById('pName').value,
+    sku: document.getElementById('pSku').value,
+    brand: document.getElementById('pBrand').value,
+    category: document.getElementById('pCategory').value,
+    price: parseInt(parsePrice(document.getElementById('pPrice').value)),
+    discount: parseInt(document.getElementById('pDiscount').value) || 0,
+    description: document.getElementById('pDesc').value,
+    stock: document.getElementById('pStock').checked
+  };
+  
+  const url = id ? `${API}/products/${id}` : `${API}/products`;
+  const method = id ? 'PUT' : 'POST';
+  await apiFetch(url, { method, body: JSON.stringify(data) });
+  closeProductModal();
+  loadProducts();
+  loadDashboard();
+  showToast('✅ محصول ذخیره شد', 'success');
+}
+
+async function deleteProduct(id) {
+  if (!confirm('آیا از حذف این محصول مطمئن هستید؟')) return;
+  await apiFetch(`${API}/products/${id}`, { method: 'DELETE' });
+  loadProducts();
+  loadDashboard();
+  showToast('🗑️ محصول حذف شد', 'warning');
+}
+
+// ===== USERS MANAGEMENT =====
+async function loadUsers() {
+  const res = await apiFetch(`${API}/admin/users`);
+  usersData = res.data || [];
+  const tbody = document.getElementById('usersTableBody');
+  tbody.innerHTML = usersData.map(u => `
+    <tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="user-avatar" style="width:32px;height:32px;font-size:12px">${u.name?.charAt(0) || '👤'}</div>
+          <span style="font-weight:700">${u.name}</span>
+        </div>
+      </td>
+      <td dir="ltr">${u.phone}</td>
+      <td><span class="badge ${getRoleBadgeClass(u.role)}">${getRoleText(u.role)}</span></td>
+      <td>${toPersianNum(u.order_count || 0)}</td>
+      <td>${new Date(u.created_at).toLocaleDateString('fa-IR')}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick="openUserEdit('${u.id}')">✏️ ویرایش نقش</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8">کاربری وجود ندارد</td></tr>';
+}
+
+function getRoleBadgeClass(role) {
+  const map = { admin:'badge-danger', editor:'badge-info', viewer:'badge-success', customer:'badge-warning' };
+  return map[role] || 'badge-warning';
+}
+function getRoleText(role) {
+  const map = { admin:'👑 مدیر', editor:'✏️ ویرایشگر', viewer:'👁️ ناظر', customer:'👤 مشتری' };
+  return map[role] || role;
+}
+
+function openUserEdit(userId) {
+  const user = usersData.find(u => u.id === userId);
+  if (!user) return;
+  document.getElementById('editUserId').value = user.id;
+  document.getElementById('editUserName').textContent = user.name;
+  document.getElementById('editUserPhone').textContent = user.phone;
+  document.getElementById('editUserAvatar').textContent = user.name?.charAt(0) || '👤';
+  currentRole = user.role || 'customer';
+  
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.role === currentRole);
+  });
+  document.getElementById('userEditModal').classList.add('active');
+}
+
+function closeUserModal() { document.getElementById('userEditModal').classList.remove('active'); }
+
+function selectRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.role === role);
+  });
+}
+
+async function saveUserRole() {
+  const userId = document.getElementById('editUserId').value;
+  await apiFetch(`${API}/admin/users/${userId}/role`, { method: 'PUT', body: JSON.stringify({ role: currentRole }) });
+  closeUserModal();
+  loadUsers();
+  loadDashboard();
+  showToast('✅ نقش کاربر بروزرسانی شد', 'success');
+}
+
+async function deleteUser() {
+  const userId = document.getElementById('editUserId').value;
+  if (!confirm('آیا از حذف این کاربر مطمئن هستید؟')) return;
+  await apiFetch(`${API}/admin/users/${userId}`, { method: 'DELETE' });
+  closeUserModal();
+  loadUsers();
+  loadDashboard();
+  showToast('🗑️ کاربر حذف شد', 'warning');
+}
+
+// ===== NOTIFICATIONS =====
+async function loadNotifications() {
+  try {
+    const res = await apiFetch(`${API}/notifications/orders/notifications`);
+    if (res.success && res.data) {
+      const list = document.getElementById('notifList');
+      const countEl = document.getElementById('notifCount');
+      
+      if (res.data.unread > 0) {
+        countEl.textContent = toPersianNum(res.data.unread);
+        countEl.style.display = 'flex';
+      } else {
+        countEl.style.display = 'none';
+      }
+      
+      if (res.data.notifications.length > 0) {
+        list.innerHTML = res.data.notifications.map(n => `
+          <div class="notif-item ${n.status === 'pending' ? 'unread' : ''}" onclick="showPage('orders')">
+            <div class="notif-item-title">📦 سفارش جدید — ${n.customer}</div>
+            <div class="notif-item-time">${toPersianNum((n.time || Date.now()).toLocaleString('fa-IR'))} — ${toPersianNum(n.amount.toLocaleString())} تومان</div>
+          </div>
+        `).join('');
+      } else {
+        list.innerHTML = '<div style="padding:20px;text-align:center;color:#94a3b8;font-size:13px">اعلانی وجود ندارد ✅</div>';
+      }
+    }
+  } catch(e) { console.error('Notifications error:', e); }
+}
+
+function toggleNotifDropdown() {
+  const dropdown = document.getElementById('notifDropdown');
+  dropdown.classList.toggle('show');
+  if (dropdown.classList.contains('show')) loadNotifications();
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+  const container = document.getElementById('notifContainer');
+  if (container && !container.contains(e.target)) {
+    document.getElementById('notifDropdown')?.classList.remove('show');
+  }
+});
+
+async function loadNotifConfig() {
+  try {
+    const res = await apiFetch(`${API}/notifications/orders/notifications`);
+    if (res.success && res.data.config) {
+      document.getElementById('notifEnabled').value = String(res.data.config.enabled !== false);
+      document.getElementById('notifWebhook').value = res.data.config.webhook_url || '';
+    }
+  } catch {}
+}
+
+async function saveNotifConfig() {
+  const enabled = document.getElementById('notifEnabled').value === 'true';
+  const webhook = document.getElementById('notifWebhook').value;
+  await apiFetch(`${API}/notifications/config/notifications`, { method: 'PATCH', body: JSON.stringify({ enabled, webhook_url: webhook }) });
+  showToast('✅ تنظیمات ذخیره شد', 'success');
+}
+
+async function testNotification() {
+  await apiFetch(`${API}/notifications/orders/notifications/test`, { method: 'POST' });
+  showToast('🧪 تست اعلان ارسال شد!', 'success');
+}
+
+// ===== IMPORT =====
+function openImportModal() { showPage('import'); document.getElementById('importModal').classList.add('active'); }
+function closeImportModal() { 
+  document.getElementById('importModal').classList.remove('active'); 
+  document.getElementById('importData').value = '';
+  document.getElementById('importResult').style.display = 'none';
+}
+
+function onFormatChange() {
+  const fmt = document.getElementById('importFormat').value;
+  document.getElementById('delimiterGroup').style.display = fmt === 'csv' ? '' : 'none';
+  if (fmt === 'sample') previewSample();
+}
+
+function previewSample() {
+  document.getElementById('importData').value = `id,name,sku,category,brand,price,discount,stock\nFP-301,"لنت ترمز جلو دیسکی نمونه",SN-301,brakes,ایساکو,15000000,10,true\nFP-302,"کمک فنر عقب",SH-302,suspension,سرکان,32000000,5,true`;
+}
+
+function handleFileUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('importData').value = ev.target.result;
+    if (file.name.endsWith('.json')) document.getElementById('importFormat').value = 'json';
+  };
+  reader.readAsText(file);
+}
+
+async function submitImport() {
+  const data = document.getElementById('importData').value.trim();
+  const format = document.getElementById('importFormat').value;
+  const delimiter = document.getElementById('importDelimiter').value;
+  const resultEl = document.getElementById('importResult');
+  
+  if (!data) { showToast('❌ لطفاً داده‌ای وارد کنید', 'error'); return; }
+  
+  try {
+    const r = await apiFetch(`${API}/import`, { method: 'POST', body: JSON.stringify({ data, format, delimiter }) });
+    resultEl.style.display = '';
+    if (r.success) {
+      resultEl.style.background = '#dcfce7';
+      resultEl.innerHTML = `✅ ${r.message}<br><small>مجموع محصولات: ${toPersianNum(r.total)}</small>`;
+      closeImportModal();
+      loadDashboard();
+      loadProducts();
+    } else {
+      resultEl.style.background = '#fee2e2';
+      resultEl.innerHTML = `❌ ${r.message}`;
+    }
+  } catch(err) {
+    resultEl.style.display = '';
+    resultEl.style.background = '#fee2e2';
+    resultEl.innerHTML = '❌ خطا در ارتباط با سرور';
+  }
+}
+
+// ===== DRAG AND DROP MENU =====
+function initDragAndDrop() {
+  const nav = document.getElementById('sideNav');
+  const items = nav.querySelectorAll('.nav-draggable');
+  
+  items.forEach(item => {
+    item.addEventListener('dragstart', handleDragStart);
+    item.addEventListener('dragend', handleDragEnd);
+    item.addEventListener('dragover', handleDragOver);
+    item.addEventListener('drop', handleDrop);
+  });
+}
+
+let draggedItem = null;
+
+function handleDragStart(e) {
+  draggedItem = this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+
+function handleDragEnd() {
+  this.classList.remove('dragging');
+  document.querySelectorAll('.nav-draggable').forEach(item => item.classList.remove('drag-over'));
+  draggedItem = null;
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  if (this !== draggedItem) {
+    this.classList.add('drag-over');
+  }
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  this.classList.remove('drag-over');
+  if (draggedItem && this !== draggedItem) {
+    const parent = this.parentNode;
+    const allItems = [...parent.querySelectorAll('.nav-draggable')];
+    const draggedIdx = allItems.indexOf(draggedItem);
+    const targetIdx = allItems.indexOf(this);
+    
+    if (draggedIdx < targetIdx) {
+      parent.insertBefore(draggedItem, this.nextSibling);
+    } else {
+      parent.insertBefore(draggedItem, this);
+    }
+    
+    // Update data attributes based on new order
+    const navItems = parent.querySelectorAll('.admin-nav-item');
+    navItems.forEach((item, idx) => {
+      item.dataset.order = idx;
+    });
+    
+    saveMenuOrder();
+  }
+}
+
+function saveMenuOrder() {
+  const nav = document.getElementById('sideNav');
+  const order = [...nav.querySelectorAll('.nav-draggable')].map(item => item.dataset.page || item.innerText.trim());
+  localStorage.setItem('admin_menu_order', JSON.stringify(order));
+  showToast('✅ چیدمان منو ذخیره شد', 'success');
+}
+
+function restoreMenuOrder() {
+  const saved = localStorage.getItem('admin_menu_order');
+  if (!saved) return;
+  
+  try {
+    const order = JSON.parse(saved);
+    const nav = document.getElementById('sideNav');
+    const items = [...nav.querySelectorAll('.nav-draggable')];
+    
+    // Sort by saved order
+    items.sort((a, b) => {
+      const idxA = order.indexOf(a.dataset.page);
+      const idxB = order.indexOf(b.dataset.page);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
+    
+    const sections = nav.querySelectorAll('.nav-section-title');
+    const firstSection = sections[0];
+    const lastSection = sections[sections.length - 1];
+    
+    // Re-append in order
+    order.forEach(page => {
+      const item = items.find(i => i.dataset.page === page);
+      if (item && firstSection) {
+        nav.insertBefore(item, firstSection);
+      }
+    });
+  } catch(e) { console.error('Restore order error:', e); }
+}
+
+// Call on load
+restoreMenuOrder();
+
+// ===== SETTINGS =====
+function saveSettings() {
+  const theme = document.getElementById('defaultTheme').value;
+  localStorage.setItem('site_default_theme', theme);
+  showToast('✅ تنظیمات ذخیره شد', 'success');
+}
+
+// ===== LOGOUT =====
+function logoutAdmin() {
+  if (!confirm('آیا از خروج مطمئن هستید؟')) return;
+  localStorage.removeItem('admin_token');
+  document.cookie.split(';').forEach(c => { document.cookie = c.replace(/^ +/, '').replace(/=.*/, '=;expires=' + new Date().toUTCString() + ';path=/'); });
+  window.location.href = '../login.html';
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'info') {
+  const container = document.createElement('div');
+  container.className = 'toast-container';
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  document.body.appendChild(container);
+  setTimeout(() => container.remove(), 3000);
+}
+
+// ===== CLOSE MODALS ON OVERLAY CLICK =====
+document.querySelectorAll('.modal-overlay').forEach(modal => {
+  modal.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+});
+</script>
+</body>
+</html>

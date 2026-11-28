@@ -1,0 +1,482 @@
+{
+  "brands": [
+    {
+      "name": "ایساکو",
+      "slug": "isaco",
+      "logo": "isaco.png"
+    },
+    {
+      "name": "سایپا یدک",
+      "slug": "saipa-yadak",
+      "logo": "saipa.png"
+    },
+    {
+      "name": "اِزم (عظام)",
+      "slug": "ezam",
+      "logo": "ezam.png"
+    },
+    {
+      "name": "امیرنیا",
+      "slug": "amirnia",
+      "logo": "amirnia.png"
+    },
+    {
+      "name": "سرکان",
+      "slug": "serkan",
+      "logo": "serkan.png"
+    },
+    {
+      "name": "بهران فیلتر",
+      "slug": "behran-filter",
+      "logo": "behran.png"
+    },
+    {
+      "name": "هارینگتون",
+      "slug": "harrington",
+      "logo": "harrington.png"
+    },
+    {
+      "name": "NGK",
+      "slug": "ngk",
+      "logo": "ngk.png"
+    },
+    {
+      "name": "بوش BOSCH",
+      "slug": "bosch",
+      "logo": "bosch.png"
+    },
+    {
+      "name": "ایران کاربراتور",
+      "slug": "iran-carb",
+      "logo": "iran-carb.png"
+    },
+    {
+      "name": "آذین پارت",
+      "slug": "azin-part",
+      "logo": "azin.png"
+    },
+    {
+      "name": "تلدا",
+      "slug": "telda",
+      "logo": "telda.png"
+    },
+    {
+      "name": "الیاس",
+      "slug": "elyas",
+      "logo": "elyas.png"
+    },
+    {
+      "name": "پارس لنت",
+      "slug": "pars-lent",
+      "logo": "pars.png"
+    },
+    {
+      "name": "لیبرو LIBERO",
+      "slug": "libero",
+      "logo": "libero.png"
+    },
+    {
+      "name": "FAG",
+      "slug": "fag",
+      "logo": "fag.png"
+    }
+  ],
+  "products": [
+    {
+      "id": "FP-001",
+      "name": "لنت ترمز جلو دیسکی ایساکو مدل 1620100797",
+      "sku": "FP-001",
+      "category": "brakes",
+      "brand": "ایساکو",
+      "price": 16900000,
+      "discount": 5,
+      "originalPrice": 16900000,
+      "stock": true,
+      "images": [
+        "product-lent.jpg"
+      ],
+      "description": "لنت ترمز جلو دیسکی شرکتی ایساکو مناسب پژو 405، پارس و سمند. کیفیت بالا و عمر مفید طولانی.",
+      "specs": {
+        "وزن": "0.5 کیلوگرم",
+        "منبع تولید": "ایران",
+        "گارانتی": "6 ماه"
+      },
+      "compatible_cars": [
+        "پژو 405",
+        "پژو پارس",
+        "سمند",
+        "سمند LX",
+        "سمند EF7"
+      ],
+      "image": "uploads/products/product-lent.jpg"
+    },
+    {
+      "id": "FP-002",
+      "name": "کمک فنر عقب ایساکو مدل 1500200999",
+      "sku": "FP-002",
+      "category": "suspension",
+      "brand": "ایساکو",
+      "price": 36500000,
+      "discount": 5,
+      "originalPrice": 36500000,
+      "stock": true,
+      "images": [
+        "product-shock.jpg"
+      ],
+      "description": "کمک فنر عقب شرکتی ایساکو مناسب پژو 206 تیپ 2. عملکرد عالی در جذب ضربات جاده.",
+      "specs": {
+        "وزن": "2.1 کیلوگرم",
+        "منبع تولید": "ایران",
+        "گارانتی": "12 ماه"
+      },
+      "compatible_cars": [
+        "پژو 206 تیپ 2",
+        "پژو 206 تیپ 5",
+        "پژو 206 تیپ 6"
+      ],
+      "image": "uploads/products/product-shock.jpg"
+    },
+    {
+      "id": "FP-003",
+      "name": "تسمه تایم MotoPower سایپا مدل 502242-POU",
+      "sku": "FP-003",
+      "category": "engine",
+      "brand": "سایپا یدک",
+      "price": 18900000,
+      "discount": 5,
+      "originalPrice": 18900000,
+      "stock": true,
+      "images": [
+        "product-timing.jpg"
+      ],
+      "description": "تسمه تایم شرکتی سایپا یدک مناسب انواع پراید. کیفیت اصلی کارخانه.",
+      "specs": {
+        "طول": "1.2 متر",
+        "دنده‌ها": "136 دندانه",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید صندوق‌دار",
+        "پراید 131",
+        "پراید 132"
+      ],
+      "image": "uploads/products/product-timing.jpg"
+    },
+    {
+      "id": "FP-004",
+      "name": "وایر شمع یورو 4 سایپا مدل 102014",
+      "sku": "FP-004",
+      "category": "consumable",
+      "brand": "سایپا یدک",
+      "price": 15400000,
+      "discount": 5,
+      "originalPrice": 15400000,
+      "stock": true,
+      "images": [
+        "product-wire.jpg"
+      ],
+      "description": "وایر شمع یورو 4 شرکتی سایپا یدک مناسب تیبا 1. رسانایی بالا و مقاومت در برابر حرارت.",
+      "specs": {
+        "طول سیم": "35 سانتی‌متر",
+        "مقاومت": "5 کیلو اهم",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "تیبا 1",
+        "تیبا 2",
+        "ساینا",
+        "ساینا اس"
+      ],
+      "image": "uploads/products/product-wire.jpg"
+    },
+    {
+      "id": "FP-005",
+      "name": "توپی سرکمک سایپا مدل 502538",
+      "sku": "FP-005",
+      "category": "suspension",
+      "brand": "سایپا یدک",
+      "price": 9800000,
+      "discount": 5,
+      "originalPrice": 9800000,
+      "stock": true,
+      "images": [
+        "product-strut-mount.jpg"
+      ],
+      "description": "توپی سرکمک شرکتی سایپا یدک مناسب پراید صبا. تعویض آسان و نصب راحت.",
+      "specs": {
+        "جنس": " فولاد سخت‌کاری شده",
+        "وزن": "0.8 کیلوگرم",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید صندوق‌دار"
+      ],
+      "image": "uploads/products/product-strut-mount.jpg"
+    },
+    {
+      "id": "FP-006",
+      "name": "مجموعه جلوبندی کامل 10 تکه امیرنیا",
+      "sku": "FP-006",
+      "category": "suspension",
+      "brand": "امیرنیا",
+      "price": 93000000,
+      "discount": 5,
+      "originalPrice": 93000000,
+      "stock": true,
+      "images": [
+        "product-suspension-kit.jpg"
+      ],
+      "description": "مجموعه کامل جلوبندی 10 تکه امیرنیا مناسب کوییک. شامل تمام قطعات مورد نیاز.",
+      "specs": {
+        "تعداد قطعات": "10 عدد",
+        "منبع تولید": "ایران",
+        "گارانتی": "18 ماه"
+      },
+      "compatible_cars": [
+        "کوییک",
+        "کوییک R",
+        "کوییک رعد",
+        "ساینا اس"
+      ],
+      "image": "uploads/products/product-suspension-kit.jpg"
+    },
+    {
+      "id": "FP-007",
+      "name": "فیلتر روغن سرکان مدل SF 7241 پایه کوتاه",
+      "sku": "FP-007",
+      "category": "consumable",
+      "brand": "سرکان",
+      "price": 750000,
+      "discount": 0,
+      "originalPrice": 750000,
+      "stock": true,
+      "images": [
+        "product-oil-filter.jpg"
+      ],
+      "description": "فیلتر روغن موتور سرکان مدل پایه کوتاه مناسب پژو 206.",
+      "specs": {
+        "نوع فیلتر": "کاغذی",
+        "پایه": "کوتاه",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "پژو 206 تیپ 2",
+        "پژو 206 تیپ 5",
+        "پژو 206 تیپ 6",
+        "پژو 405"
+      ],
+      "image": "uploads/products/product-oil-filter.jpg"
+    },
+    {
+      "id": "FP-008",
+      "name": "دیسک ترمز جلو ایساکو مدل 0670204501",
+      "sku": "FP-008",
+      "category": "brakes",
+      "brand": "ایساکو",
+      "price": 6300000,
+      "discount": 0,
+      "originalPrice": 6300000,
+      "stock": true,
+      "images": [
+        "product-brake-disc.jpg"
+      ],
+      "description": "دیسک ترمز جلو ایساکو مناسب سورن EF7. طراحی خنک‌شونده برای جلوگیری از overheating.",
+      "specs": {
+        "قطر": "243mm",
+        "ضخامت": "19mm",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "سورن",
+        "سورن EF7",
+        "دنا",
+        "دنا پلاس"
+      ],
+      "image": "uploads/products/product-brake-disc.jpg"
+    },
+    {
+      "id": "FP-009",
+      "name": "شمع موتور NGK مدل LZKR6AGP-E پلاتینیوم",
+      "sku": "FP-09",
+      "category": "consumable",
+      "brand": "NGK",
+      "price": 6000000,
+      "discount": 0,
+      "originalPrice": 6000000,
+      "stock": true,
+      "images": [
+        "product-spark-plug.jpg"
+      ],
+      "description": "شمع موتور ان‌جی‌کی NGK مدل پلاتینیوم مناسب کیا پیکانتو (بسته 4 عددی). سوخت بهینه و شتاب بهتر.",
+      "specs": {
+        "تعداد": "4 عدد",
+        "جنس الکترود": "پلاتینیوم",
+        "منبع تولید": "ژاپن"
+      },
+      "compatible_cars": [
+        "kia Picanto",
+        "پیکانتو"
+      ],
+      "image": "uploads/products/product-spark-plug.jpg"
+    },
+    {
+      "id": "FP-010",
+      "name": "پمپ هیدرولیک فرمان هارینگتون",
+      "sku": "FP-010",
+      "category": "suspension",
+      "brand": "هارینگتون",
+      "price": 17200000,
+      "discount": 0,
+      "originalPrice": 17200000,
+      "stock": true,
+      "images": [
+        "product-power-steering.jpg"
+      ],
+      "description": "پمپ هیدرولیک فرمان هرینگتون مناسب رنو تندر 90. عملکرد بی‌صدا و بادوام.",
+      "specs": {
+        "فشار کاری": "100 bar",
+        "حجم روغن": "1.5 لیتر",
+        "منبع تولید": "آلمان"
+      },
+      "compatible_cars": [
+        "تندر 90",
+        "لوگان",
+        "ساندیرو"
+      ],
+      "image": "uploads/products/product-power-steering.jpg"
+    },
+    {
+      "id": "FP-011",
+      "name": "شیشه بالابر جلو زانتیایی پراید",
+      "sku": "FP-011",
+      "category": "interior",
+      "brand": "اِزم",
+      "price": 29850000,
+      "discount": 5,
+      "originalPrice": 29850000,
+      "stock": true,
+      "images": [
+        "product-window-regulator.jpg"
+      ],
+      "description": "شیشه بالابر جلو زانتیایی مناسب پراید صبا. حرکت نرم و بی‌صدا.",
+      "specs": {
+        "نوع": "برقی",
+        "محل نصب": "جلو چپ",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید 131"
+      ],
+      "image": "uploads/products/product-window-regulator.jpg"
+    },
+    {
+      "id": "FP-012",
+      "name": "واتر پمپ ایساکو مناسب پژو 206",
+      "sku": "FP-012",
+      "category": "engine",
+      "brand": "ایساکو",
+      "price": 4200000,
+      "discount": 0,
+      "originalPrice": 4200000,
+      "stock": false,
+      "images": [
+        "product-water-pump.jpg"
+      ],
+      "description": "واتر پمپ شرکتی ایساکو مناسب پژو 206. گردش عالی آب و جلوگیری از داغ کردن موتور.",
+      "specs": {
+        "جنس پروانه": "فلزی",
+        "نوع آب‌بندی": "مهره‌ای",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "پژو 206 تیپ 2",
+        "پژو 206 تیپ 5",
+        "پژو 206 تیپ 6",
+        "پژو 405"
+      ],
+      "image": "uploads/products/product-water-pump.jpg"
+    },
+    {
+      "id": "FP-013",
+      "name": "فیلتر هوا موتور سرکان مدل SF 1342",
+      "sku": "FP-013",
+      "category": "consumable",
+      "brand": "سرکان",
+      "price": 950000,
+      "discount": 0,
+      "originalPrice": 950000,
+      "stock": true,
+      "images": [
+        "product-air-filter.jpg"
+      ],
+      "description": "فیلتر هوای موتور سرکان مناسب کوییک. محافظت از موتور در برابر ذرات معلق.",
+      "specs": {
+        "نوع": "کاغذی",
+        "قطر ورودی": "120mm",
+        "منبع تولید": "ایران"
+      },
+      "compatible_cars": [
+        "کوییک",
+        "کوییک R",
+        "کوییک رعد",
+        "ساینا"
+      ],
+      "image": "uploads/products/product-air-filter.jpg"
+    },
+    {
+      "id": "FP-014",
+      "name": "لنت ترمز جلو امکو مدل 95511128",
+      "sku": "FP-014",
+      "category": "brakes",
+      "brand": "اتحاد موتور",
+      "price": 4300000,
+      "discount": 0,
+      "originalPrice": 4300000,
+      "stock": true,
+      "images": [
+        "product-brake-pad.jpg"
+      ],
+      "description": "لنت ترمز جلو امکو مناسب برلیانس H320 و H330. ترمزگیری قوی و بدون صدا.",
+      "specs": {
+        "نوع": " نیم‌فلزی",
+        "وزن": "0.6 کیلوگرم",
+        "منبع تولید": "کره جنوبی"
+      },
+      "compatible_cars": [
+        "برلیانس H320",
+        "برلیانس H330"
+      ],
+      "image": "uploads/products/product-brake-pad.jpg"
+    },
+    {
+      "id": "FP-015",
+      "name": "تسمه دینام فانتوم مدل 4PK885",
+      "sku": "FP-015",
+      "category": "engine",
+      "brand": "فانتوم",
+      "price": 1200000,
+      "discount": 0,
+      "originalPrice": 1200000,
+      "stock": true,
+      "images": [
+        "product-alternator-belt.jpg"
+      ],
+      "description": "تسمه دینام فانتوم مناسب ساینا یورو 4. تحمل حرارتی بالا و عدم لغزش.",
+      "specs": {
+        "طول": "885mm",
+        "شریح": "4PK",
+        "منبع تولید": "ترکیه"
+      },
+      "compatible_cars": [
+        "ساینا",
+        "ساینا اس",
+        "تیبا 1",
+        "تیبا 2"
+      ],
+      "image": "uploads/products/product-alternator-belt.jpg"
+    }
+  ]
+}

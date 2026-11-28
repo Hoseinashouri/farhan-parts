@@ -1,0 +1,151 @@
+{
+  "categories": [
+    {
+      "id": "body",
+      "name": "بدنه",
+      "slug": "بدنه",
+      "icon": "🚪",
+      "count": 12,
+      "image": "uploads/categories/body.jpg",
+      "subcategories": [
+        "آینه",
+        "درب",
+        "کاپوت",
+        "چراغ",
+        "گلگیر",
+        "شمع بدنه"
+      ]
+    },
+    {
+      "id": "brakes",
+      "name": "ترمز",
+      "slug": "ترمز",
+      "icon": "🛑",
+      "count": 18,
+      "image": "uploads/categories/brakes.jpg",
+      "subcategories": [
+        "لنت ترمز",
+        "دیسک ترمز",
+        "کاسه ترمز",
+        "سیال ترمز",
+        "خط ترمز"
+      ]
+    },
+    {
+      "id": "suspension",
+      "name": "جلوبندی و تعلیق",
+      "slug": "جلوبندی",
+      "icon": "🔧",
+      "count": 24,
+      "image": "uploads/categories/suspension.jpg",
+      "subcategories": [
+        "کمک فنر",
+        "فنر",
+        "سیبک",
+        "طبق",
+        "موجگیر",
+        "پلوس",
+        "دسته موتور",
+        "بلبرینگ چرخ",
+        "توپی چرخ"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "موتوری",
+      "slug": "موتوری",
+      "icon": "⚙️",
+      "count": 32,
+      "image": "uploads/categories/engine.jpg",
+      "subcategories": [
+        "تسمه تایم",
+        "واتر پمپ",
+        "ترموستات",
+        "سرسیلندر",
+        "سوپاپ",
+        "میل لنگ",
+        "اویل پمپ",
+        "کاسه نمد"
+      ]
+    },
+    {
+      "id": "consumable",
+      "name": "لوازم مصرفی",
+      "slug": "لوازم-مصرفي",
+      "icon": "🛢️",
+      "count": 15,
+      "image": "uploads/categories/consumable.jpg",
+      "subcategories": [
+        "فیلتر روغن",
+        "فیلتر هوا",
+        "فیلتر کابین",
+        "صافی بنزین",
+        "شمع موتور",
+        "وایر شمع",
+        "تیغه برف‌پاک‌کن"
+      ]
+    },
+    {
+      "id": "electrical",
+      "name": "قطعات برقی",
+      "slug": "قطعات-برقي",
+      "icon": "⚡",
+      "count": 20,
+      "image": "uploads/categories/electrical.jpg",
+      "subcategories": [
+        "استارت",
+        "دینام",
+        "کوئل",
+        "سنسور",
+        "رله",
+        "پمپ بنزین",
+        "دریچه گاز"
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "قطعات داخل اتاق",
+      "slug": "داخل-اتاق",
+      "icon": "💺",
+      "count": 10,
+      "image": "uploads/categories/interior.jpg",
+      "subcategories": [
+        "شیشه بالابر",
+        "دستگیره درب",
+        "آفتابگیر",
+        "غربیلک فرمان",
+        "قطعات داشبورد"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "نظافت و نگهداری",
+      "slug": "نظافت",
+      "icon": "🧹",
+      "count": 14,
+      "image": "uploads/categories/cleaning.jpg",
+      "subcategories": [
+        "شامپو بدنه",
+        "واکس و پولیش",
+        "اسپری موتورشوی",
+        "اسپری داشبورد",
+        "اسپری چرم"
+      ]
+    },
+    {
+      "id": "oil",
+      "name": "روغن و روان‌کننده",
+      "slug": "روغن",
+      "icon": "🛢️",
+      "count": 8,
+      "image": "uploads/categories/oil.jpg",
+      "subcategories": [
+        "روغن موتور",
+        "روغن ترز",
+        "روغن گیربکس",
+        "ضدیخ",
+        "گریس"
+      ]
+    }
+  ]
+}

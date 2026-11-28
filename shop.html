@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محصولات | فرهان پارت</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+</head>
+<body>
+
+  <!-- Announce Bar -->
+  <div class="announce-bar">
+    <div class="container">
+      <span class="announce-item"><span class="announce-dot"></span>🟠 خرید اعتباری با نوپی بانک ملی</span>
+      <span class="announce-item"><span class="announce-dot"></span>🔵 ۴ قسطه با اسنپ پی</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">F</div>
+          <div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div>
+        </a>
+        <div class="header-actions">
+          <button class="header-btn" id="cartToggle" title="سبد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="badge-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">خانه</a></li>
+          <li><a href="shop.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+          <li><a href="contact.html" class="nav-link">تماس</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">خانه</a>
+        <span class="sep">/</span>
+        <span class="current">محصولات</span>
+      </nav>
+      <h1 class="page-title">فروشگاه لوازم یدکی</h1>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <div class="shop-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-widget">
+            <div class="widget-header">دسته‌بندی‌ها</div>
+            <div class="widget-body" id="categoryTree"></div>
+          </div>
+          <div class="sidebar-widget">
+            <div class="widget-header">برندها</div>
+            <div class="widget-body" id="brandFilter"></div>
+          </div>
+        </aside>
+
+        <!-- Products Area -->
+        <div class="shop-main">
+          <div class="shop-toolbar">
+            <span id="resultCount">در حال بارگذاری...</span>
+            <select id="sortSelect" onchange="applyFilters()">
+              <option value="default">مرتب‌سازی: پیش‌فرض</option>
+              <option value="price-asc">ارزان‌ترین</option>
+              <option value="price-desc">گران‌ترین</option>
+            </select>
+          </div>
+          <div class="products-grid" id="shopProductsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© ۱۴۰۵ فرهان پارت — تمامی حقوق محفوظ است</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    // Simple direct product loading
+    fetch('/api/products')
+      .then(r => r.json())
+      .then(data => {
+        if (data.success && data.data.length > 0) {
+          window.productsData = { products: data.data };
+          
+          // Render products
+          const grid = document.getElementById('shopProductsGrid');
+          if (grid) {
+            grid.innerHTML = data.data.map(p => {
+              const priceStr = p.price.toLocaleString('fa-IR') + ' تومان';
+              const imgSrc = p.image ? p.image : '';
+              return '<article class="product-card" data-id="' + p.id + '">' +
+                (p.discount > 0 ? '<span class="product-badge badge-discount">' + p.discount + '٪ تخفیف</span>' : '') +
+                '<div class="product-image" onclick="location.href=\'product.html?id=' + p.id + '\'">' +
+                  (imgSrc ? '<img src="' + imgSrc + '" alt="' + p.name + '" style="width:100%;height:100%;object-fit:cover;">' : 
+                   '<div class="product-image-placeholder"><span>بدون تصویر</span></div>') +
+                '</div>' +
+                '<div class="product-body">' +
+                  '<div class="product-brand">' + (p.brand || '') + '</div>' +
+                  '<h3 class="product-name">' + p.name + '</h3>' +
+                  '<div class="product-stock ' + (p.stock ? 'stock-available' : 'stock-unavailable') + '">' +
+                    (p.stock ? 'موجود' : 'ناموجود') +
+                  '</div>' +
+                '</div>' +
+                '<div class="product-footer">' +
+                  '<div class="product-price">' +
+                    '<span class="price-current">' + priceStr + '</span>' +
+                    (p.originalPrice ? '<span class="price-original">' + p.originalPrice.toLocaleString() + '</span>' : '') +
+                  '</div>' +
+                  (p.stock ? '<button class="add-to-cart-btn" onclick="addToCart(\'"+p.id+"\')">\u271A</button>' : '') +
+                '</div>' +
+              '</article>';
+            }).join('');
+          }
+          
+          // Update count
+          const countEl = document.getElementById('resultCount');
+          if (countEl) countEl.textContent = 'نمایش ' + data.data.length + ' محصول';
+        } else {
+          document.getElementById('resultCount').textContent = 'محصولی یافت نشد';
+        }
+      })
+      .catch(err => {
+        console.error('Error:', err);
+        document.getElementById('resultCount').textContent = 'خطا در بارگذاری';
+      });
+  </script>
+</body>
+</html>

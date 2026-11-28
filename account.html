@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حساب کاربری | فرهان پارت</title>
+  <meta name="description" content="حساب کاربری فرهان پارت - پیگیری سفارشات، لیست علاقه‌مندی و مدیریت اطلاعات شخصی">
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <script src="js/lazy-load.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    .account-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+    .account-sidebar { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); overflow: hidden; position: sticky; top: 80px; }
+    .account-user { padding: 24px; text-align: center; border-bottom: 1px solid var(--border-color); }
+    .account-avatar { width: 64px; height: 64px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: white; margin: 0 auto 12px; font-weight: 900; }
+    .account-nav { padding: 12px; }
+    .account-nav-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; color: var(--text-secondary); transition: all 0.2s; cursor: pointer; }
+    .account-nav-item:hover, .account-nav-item.active { background: rgba(232,89,12,0.08); color: var(--accent-primary); }
+    .account-nav-item.admin-link { color: var(--danger); }
+    .account-nav-item.admin-link:hover { background: rgba(239,68,68,0.08); }
+    .order-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+    .order-header { display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+    .status-badge { padding: 4px 12px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; }
+    .status-pending { background: rgba(245,158,11,0.12); color: var(--warning); }
+    .status-processing { background: rgba(59,130,246,0.12); color: var(--info); }
+    .status-shipped { background: rgba(168,85,247,0.12); color: #a855f7; }
+    .status-delivered { background: rgba(34,197,94,0.12); color: var(--success); }
+    .status-cancelled { background: rgba(239,68,68,0.12); color: var(--danger); }
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+    .loading-spinner { text-align: center; padding: 40px; color: var(--text-muted); }
+    @media (max-width: 768px) {
+      .account-layout { grid-template-columns: 1fr; }
+      .account-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ CONTACT STRIP ═══ -->
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲， رزم ۵</a>
+  </div>
+</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+        <div class="header-actions">
+          <button class="header-btn" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+          <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link">خانه</a></li>
+      <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+      <li class="nav-item">
+        <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+        <div class="mega-menu">
+          <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+          <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+          <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+          <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+          <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+          <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+        </div>
+      </li>
+      <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+      <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+      <li><a href="blog.html" class="nav-link">مجله</a></li>
+      <li><a href="contact.html" class="nav-link">تماس</a></li>
+    </ul>  </nav>
+
+  <div class="page-header"><div class="container">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><span class="current">حساب کاربری</span></nav>
+    <h1 class="page-title">حساب کاربری من</h1>
+  </div></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="account-layout">
+        
+        <!-- Sidebar -->
+        <aside class="account-sidebar">
+          <div class="account-user">
+            <div class="account-avatar" id="userAvatar">؟</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:4px" id="userName">کاربر مهمان</div>
+            <div style="font-size:12px;color:var(--text-muted)" id="userPhone">---</div>
+          </div>
+          <nav class="account-nav">
+            <div class="account-nav-item active" data-tab="orders" onclick="showTab('orders')">📦 سفارش‌های من</div>
+            <div class="account-nav-item" data-tab="wishlist" onclick="showTab('wishlist')">♡ لیست علاقه‌مندی</div>
+            <div class="account-nav-item" data-tab="profile" onclick="showTab('profile')">👤 اطلاعات حساب</div>
+            <div class="account-nav-item admin-link hidden" id="adminLink" onclick="window.location.href='admin/'">⚙️ پنل مدیریت</div>
+            <div class="account-nav-item" onclick="handleLogout()" style="color:var(--danger)">🚪 خروج</div>
+          </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <div id="accountContent">
+          <div class="loading-spinner">در حال بارگذاری...</div>
+        </div>
+      
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ۱۴۰۵ فرهان پارت</span></div></div>
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js?v=22"></script>
+  <script src="js/cart.js?v=8"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // ===== Account Page Logic =====
+    const API = '/api';
+    let currentUser = null;
+
+    async function initAccount() {
+      // Check if logged in via farhan_auth key
+      const authData = localStorage.getItem('farhan_auth');
+      if (!authData) {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.href);
+        return;
+      }
+
+      try {
+        currentUser = JSON.parse(authData);
+        document.getElementById('userAvatar').textContent = (currentUser.name || '?')[0];
+        document.getElementById('userName').textContent = currentUser.name || 'کاربر';
+        document.getElementById('userPhone').textContent = maskPhone(currentUser.phone || '');
+        
+        // Check admin via API
+        const r = await fetch(API + '/auth/me', { 
+          headers: { 'Authorization': 'Bearer test' } 
+        });
+        // Admin link hidden by default
+      } catch(e) {
+        console.error('Auth check failed:', e);
+      }
+
+      showTab('orders');
+    }
+
+    function showTab(tab) {
+      // Update nav
+      document.querySelectorAll('.account-nav-item').forEach(el => el.classList.remove('active'));
+      document.querySelector(`[data-tab="${tab}"]`)?.classList.add('active');
+
+      const content = document.getElementById('accountContent');
+      
+      switch(tab) {
+        case 'orders': renderOrders(content); break;
+        case 'wishlist': renderWishlist(content); break;
+        case 'profile': renderProfile(content); break;
+      }
+    }
+
+    async function renderOrders(container) {
+      container.innerHTML = '<div class="loading-spinner">در حال بارگذاری سفارش‌ها...</div>';
+      
+      try {
+        const authData = localStorage.getItem('farhan_auth');
+        const user = JSON.parse(authData || '{}');
+        
+        // Fetch orders from API (backend filters by user_id automatically)
+        const r = await fetch(API + '/orders');
+        const data = await r.json();
+        
+        if (data.success && data.data.length > 0) {
+          // Filter to current user's orders
+          const myOrders = data.data.filter(o => o.user_phone === user.phone || o.user_id === user.id);
+          
+          container.innerHTML = '<h2 style="font-size:18px;font-weight:800;margin-bottom:20px">سفارش‌های من</h2>' + 
+            myOrders.length > 0 ? myOrders.map(o => `
+              <div class="order-card">
+                <div class="order-header">
+                  <div>
+                    <div style="font-size:14px;font-weight:700">#${o.id}</div>
+                    <div style="font-size:12px;color:var(--text-muted)">${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
+                  </div>
+                  <span class="status-badge status-${o.status}">${getStatusText(o.status)}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  ${o.items.slice(0,3).map(i => `
+                    <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 10px;background:var(--bg-elevated);border-radius:var(--radius-sm)">
+                      <span>${i.name?.slice(0,25)}${i.name?.length > 25 ? '...' : ''}</span>
+                      <span style="font-weight:700;color:var(--accent-primary)">${formatPrice(i.price * i.qty)}</span>
+                    </div>
+                  `).join('')}
+                  ${o.items.length > 3 ? `<div style="font-size:12px;color:var(--text-muted);padding:4px 10px">+${o.items.length - 3} محصول دیگر</div>` : ''}
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-color)">
+                  <span style="font-size:13px;color:var(--text-muted)">کد پیگیری: ${o.tracking_code || '---'}</span>
+                  <span style="font-size:15px;font-weight:800">مبلغ کل: <span style="color:var(--accent-primary)">${formatPrice(o.total)}</span></span>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px">
+                  <a href="track-order.html?id=${o.id}" class="btn btn-outline btn-sm">پیگیری سفارش</a>
+                  <button class="btn btn-sm" style="background:rgba(34,197,94,0.1);color:var(--success)" onclick="reorder(${JSON.stringify(o.items).replace(/"/g, '&quot;')})">سفارش مجدد</button>
+                </div>
+              </div>
+            `).join('') : `
+              <div class="empty-state">
+                <div class="icon">📦</div>
+                <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">هنوز سفارشی ثبت نکرده‌اید</h3>
+                <p style="color:var(--text-muted);margin-bottom:20px">اولین خرید خود را از فروشگاه آغاز کنید</p>
+                <a href="shop-full.html" class="btn btn-primary">مشاهده محصولات</a>
+              </div>
+            `;
+        } else {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="icon">📦</div>
+              <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">هنوز سفارشی ثبت نکرده‌اید</h3>
+              <p style="color:var(--text-muted);margin-bottom:20px">اولین خرید خود را از فروشگاه آغاز کنید</p>
+              <a href="shop-full.html" class="btn btn-primary">مشاهده محصولات</a>
+            </div>
+          `;
+        }
+      } catch(e) {
+        container.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>خطا در بارگذاری سفارش‌ها</p></div>';
+      }
+    }
+
+    function renderWishlist(container) {
+      const items = JSON.parse(localStorage.getItem('fp_wishlist') || '[]');
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">♡</div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">لیست علاقه‌مندی خالی است</h3>
+            <p style="color:var(--text-muted);margin-bottom:20px">محصولات مورد علاقه خود را ذخیره کنید</p>
+            <a href="shop-full.html" class="btn btn-primary">فروشگاه</a>
+          </div>
+        `;
+      } else {
+        container.innerHTML = '<h2 style="font-size:18px;font-weight:800;margin-bottom:20px">لیست علاقه‌مندی‌ها</h2><div id="wishlistGrid"></div>';
+        // Wishlist rendered by main.js
+      }
+    }
+
+    function renderProfile(container) {
+      const user = currentUser || {};
+      container.innerHTML = `
+        <h2 style="font-size:18px;font-weight:800;margin-bottom:20px">اطلاعات حساب</h2>
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px;max-width:500px">
+          <div style="display:grid;gap:16px">
+            <div class="field-group"><label class="field-label">نام و نام خانوادگی</label><input type="text" class="field-input" value="${user.name || ''}" readonly></div>
+            <div class="field-group"><label class="field-label">شماره موبایل</label><input type="text" class="field-input" value="${user.phone || ''}" readonly></div>
+            <div class="field-group"><label class="field-label">نقش</label><input type="text" class="field-input" value="${user.role === 'admin' ? 'مدیر سیستم' : 'مشتری'}" readonly></div>
+            <div class="field-group"><label class="field-label">تاریخ عضویت</label><input type="text" class="field-input" value="${user.created_at ? new Date(user.created_at).toLocaleDateString('fa-IR') : '-'}" readonly></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusText(status) {
+      const map = { pending: 'در انتظار', processing: 'در حال پردازش', shipped: 'ارسال شده', delivered: 'تحویل شده ✅', cancelled: 'لغو شده ❌' };
+      return map[status] || status;
+    }
+
+    function reorder(items) {
+      const cart = [];
+      items.forEach(i => cart.push({ id: i.product_id, name: i.name, price: i.price, qty: i.quantity }));
+      localStorage.setItem('farhan_cart', JSON.stringify(cart));
+      showToast('محصولات به سبد اضافه شدند!', 'success');
+      window.location.href = 'shop-full.html#cart';
+    }
+
+    function handleLogout() {
+      if (confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
+        localStorage.removeItem('farhan_auth');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function maskPhone(phone) {
+      if (!phone) return '---';
+      return phone.slice(0, 4) + '***' + phone.slice(-3);
+    }
+
+    function formatPrice(n) {
+      return new Intl.NumberFormat('fa-IR').format(n || 0) + ' تومان';
+    }
+
+    document.addEventListener('DOMContentLoaded', initAccount);
+  </script>
+</body>
+</html>

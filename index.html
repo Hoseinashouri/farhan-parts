@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فرهان پارت | فروشگاه لوازم یدکی خودرو</title>
+  <meta name="description" content="فروشگاه تخصصی لوازم یدکی خودرو فرهان پارت - قطعه درست، برای مسیر پیش رو">
+  <meta name="theme-color" content="#f97316">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <script src="js/lazy-load.js?v=1"></script>
+  <script src="js/leaves.js?v=2"></script>
+  <script src="js/numbers.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    /* منو کمی به سمت راست (غیروسط) در صفحات پهن */
+    @media(min-width:900px){ .nav-list { margin-left: auto; margin-right: 80px; } }
+    /* بخشهای صفحه اول تا لبهها */
+    .section-inner.full-bleed { width: 100%; max-width: none; padding: 0 16px; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .product-status { position: absolute; bottom: 10px; left: 10px; z-index: 2; padding: 3px 8px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; color: #fff; line-height: 1.4; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .product-status.in { background: rgba(16,185,129,0.92); }
+    .product-status.out { background: rgba(100,116,139,0.92); }
+    .products-grid .product-info { padding: 12px; }
+    .products-grid .product-name { font-size: 13px; margin-bottom: 6px; }
+    .products-grid .product-new-price { font-size: 15px; }
+    .products-grid .product-actions { padding: 0 12px 12px; }
+    .products-grid .product-actions .btn { font-size: 11px; padding: 8px; }
+    @media(max-width:700px){ .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} }
+    @media(max-width:768px){ .nav-list { margin-right: 0; } }
+  </style>
+</head>
+<body>
+
+<!-- Contact Strip -->
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg>
+      اینستاگرام
+    </a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <button class="menu-toggle" id="menuToggle" aria-label="منو">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">F</div>
+        <div class="logo-text">
+          <span class="brand-name">فرهان پارت</span>
+          <span class="brand-sub">FARHAN PART</span>
+        </div>
+      </a>
+      <div class="search-bar">
+        <input type="text" placeholder="دنبال چه قطعه‌ای می‌گردی؟" id="searchInput" autocomplete="off">
+        <button aria-label="جستجو">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="loginBtn" title="حساب کاربری" data-tip="ورود / ثبت نام — حساب کاربری">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" data-tip="پنل مدیریت" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="header-btn" onclick="window.location.href='wishlist.html'" title="علاقه مندی" data-tip="علاقه مندی ها — محصولات ذخیره شده">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishlistBadge" style="display:none">0</span>
+        </button>
+        <button class="header-btn" id="cartToggle" title="سبد خرید" data-tip="سبد خرید — محصولات و ادامه پرداخت">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link active">خانه</a></li>
+      <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+      <li class="nav-item">
+        <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+        <div class="mega-menu">
+          <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+          <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+          <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+          <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+          <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+          <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+        </div>
+      </li>
+      <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+      <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+      <li><a href="blog.html" class="nav-link">مجله</a></li>
+      <li><a href="contact.html" class="nav-link">تماس</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Theme Switcher -->
+<div class="theme-switcher">
+  <button class="theme-btn active" data-theme="light" onclick="applyTheme('light')" title="روشن"></button>
+  <button class="theme-btn" data-theme="dark" onclick="applyTheme('dark')" title="تیره"></button>
+  <button class="theme-btn" data-theme="blue" onclick="applyTheme('blue')" title="آبی"></button>
+  <button class="theme-btn" data-theme="purple" onclick="applyTheme('purple')" title="بنفش"></button>
+</div>
+
+<main>
+<!-- Hero Slider - Single Banner -->
+<section class="hero-slider" aria-label="بنر فروشگاه">
+  <div class="swiper swiper-hero">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="images/hero-compressed/brake.jpg" alt="لوازم یدکی خودرو" class="slide-bg-image" loading="eager" fetchpriority="high" width="1600" height="900">
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <div class="slide-tag">🏆 فروشگاه تخصصی لوازم یدکی</div>
+          <h1 class="slide-title">قطعه درست،<br>برای مسیر پیشِ رو</h1>
+          <p class="slide-desc">فروشگاه آنلاین فرهان پارت — ضمانت اصالت کالا، ارسال سریع به سراسر ایران، مشاوره رایگان قبل از خرید</p>
+          <div class="slide-actions">
+            <a href="shop-full.html" class="btn btn-white" style="background:white;color:#ea580c;padding:16px 40px;font-size:16px;border-radius:50px;font-weight:800;box-shadow:0 8px 32px rgba(0,0,0,0.25)">مشاهده محصولات 🛒</a>
+            <a href="tel:09150770031" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.3);backdrop-filter:blur(12px);padding:16px 36px;font-size:15px;border-radius:50px;font-weight:700">📞 مشاوره رایگان</a>
+          </div>
+          <div class="slide-stats">
+            <div><div class="slide-stat-num">+۱٬۵۰۰</div><div class="slide-stat-label">محصول متنوع</div></div>
+            <div><div class="slide-stat-num">۴۸h</div><div class="slide-stat-label">ارسال سریع</div></div>
+            <div><div class="slide-stat-num">۱۰۰٪</div><div class="slide-stat-label">ضمانت اصالت</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" aria-label="قبلی">❮</button>
+    <button class="hero-arrow next" aria-label="بعدی">❯</button>
+  </div>
+</section>
+
+<!-- Promo Strip -->
+<div class="promo-strip">
+  <div class="promo-scroll container">
+    <div class="promo-item"><span class="promo-dot"></span>ارسال رایگان سفارش‌های بالای ۵۰۰ هزار تومان</div>
+    <div class="promo-item"><span class="promo-dot"></span>ضمانت اصالت تمام محصولات</div>
+    <div class="promo-item"><span class="promo-dot"></span>مشاوره رایگان قبل از خرید</div>
+    <div class="promo-item"><span class="promo-dot"></span>فروش اعتباری با نوپی بانک ملی</div>
+    <div class="promo-item"><span class="promo-dot"></span>ارسال سریع به سراسر ایران</div>
+  </div>
+</div>
+
+<!-- Trust Section -->
+<section class="trust-section section">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-card">
+        <span class="trust-icon">🚚</span>
+        <div class="trust-title">ارسال سریع</div>
+        <div class="trust-desc">تحویل ۲۴ تا ۴۸ ساعته در مشهد</div>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">✅</span>
+        <div class="trust-title">ضمانت اصالت</div>
+        <div class="trust-desc">تمام قطعات اورجینال و گارانتی‌دار</div>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">💳</span>
+        <div class="trust-title">پرداخت امن</div>
+        <div class="trust-desc">درگاه معتبر بانکی و پرداخت در محل</div>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">🔄</span>
+        <div class="trust-title">۷ روز ضمانت بازگشت</div>
+        <div class="trust-desc">امکان مرجوعی تا ۷ روز پس از خرید</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPORARILY HIDDEN: بخش «خرید بر اساس دستهبندی» — برای بازگرداندن، hidden را حذف کنید -->
+<section class="section category-showcase" hidden>
+  <div class="section-inner full-bleed">
+    <div class="section-header">
+      <div class="section-tag">📂 دسته‌بندی‌ها</div>
+      <h2 class="section-title">خرید بر اساس دسته‌بندی</h2>
+      <p class="section-desc">قطعه مورد نیاز خود را سریع‌تر پیدا کنید</p>
+    </div>
+    <div class="cat-showcase-grid">
+      <a href="shop-full.html?cat=brakes" class="cat-showcase-card">
+        <img src="uploads/products-compressed/lent-brake.jpg" alt="ترمز" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">لنت و صفحه ترمز</div>
+          <div class="cat-showcase-count">۱۲ محصول</div>
+        </div>
+      </a>
+      <a href="shop-full.html?cat=suspension" class="cat-showcase-card">
+        <img src="uploads/products-compressed/shock-absorber.jpg" alt="تعلیق" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">تعلیق و جلوبندی</div>
+          <div class="cat-showcase-count">۸ محصول</div>
+        </div>
+      </a>
+      <a href="shop-full.html?cat=engine" class="cat-showcase-card">
+        <img src="uploads/products-compressed/timing-belt.jpg" alt="تسمه تایم" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">تسمه تایم</div>
+          <div class="cat-showcase-count">۶ محصول</div>
+        </div>
+      </a>
+      <a href="shop-full.html?cat=electric" class="cat-showcase-card">
+        <img src="uploads/products-compressed/spark-wire.jpg" alt="برقی" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">قطعات برقی</div>
+          <div class="cat-showcase-count">۱۰ محصول</div>
+        </div>
+      </a>
+      <a href="shop-full.html?cat=filters" class="cat-showcase-card">
+        <img src="uploads/products-compressed/strut-mount.jpg" alt="فیلتر" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">فیلترها</div>
+          <div class="cat-showcase-count">۱۵ محصول</div>
+        </div>
+      </a>
+      <a href="shop-full.html" class="cat-showcase-card">
+        <img src="uploads/products-compressed/lent-brake.jpg" alt="همه" loading="lazy">
+        <div class="cat-showcase-overlay">
+          <div class="cat-showcase-name">همه محصولات</div>
+          <div class="cat-showcase-count">مشاهده ←</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section section-gradient">
+  <div class="section-inner full-bleed">
+    <div class="section-header">
+      <div class="section-tag">⭐ محصولات ویژه</div>
+      <h2 class="section-title">پرفروش‌ترین قطعات</h2>
+      <p class="section-desc">محبوب‌ترین محصولات فروشگاه فرهان پارت</p>
+    </div>
+    <div class="products-grid" id="featuredProducts">
+      <!-- Loaded by JS -->
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="shop-full.html" class="btn btn-primary btn-lg">مشاهده همه محصولات ←</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Banner -->
+<section class="stats-banner">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">+۱۵۰۰</div>
+        <div class="stat-label">محصول متنوع</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+۵۰۰۰</div>
+        <div class="stat-label">مشتری راضی</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">۴۸h</div>
+        <div class="stat-label">ارسال سریع</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">۱۰۰٪</div>
+        <div class="stat-label">ضمانت اصالت</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Preview -->
+<section class="section blog-preview">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">📝 مجله خودرو</div>
+      <h2 class="section-title">آخرین مقالات</h2>
+      <p class="section-desc">نکات فنی و آموزشی درباره نگهداری خودرو</p>
+    </div>
+    <div class="blog-grid" id="blogPreview">
+      <!-- Loaded by JS -->
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="blog.html" class="btn btn-outline btn-lg">مشاهده همه مقالات</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title">هنوز مطمئن نیستی کدوم قطعه لازمه؟</h2>
+      <p class="cta-desc">تماس بگیر، مشاوره رایگان بگیر و درست خرید کن!</p>
+      <a href="tel:09150770031" class="cta-btn">📞 تماس با مشاورین: ۰۹۱۵۰۷۷۰۰۳۱</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-icon">F</div>
+        <p>فروشگاه تخصصی لوازم یدکی خودرو فرهان پارت — ارائه‌دهنده قطعات اصل و باکیفیت برای انواع خودروهای ایرانی و خارجی.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener">📸</a>
+          <a href="tel:09150770031">📞</a>
+          <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e" target="_blank">📍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>دسترسی سریع</h3>
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="shop-full.html">فروشگاه</a></li>
+          <li><a href="credit.html">خرید اعتباری</a></li>
+          <li><a href="blog.html">مجله</a></li>
+          <li><a href="contact.html">تماس با ما</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>دسته‌بندی‌ها</h3>
+        <ul>
+          <li><a href="shop-full.html?cat=brakes">لنت ترمز</a></li>
+          <li><a href="shop-full.html?cat=suspension">تعلیق</a></li>
+          <li><a href="shop-full.html?cat=engine">موتوری</a></li>
+          <li><a href="shop-full.html?cat=electric">برقی</a></li>
+          <li><a href="shop-full.html?cat=filters">فیلترها</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>راهنما</h3>
+        <ul>
+          <li><a href="track-order.html">پیگیری سفارش</a></li>
+          <li><a href="faq.html#returns">شرایط بازگشت</a></li>
+          <li><a href="faq.html#privacy">حریم خصوصی</a></li>
+          <li><a href="faq.html">سوالات متداول</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © ۱۴۰۵ فرهان پارت — تمامی حقوق محفوظ است.
+    </div>
+  </div>
+
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="js/main.js?v=22"></script>
+<script src="js/auth.js?v=5"></script>
+<script src="js/cart.js?v=8"></script>
+<script>
+  // Init Swiper - single banner
+  new Swiper('.swiper-hero', {
+    speed: 600,
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    navigation: { nextEl: '.hero-arrow.next', prevEl: '.hero-arrow.prev' },
+  });
+
+  // Load featured products
+  async function loadFeatured() {
+    try {
+      const r = await fetch('/api/products?limit=100');
+      const d = await r.json();
+      if (!d.success || !d.data?.length) return;
+      const grid = document.getElementById('featuredProducts');
+      if (!grid) return;
+      grid.innerHTML = d.data.map(p => `
+        <div class="product-card" onclick="location.href='product.html?id=${p.id}'">
+          <div class="product-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            ${p.discount ? `<span class="product-badge">${p.discount}٪</span>` : ''}
+            <span class="product-status ${p.stock !== false ? 'in' : 'out'}">${p.stock !== false ? '✓ موجود' : '✕ ناموجود'}</span>
+            <button class="product-wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}',this)" data-id="${p.id}">♥</button>
+          </div>
+          <div class="product-info">
+            <div class="product-brand">${p.brand}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">
+              <span class="product-new-price">${formatPrice(p.discount ? Math.round(p.price * (1 - p.discount/100)) : p.price)}</span>
+              ${p.originalPrice && p.discount ? `<span class="product-old-price">${formatPrice(p.originalPrice)}</span>` : ''}
+            </div>
+            <div class="product-stock ${p.stock !== false ? 'in-stock' : 'out-stock'}">${p.stock === false ? 'ناموجود' : 'موجود'}</div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();addToCart('${p.id}')" ${p.stock === false ? 'disabled' : ''}>افزودن به سبد</button>
+          </div>
+        </div>
+      `).join('');
+      
+      // Update wishlist buttons
+      const wished = JSON.parse(localStorage.getItem('fp_wishlist') || '[]');
+      grid.querySelectorAll('.product-wishlist').forEach(b => {
+        if (wished.includes(b.dataset.id)) b.classList.add('wished');
+      });
+    } catch(e) { console.log('Featured load error', e); }
+  }
+
+  // Load blog preview
+  async function loadBlogPreview() {
+    try {
+      const r = await fetch('/api/blog/posts?limit=3');
+      const d = await r.json();
+      if (!d.success || !d.data?.length) return;
+      const grid = document.getElementById('blogPreview');
+      if (!grid) return;
+      grid.innerHTML = d.data.map(p => `
+        <div class="blog-card">
+          <div class="blog-img"><img src="${p.image || 'uploads/products-compressed/lent-brake.jpg'}" alt="${p.title}" loading="lazy"></div>
+          <div class="blog-body">
+            <span class="blog-tag">${p.category || 'خودرو'}</span>
+            <div class="blog-title">${p.title}</div>
+            <div class="blog-excerpt">${p.excerpt || p.content?.substring(0, 100) + '...'}</div>
+          </div>
+        </div>
+      `).join('');
+    } catch(e) { console.log('Blog load error', e); }
+  }
+
+  loadFeatured();
+  loadBlogPreview();
+</script>
+</body>
+</html>

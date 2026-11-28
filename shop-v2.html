@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      background: #0a0a0a; 
+      color: #fff; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 4px solid #ff6b35;
+    }
+    .logo { 
+      font-size: 48px; 
+      font-weight: 900; 
+      color: #ff6b35;
+      letter-spacing: 4px;
+    }
+    .subtitle { 
+      color: #888; 
+      margin-top: 10px; 
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
+    
+    .filters { 
+      display: flex; 
+      gap: 12px; 
+      margin-bottom: 40px; 
+      flex-wrap: wrap; 
+      justify-content: center;
+    }
+    .filter-btn {
+      background: #1a1a1a; 
+      border: 2px solid #333; 
+      color: #fff;
+      padding: 12px 24px; 
+      border-radius: 30px; 
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .filter-btn:hover { 
+      background: #ff6b35; 
+      border-color: #ff6b35;
+      transform: translateY(-2px);
+    }
+    .filter-btn.active { 
+      background: #ff6b35; 
+      border-color: #ff6b35;
+    }
+    
+    .products-grid {
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+      gap: 28px;
+    }
+    
+    .product-card {
+      background: #141414; 
+      border-radius: 16px; 
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid #2a2a2a;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+      border-color: #ff6b35;
+    }
+    
+    .product-image { 
+      height: 260px; 
+      background: #0a0a0a; 
+      position: relative;
+      overflow: hidden;
+    }
+    .product-image img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+    
+    .discount-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(229,62,62,0.4);
+    }
+    
+    .product-body { padding: 20px; }
+    .product-brand { 
+      color: #888; 
+      font-size: 13px; 
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .product-name { 
+      font-size: 16px; 
+      font-weight: 600; 
+      margin: 0 0 15px 0; 
+      line-height: 1.5;
+      height: 48px;
+      overflow: hidden;
+      color: #fff;
+    }
+    
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid #2a2a2a;
+    }
+    .price-current { 
+      color: #ff6b35; 
+      font-size: 22px; 
+      font-weight: bold;
+    }
+    
+    .add-btn {
+      background: linear-gradient(135deg, #ff6b35, #e8590c);
+      color: white; 
+      border: none; 
+      padding: 12px 24px;
+      border-radius: 10px; 
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+    }
+    .add-btn:hover {
+      background: linear-gradient(135deg, #ff8555, #ff6b35);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255,107,53,0.5);
+    }
+    
+    .loading { 
+      text-align: center; 
+      padding: 100px; 
+      color: #666; 
+      font-size: 20px;
+    }
+    .loading::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 50px;
+      border: 4px solid #333;
+      border-top-color: #ff6b35;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 20px auto 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    
+    .result-info { 
+      text-align: center; 
+      margin-top: 40px; 
+      color: #666; 
+      padding: 25px; 
+      border-top: 1px solid #2a2a2a;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">FARHAN PART</div>
+    <div class="subtitle">فروشگاه تخصصی لوازم یدکی خودرو</div>
+  </div>
+
+  <div class="container">
+    <div class="filters" id="categoryFilters">
+      <button class="filter-btn active" onclick="filterByCategory('all')">همه محصولات</button>
+      <button class="filter-btn" onclick="filterByCategory('brakes')">ترمز</button>
+      <button class="filter-btn" onclick="filterByCategory('suspension')">جلوبندی</button>
+      <button class="filter-btn" onclick="filterByCategory('engine')">موتوری</button>
+      <button class="filter-btn" onclick="filterByCategory('consumable')">مصرفی</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <div class="loading">⏳ در حال بارگذاری...</div>
+    </div>
+
+    <div class="result-info" id="resultInfo"></div>
+  </div>
+
+  <script>
+    var products = [];
+    
+    function formatPrice(price) {
+      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' تومان';
+    }
+    
+    function renderProducts(list) {
+      var grid = document.getElementById('productsGrid');
+      var info = document.getElementById('resultInfo');
+      
+      if (!list || list.length === 0) {
+        grid.innerHTML = '<div class="loading" style="color:#e53e3e">محصولی یافت نشد</div>';
+        info.textContent = '';
+        return;
+      }
+      
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        
+        // Build correct image path
+        var imgSrc = '';
+        if (p.image) {
+          imgSrc = p.image;
+        }
+        
+        html += '<article class="product-card">';
+        
+        // Discount badge
+        if (p.discount > 0) {
+          html += '<span class="discount-badge">' + p.discount + '% تخفیف</span>';
+        }
+        
+        // Image
+        html += '<div class="product-image">';
+        if (imgSrc) {
+          html += '<img src="' + imgSrc + '" alt="' + escapeHtml(p.name) + '" loading="lazy">';
+        } else {
+          html += '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#666;font-size:14px">بدون تصویر</div>';
+        }
+        html += '</div>';
+        
+        // Product info
+        html += '<div class="product-body">';
+        html += '<div class="product-brand">' + escapeHtml(p.brand || 'بدون برند') + '</div>';
+        html += '<h3 class="product-name">' + escapeHtml(p.name) + '</h3>';
+        
+        // Footer with price and button
+        html += '<div class="product-footer">';
+        html += '<span class="price-current">' + formatPrice(p.price) + '</span>';
+        html += '<button class="add-btn" onclick="addToCart(\'' + escapeJs(p.id) + '\',\'' + escapeJs(p.name) + '\')">🛒 خرید</button>';
+        html += '</div></div></article>';
+      }
+      
+      grid.innerHTML = html;
+      info.textContent = 'نمایش ' + list.length + ' محصول';
+    }
+    
+    function filterByCategory(catId) {
+      // Update buttons
+      var btns = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      event.target.classList.add('active');
+      
+      // Filter and render
+      var filtered = catId === 'all' 
+        ? products 
+        : products.filter(function(p) { return p.category === catId; });
+      
+      renderProducts(filtered);
+    }
+    
+    function addToCart(id, name) {
+      // Add to localStorage
+      var cart = JSON.parse(localStorage.getItem('fp_cart') || '{}');
+      if (cart[id]) {
+        cart[id].qty++;
+      } else {
+        cart[id] = { name: name, qty: 1 };
+      }
+      localStorage.setItem('fp_cart', JSON.stringify(cart));
+      
+      // Show feedback
+      alert('✓ ' + name + ' به سبد خرید اضافه شد!');
+    }
+    
+    // Helper functions
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(text));
+      return div.innerHTML;
+    }
+    
+    function escapeJs(text) {
+      return text.replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+    
+    // MAIN LOADER
+    console.log('Loading products...');
+    
+    fetch('/api/products')
+      .then(function(response) {
+        console.log('Response status:', response.status);
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+        }
+        return response.json();
+      })
+      .then(function(data) {
+        console.log('Data received:', data);
+        if (data && data.success && data.data) {
+          products = data.data;
+          console.log('Products loaded:', products.length);
+          renderProducts(products);
+        } else {
+          throw new Error('Invalid data format');
+        }
+      })
+      .catch(function(error) {
+        console.error('Error:', error);
+        document.getElementById('productsGrid').innerHTML = 
+          '<div class="loading" style="color:#e53e3e">❌ خطا در بارگذاری: ' + error.message + '</div>';
+      });
+  </script>
+</body>
+</html>

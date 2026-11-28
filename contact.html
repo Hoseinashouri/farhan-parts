@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تماس با ما | فرهان پارت</title>
+  <meta name="description" content="راه‌های ارتباطی با فروشگاه فرهان پارت - آدرس مشهد، اقدسیه ۲۲، رزم ۵ | تلفن: ۰۹۱۵۰۷۷۰۰۳۱">
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <!-- Open Graph -->
+  <meta property="og:title" content="تماس با ما | فرهان پارت">
+  <meta property="og:description" content="آدرس و اطلاعات تماس فروشگاه فرهان پارت در مشهد">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:3000/contact.html">
+  <meta property="og:locale" content="fa_IR">
+  <script src="js/ga-inline.js?v=1"></script>
+  <script src="js/lazy-load.js?v=1"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <style>
+    .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:32px; max-width:1000px; margin:0 auto; }
+    .contact-map iframe { max-width:100%; }
+    @media(max-width:768px) {
+      .contact-layout { grid-template-columns:1fr; gap:20px; }
+      .contact-card { padding:18px !important; }
+      .contact-map { height:240px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ CONTACT STRIP ═══ -->
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+  <div class="announce-bar"><div class="container"><span class="announce-item"><span class="announce-dot"></span>📞 پشتیبانی: ۰۹۱۵۰۷۷۰۰۳۱</span></div></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+        <div class="header-actions">
+          <button class="header-btn" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+          <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+          <button class="header-btn" id="cartToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="badge-count" id="cartCount">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+      <li><a href="index.html" class="nav-link">خانه</a></li>
+      <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+      <li class="nav-item">
+        <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+        <div class="mega-menu">
+          <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+          <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+          <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+          <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+          <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+          <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+        </div>
+      </li>
+      <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+      <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+      <li><a href="blog.html" class="nav-link">مجله</a></li>
+      <li><a href="contact.html" class="nav-link">تماس</a></li>
+    </ul>  </nav>
+
+  <div class="page-header"><div class="container">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><span class="current">تماس با ما</span></nav>
+    <h1 class="page-title">تماس با ما</h1>
+  </div></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="contact-layout">
+        
+        <!-- Contact Info -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="contact-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;display:flex;align-items:flex-start;gap:16px">
+            <div style="width:48px;height:48px;background:rgba(232,89,12,0.12);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📍</div>
+            <div>
+              <h2 style="font-size:15px;font-weight:700;margin-bottom:6px">آدرس فروشگاه</h2>
+              <p style="font-size:13px;color:var(--text-secondary);line-height:1.8">مشهد، اقدسیه ۲۲، رزم ۵<br>فروشگاه فرهان پارت</p>
+              <a href="https://maps.google.com" target="_blank" style="font-size:12px;color:var(--accent-primary);margin-top:8px;display:inline-flex;align-items:center;gap:4px">مسیریابی در گوگل مپ ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;display:flex;align-items:flex-start;gap:16px">
+            <div style="width:48px;height:48px;background:rgba(232,89,12,0.12);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">📞</div>
+            <div>
+              <h2 style="font-size:15px;font-weight:700;margin-bottom:6px">تلفن تماس</h2>
+              <a href="tel:09150770031" style="font-size:18px;font-weight:700;color:var(--accent-primary);direction:ltr;display:inline-block">09150770031</a>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:4px">پاسخگویی: شنبه تا پنجشنبه ۹ تا ۲۱</p>
+            </div>
+          </div>
+
+          <div class="contact-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;display:flex;align-items:flex-start;gap:16px">
+            <div style="width:48px;height:48px;background:rgba(232,89,12,0.12);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">💬</div>
+            <div>
+              <h2 style="font-size:15px;font-weight:700;margin-bottom:6px">پیام مستقیم</h2>
+              <a href="https://wa.me/989150770031" target="_blank" class="btn btn-outline btn-sm">ارسال پیام در واتساپ</a>
+            </div>
+          </div>
+
+          <div class="contact-card" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px">
+            <h2 style="font-size:15px;font-weight:700;margin-bottom:16px">ساعات کاری</h2>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary)">
+              <div style="display:flex;justify-content:space-between"><span>شنبه تا چهارشنبه</span><span style="color:var(--text-primary)">۹ صبح تا ۹ شب</span></div>
+              <div style="display:flex;justify-content:space-between"><span>پنجشنبه</span><span style="color:var(--text-primary)">۹ صبح تا ۸ شب</span></div>
+              <div style="display:flex;justify-content:space-between"><span>جمعه</span><span style="color:var(--danger)">تعطیل</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:32px">
+          <h2 style="font-size:20px;font-weight:800;margin-bottom:24px">ارسال پیام</h2>
+          <form onsubmit="handleContactForm(event)">
+            <div class="field-group"><label class="field-label">نام و نام خانوادگی</label><input type="text" class="field-input" required placeholder="نام شما"></div>
+            <div class="field-group"><label class="field-label">شماره موبایل</label><input type="tel" class="field-input" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11"></div>
+            <div class="field-group"><label class="field-label">موضوع</label>
+              <select class="field-input" required>
+                <option value="">انتخاب کنید...</option>
+                <option>استعلام موجودی قطعه</option>
+                <option>پیش سفارش</option>
+                <option>مشاوره فنی</option>
+                <option>پیگیری سفارش</option>
+                <option>گزارش مشکل</option>
+                <option>سایر</option>
+              </select>
+            </div>
+            <div class="field-group"><label class="field-label">متن پیام</label><textarea class="field-input" rows="5" required placeholder="پیام خود را بنویسید..." style="resize:vertical"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">ارسال پیام</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Store Map -->
+      <div style="margin-top:48px;max-width:1000px;margin-left:auto;margin-right:auto">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:16px;text-align:center">📍 فروشگاه ما در مشهد</h2>
+        <div class="contact-map" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);overflow:hidden;height:320px;position:relative">
+          <iframe src="https://neshan.org/maps/embed/places/54c1f3f371326dcfc92a7d72d46a606e?zoom=17&center=36.289,-59.526" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div style="position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,0.7);color:white;padding:6px 12px;border-radius:8px;font-size:12px">
+            <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" style="color:#fbbf24;text-decoration:underline">مسیریابی با Neshan ↗</a>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;justify-content:center;flex-wrap:wrap">
+          <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" class="btn btn-primary btn-sm">🗺️ مسیریابی Neshan</a>
+          <a href="https://www.google.com/maps?q=36.289,-59.526" target="_blank" class="btn btn-outline btn-sm">🗺️ Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ۱۴۰۵ فرهان پارت</span></div></div>
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+  <div class="cart-sidebar-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header"><h2 class="cart-title">سبد خرید</h2><button class="modal-close" onclick="toggleCart(false)">✕</button></div>
+    <div class="cart-body" id="cartBody"></div>
+  </aside>
+
+  <script src="js/main.js?v=22"></script>
+  <script src="js/cart.js?v=8"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', updateCartUI);
+    function handleContactForm(e) {
+      e.preventDefault();
+      alert('پیام شما با موفقیت ثبت شد. کارشناسان ما به زودی با شما تماس خواهند گرفت.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

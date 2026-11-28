@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درگاه پرداخت شبیهسازی شده | فرهان پارت</title>
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <style>
+    .pay-shell { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+    .pay-card { width: min(440px, 100%); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: 0 20px 60px rgba(0,0,0,.12); overflow: hidden; }
+    .pay-head { padding: 18px 22px; background: linear-gradient(135deg,#f59e0b,#ef4444); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .pay-head strong { font-size:15px; }
+    .pay-head span { font-size:11px; opacity:.9; }
+    .pay-body { padding: 22px; }
+    .pay-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--border-color); font-size:13px; }
+    .pay-row:last-of-type { border-bottom:0; }
+    .pay-row .value { font-weight:800; color:var(--text-primary); }
+    .pay-amount { text-align:center; padding:18px 0; }
+    .pay-amount .label { font-size:12px; color:var(--text-muted); }
+    .pay-amount .number { font-size:26px; font-weight:900; color:var(--accent-primary); margin-top:4px; }
+    .pay-input { width:100%; background:var(--bg-elevated); border:2px solid var(--border-color); border-radius:var(--radius-md); padding:11px 14px; color:var(--text-primary); font-family:inherit; font-size:14px; outline:none; }
+    .pay-input:focus { border-color:var(--accent-primary); }
+    .pay-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+    .pay-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+    .pay-btn { border:0; border-radius:var(--radius-md); padding:13px; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:.2s; }
+    .pay-btn.ok { background:linear-gradient(135deg,#16a34a,#22c55e); color:#fff; }
+    .pay-btn.fail { background:var(--bg-elevated); color:var(--text-secondary); border:1px solid var(--border-color); }
+    .pay-btn:hover { transform:translateY(-1px); filter:brightness(1.05); }
+    .pay-note { margin-top:16px; font-size:11px; color:var(--text-muted); text-align:center; line-height:1.8; }
+    .pay-missing { text-align:center; padding:40px 20px; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+        <div class="announce-item"><span class="announce-dot"></span>🔒 درگاه شبیهسازی شده — از اطلاعات واقعی کارت استفاده نکنید</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pay-shell">
+    <div class="pay-card">
+      <div class="pay-head"><h1 style="font-size:15px;margin:0">زرینپال · حالت تست</h1><span>Simulation Mode</span></div>
+      <div class="pay-body" id="payBody">
+        <div class="pay-row"><span>شماره سفارش</span><span class="value" id="payOrder">—</span></div>
+        <div class="pay-row"><span>کد authority</span><span class="value" id="payAuthority" dir="ltr" style="font-size:11px">—</span></div>
+        <div class="pay-amount"><div class="label">مبلغ قابل پرداخت</div><div class="number" id="payAmount">—</div></div>
+
+        <input class="pay-input" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="شماره کارت دلخواه (مثلاً 4111 1111 1111 1111)" autocomplete="off">
+        <div class="pay-grid">
+          <input class="pay-input" id="cardExp" maxlength="5" placeholder="تاریخ انقضا (12/30)" autocomplete="off">
+          <input class="pay-input" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="CVV (123)" autocomplete="off">
+        </div>
+
+        <div class="pay-actions">
+          <button class="pay-btn ok" type="button" onclick="finishPayment('success')">✅ پرداخت موفق</button>
+          <button class="pay-btn fail" type="button" onclick="finishPayment('cancel')">انصراف</button>
+        </div>
+        <div style="margin-top:10px"><button class="pay-btn fail" style="width:100%" type="button" onclick="finishPayment('failure')">پرداخت ناموفق (تست)</button></div>
+
+        <div class="pay-note">این صفحه فقط جریان پرداخت را شبیهسازی میکند. هیچ اطلاعاتی به درگاه واقعی ارسال نمیشود و شماره کارت ذخیره نمیشود.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+        <a href="faq.html">سوالات متداول</a>
+        <a href="track-order.html">پیگیری سفارش</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/payment.js?v=1"></script>
+  <script>
+    var currentAuthority = '';
+    var currentOrderId = '';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(location.search);
+      currentAuthority = params.get('authority') || '';
+      currentOrderId = params.get('order_id') || '';
+      var payment = FPPay.getPayment(currentAuthority);
+      var order = FPPay.getOrder(currentOrderId);
+
+      if (!payment || !order) {
+        document.getElementById('payBody').innerHTML =
+          '<div class="pay-missing"><h3>پرداخت یافت نشد</h3><p style="font-size:13px;color:var(--text-muted)">ممکن است لینک منقضی شده باشد.</p><a class="btn btn-primary" href="checkout.html">بازگشت به تسویه حساب</a></div>';
+        return;
+      }
+
+      document.getElementById('payOrder').textContent = order.id;
+      document.getElementById('payAuthority').textContent = currentAuthority;
+      document.getElementById('payAmount').textContent = FPPay.format(payment.amount);
+    });
+
+    function finishPayment(status) {
+      if (!currentAuthority) return;
+      var card = document.getElementById('cardNumber')?.value.replace(/\D/g, '') || '';
+      var masked = card ? '**** **** **** ' + card.slice(-4) : '';
+      var url = new URL('checkout.html', location.href);
+      url.searchParams.set('pay_status', status);
+      url.searchParams.set('authority', currentAuthority);
+      url.searchParams.set('order_id', currentOrderId);
+      if (status === 'success') {
+        url.searchParams.set('ref', 'SIM-' + Date.now().toString().slice(-8));
+        if (masked) url.searchParams.set('card', masked);
+      }
+      location.href = url.toString();
+    }
+  </script>
+  <script src="js/main.js?v=22"></script>
+</body>
+</html>

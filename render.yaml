@@ -1,0 +1,27 @@
+version: "1"
+services:
+  - type: web
+    name: farhan-parts
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    domains:
+      - farhanparts.ir
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BASE_URL
+        value: https://farhanparts.ir
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: ZARINPAL_MERCHANT_ID
+        sync: false

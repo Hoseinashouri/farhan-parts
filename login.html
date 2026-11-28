@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود / ثبت‌نام | فرهان پارت</title>
+  <meta name="description" content="ورود یا ثبت‌نام در فرهان پارت - فروشگاه آنلاین لوازم یدکی خودرو">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 20% 40%, rgba(245,158,11,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.05) 0%, transparent 50%), var(--bg-primary); }
+    .auth-card { width: 100%; max-width: 440px; position: relative; }
+    .auth-card::before { content:''; position:absolute; inset:-1px; border-radius:var(--radius-2xl); background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(59,130,246,0.2), transparent); z-index:-1; }
+    .auth-header { text-align: center; margin-bottom: 28px; }
+    .auth-logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; text-decoration: none; }
+    .auth-logo-icon { width: 44px; height: 44px; background: var(--accent-gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: white; }
+    .auth-logo-text { font-size: 22px; font-weight: 900; color: var(--text-primary); }
+    .auth-logo-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; }
+    .auth-tabs { display: flex; gap: 4px; background: var(--bg-elevated); border-radius: var(--radius-lg); padding: 4px; margin-bottom: 24px; }
+    .auth-tab { flex: 1; padding: 12px; text-align: center; font-size: 14px; font-weight: 700; color: var(--text-muted); border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; }
+    .auth-tab.active { background: var(--accent-gradient); color: white; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .account-exists-msg { display: none; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; font-size: 13px; }
+    .account-exists-msg.show { display: flex; align-items: center; gap: 8px; }
+    .password-toggle { position: relative; }
+    .password-toggle input { padding-left: 40px !important; }
+    .password-toggle button { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; }
+    .btn-wazaap { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    @media(max-width:480px){ .form-row{grid-template-columns:1fr;} .auth-card{margin:0 4px;} }
+  </style>
+</head>
+<body>
+
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+      <div class="header-actions">
+        <button class="header-btn" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+        <button class="header-btn" onclick="window.location.href='checkout.html'">🛒<span class="badge-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="index.html" class="auth-logo">
+        <div class="auth-logo-icon">F</div>
+        <div>
+          <div class="auth-logo-text">فرهان پارت</div>
+          <div class="auth-logo-sub">FARHAN PART</div>
+        </div>
+      </a>
+      <h1 class="auth-title" style="font-size:20px;font-weight:900;margin:10px 0 4px;color:var(--text-primary)">ورود به حساب کاربری</h1>
+      <p style="color:var(--text-muted);font-size:13px;margin-top:4px" id="authSubtitle">به حساب خود وارد شوید</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchTab('login')" data-tab="login">🔑 ورود</div>
+      <div class="auth-tab" onclick="switchTab('register')" data-tab="register">✨ ثبت‌نام</div>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+      <div class="account-exists-msg" id="existsMsg">
+        <span style="font-size:18px">ℹ️</span>
+        <span>این شماره قبلاً ثبت شده! <a href="#" onclick="switchTab('register');return false;" style="color:var(--accent-primary)">ثبت‌نام کنید</a></span>
+      </div>
+      
+      <div class="field-group">
+        <label class="field-label">شماره موبایل</label>
+        <input type="tel" id="loginPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required autocomplete="tel" autofocus>
+      </div>
+      
+      <div class="field-group password-toggle">
+        <label class="field-label">رمز عبور</label>
+        <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" required minlength="6">
+        <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
+      </div>
+      
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="rememberMe" style="accent-color:var(--accent-primary)"> مرا به خاطر بسپار
+        </label>
+        <a href="#" onclick="alert('برای بازیابی رمز با ۰۹۱۵۰۷۷۰۰۳۱ تماس بگیرید');return false;" style="color:var(--accent-primary)">فراموشی رمز؟</a>
+      </div>
+      
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">ورود به حساب</button>
+      
+      <div class="form-divider">یا</div>
+      
+      <button type="button" class="btn btn-outline btn-block btn-wazaap" onclick="window.open('https://wa.me/989150770031','_blank')">
+        📱 ورود از طریق واتساپ
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label">نام</label>
+          <input type="text" id="regName" class="field-input" placeholder="نام" required minlength="2">
+        </div>
+        <div class="field-group">
+          <label class="field-label">نام خانوادگی</label>
+          <input type="text" id="regFamily" class="field-input" placeholder="نام خانوادگی" required minlength="2">
+        </div>
+      </div>
+      
+      <div class="field-group">
+        <label class="field-label">شماره موبایل</label>
+        <input type="tel" id="regPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required>
+      </div>
+      
+      <div class="field-group password-toggle">
+        <label class="field-label">رمز عبور</label>
+        <input type="password" id="regPassword" class="field-input" placeholder="حداقل ۶ کاراکتر" required minlength="6">
+        <button type="button" onclick="togglePassword('regPassword', this)">👁️</button>
+      </div>
+      
+      <div class="field-group password-toggle">
+        <label class="field-label">تکرار رمز عبور</label>
+        <input type="password" id="regConfirm" class="field-input" placeholder="تکرار رمز عبور" required minlength="6">
+        <button type="button" onclick="togglePassword('regConfirm', this)">👁️</button>
+      </div>
+      
+      <div class="field-group">
+        <label class="field-label">استان</label>
+        <select id="regProvince" class="field-input" required>
+          <option value="">انتخاب استان...</option>
+          <option value="خراسان رضوی">خراسان رضوی</option>
+          <option value="تهران">تهران</option>
+          <option value="اصفهان">اصفهان</option>
+          <option value="فارس">فارس</option>
+          <option value="خوزستان">خوزستان</option>
+          <option value="مازندران">مازندران</option>
+          <option value="گیلان">گیلان</option>
+          <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+          <option value="آذربایجان غربی">آذربایجان غربی</option>
+          <option value="کرمان">کرمان</option>
+          <option value="其他地区">سایر استان‌ها</option>
+        </select>
+      </div>
+      
+      <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:20px;font-size:13px;cursor:pointer;line-height:1.8">
+        <input type="checkbox" id="regTerms" required style="accent-color:var(--accent-primary);margin-top:3px">
+        <span><a href="#" style="color:var(--accent-primary)" onclick="alert('قوانین و مقررات سایت فرهان پارت');return false;">شرایط و قوانین</a> سایت را مطالعه کرده و می‌پذیرم.</span>
+      </label>
+      
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="regBtn">ثبت‌نام</button>
+    </form>
+
+    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted)">
+      نیاز به کمک دارید؟ <a href="contact.html" style="color:var(--accent-primary)">تماس با ما</a>
+    </p>
+  </div>
+</div>
+
+<footer class="site-footer" style="padding:20px 0">
+  <div class="container"><span style="font-size:12px;color:var(--text-muted)">© ۱۴۰۵ فرهان پارت — تمامی حقوق محفوظ است</span></div>
+
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+<script src="js/main.js?v=22"></script>
+<script src="js/cart.js?v=8"></script>
+<script>
+  // ===== Tab Switching =====
+  function switchTab(tab) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+    document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+    document.getElementById('authSubtitle').textContent = tab === 'login' ? 'به حساب خود وارد شوید' : 'حساب جدید بسازید';
+    document.getElementById('existsMsg').classList.remove('show');
+  }
+
+  // ===== Password Toggle =====
+  function togglePassword(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁️'; }
+  }
+
+  // ===== Login Handler =====
+  async function handleLogin(e) {
+    e.preventDefault();
+    const phone = document.getElementById('loginPhone').value.trim();
+    const password = document.getElementById('loginPass').value;
+    const btn = document.getElementById('loginBtn');
+    
+    btn.disabled = true; btn.innerHTML = '⏳ بررسی...';
+    
+    try {
+      const r = await fetch('/api/auth/login', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ phone, password })
+      });
+      const d = await r.json();
+      
+      if (d.success) {
+        localStorage.setItem('farhan_auth', JSON.stringify({ name: d.data.user.name, phone: d.data.user.phone, role: d.data.user.role }));
+        if (document.getElementById('rememberMe').checked) {
+          localStorage.setItem('fp_remember', phone);
+        }
+        showToast(`سلام ${d.data.user.name}! خوش آمدید 👋`, 'success');
+        setTimeout(() => window.location.href = 'index.html', 800);
+      } else {
+        showToast(d.message || 'خطا در ورود', 'error');
+      }
+    } catch(err) {
+      showToast('خطا در ارتباط با سرور', 'error');
+    }
+    
+    btn.disabled = false; btn.innerHTML = 'ورود به حساب';
+  }
+
+  // ===== Register Handler =====
+  async function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const family = document.getElementById('regFamily').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+    const province = document.getElementById('regProvince').value;
+    const btn = document.getElementById('regBtn');
+    
+    if (password !== confirm) { showToast('رمز عبور و تکرار آن مطابقت ندارند', 'error'); return; }
+    if (!name || !family || !phone || !password || !province) { showToast('لطفاً تمام فیلدها را پر کنید', 'warning'); return; }
+    
+    btn.disabled = true; btn.innerHTML = '⏳ ثبت...';
+    
+    try {
+      const r = await fetch('/api/auth/register', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ name: name + ' ' + family, phone, password })
+      });
+      const d = await r.json();
+      
+      if (d.success) {
+        localStorage.setItem('farhan_auth', JSON.stringify({ name: name + ' ' + family, phone, role: 'customer' }));
+        localStorage.setItem('fp_token', d.data.token);
+        showToast(`ثبت‌نام موفق! خوش آمدید ${name} 🎉`, 'success');
+        setTimeout(() => window.location.href = 'index.html', 800);
+      } else if (d.message?.includes('قبلا')) {
+        showToast('این شماره قبلاً ثبت شده! لطفاً وارد شوید.', 'warning');
+        setTimeout(() => switchTab('login'), 2000);
+      } else {
+        showToast(d.message || 'خطا در ثبت‌نام', 'error');
+      }
+    } catch(err) {
+      showToast('خطا در ارتباط با سرور', 'error');
+    }
+    
+    btn.disabled = false; btn.innerHTML = 'ثبت‌نام';
+  }
+
+  // ===== Auto-check existing account when typing phone in login =====
+  let checkTimeout;
+  document.getElementById('loginPhone')?.addEventListener('input', function() {
+    clearTimeout(checkTimeout);
+    const phone = this.value.trim();
+    if (phone.length < 10) return;
+    
+    checkTimeout = setTimeout(async () => {
+      try {
+        const r = await fetch('/api/auth/check-exists', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ phone })
+        });
+        const d = await r.json();
+        if (d.success && d.exists) {
+          document.getElementById('existsMsg').classList.add('show');
+          document.querySelector('#existsMsg span:last-child').innerHTML = 
+            `✅ <strong>${d.name}</strong> — حساب شما وجود دارد. رمز عبور را وارد کنید.`;
+        } else {
+          document.getElementById('existsMsg').classList.remove('show');
+        }
+      } catch {}
+    }, 500);
+  });
+
+  // ===== Load remembered phone =====
+  (function() {
+    const remembered = localStorage.getItem('fp_remember');
+    if (remembered) {
+      document.getElementById('loginPhone').value = remembered;
+      document.getElementById('rememberMe').checked = true;
+    }
+  })();
+
+  // Cart badge
+  document.addEventListener('DOMContentLoaded', updateCartUI);
+</script>
+<style>
+  .form-divider { text-align:center; margin:20px 0; position:relative; }
+  .form-divider::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--border-color); }
+  .form-divider span { background:var(--bg-card); padding:0 12px; position:relative; color:var(--text-muted); font-size:13px; }
+</style>
+</body>
+</html>

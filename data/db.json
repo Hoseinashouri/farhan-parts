@@ -1,0 +1,796 @@
+{
+  "users": [],
+  "orders": [],
+  "products": [
+    {
+      "id": "FP-001",
+      "name": "لنت ترمز جلو دیسکی ایساکو مدل 1620100797",
+      "sku": "FP-001",
+      "category": "brakes",
+      "brand": "ایساکو",
+      "price": 16900000,
+      "discount": 5,
+      "originalPrice": 17800000,
+      "stock": false,
+      "description": "لنت ترمز جلو دیسکی شرکتی ایساکو مناسب پژو 405، پارس و سمند.",
+      "specs": {
+        "weight": "0.5kg",
+        "origin": "ایران",
+        "warranty": "6 ماه"
+      },
+      "compatible_cars": [
+        "پژو 405",
+        "پژو پارس",
+        "سمند"
+      ],
+      "created_at": 1795264563701,
+      "views": 1,
+      "sales": 1,
+      "image": "uploads/products-compressed/lent-brake.jpg"
+    },
+    {
+      "id": "FP-002",
+      "name": "کمک فنر عقب ایساکو مدل 1500200999",
+      "sku": "FP-002",
+      "category": "suspension",
+      "brand": "ایساکو",
+      "price": 36500000,
+      "discount": 5,
+      "originalPrice": 38400000,
+      "stock": true,
+      "description": "کمک فنر عقب شرکتی ایساکو مناسب پژو 206 تیپ 2.",
+      "specs": {
+        "weight": "2.1kg",
+        "origin": "ایران",
+        "warranty": "12 ماه"
+      },
+      "compatible_cars": [
+        "پژو 206 تیپ 2",
+        "پژو 206 تیپ 5"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/shock-absorber.jpg"
+    },
+    {
+      "id": "FP-003",
+      "name": "تسمه تایم MotoPower سایپا مدل 502242-POU",
+      "sku": "FP-003",
+      "category": "engine",
+      "brand": "سایپا یدک",
+      "price": 18900000,
+      "discount": 5,
+      "originalPrice": 19900000,
+      "stock": true,
+      "description": "تسمه تایم شرکتی سایپا یدک مناسب انواع پراید.",
+      "specs": {
+        "length": "1.2m",
+        "teeth": 136,
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید صندوق‌دار"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/timing-belt.jpg"
+    },
+    {
+      "id": "FP-004",
+      "name": "وایر شمع یورو 4 سایپا مدل 102014",
+      "sku": "FP-004",
+      "category": "consumable",
+      "brand": "سایپا یدک",
+      "price": 15400000,
+      "discount": 5,
+      "originalPrice": 16200000,
+      "stock": true,
+      "description": "وایر شمع یورو 4 شرکتی سایپا یدک مناسب تیبا 1.",
+      "specs": {
+        "wire_length": "35cm",
+        "resistance": "5 kohm",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "تیبا 1",
+        "تیبا 2",
+        "ساینا"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/spark-wire.jpg"
+    },
+    {
+      "id": "FP-005",
+      "name": "توپی سرکمک سایپا مدل 502538",
+      "sku": "FP-005",
+      "category": "suspension",
+      "brand": "سایپا یدک",
+      "price": 9800000,
+      "discount": 5,
+      "originalPrice": 10300000,
+      "stock": true,
+      "description": "توپی سرکمک شرکتی سایپا یدک مناسب پراید صبا.",
+      "specs": {
+        "material": "فولاد سخت‌کاری شده",
+        "weight": "0.8kg",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید 131"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/strut-mount.jpg"
+    },
+    {
+      "id": "FP-006",
+      "name": "مجموعه جلوبندی کامل 10 تکه امیرنیا",
+      "sku": "FP-006",
+      "category": "suspension",
+      "brand": "امیرنیا",
+      "price": 93000000,
+      "discount": 5,
+      "originalPrice": 98000000,
+      "stock": true,
+      "description": "مجموعه کامل جلوبندی 10 تکه امیرنیا مناسب کوییک.",
+      "specs": {
+        "pieces": 10,
+        "origin": "ایران",
+        "warranty": "18 ماه"
+      },
+      "compatible_cars": [
+        "کوییک",
+        "کوییک R",
+        "ساینا اس"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/suspension-kit.jpg"
+    },
+    {
+      "id": "FP-007",
+      "name": "فیلتر روغن سرکان مدل SF 7241 پایه کوتاه",
+      "sku": "FP-007",
+      "category": "consumable",
+      "brand": "سرکان",
+      "price": 750000,
+      "discount": 0,
+      "originalPrice": 750000,
+      "stock": false,
+      "description": "فیلتر روغن موتور سرکان مدل پایه کوتاه مناسب پژو 206.",
+      "specs": {
+        "type": "کاغذی",
+        "base": "کوتاه",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "پژو 206",
+        "پژو 405"
+      ],
+      "created_at": 1795264563701,
+      "sales": 2,
+      "image": "uploads/products-compressed/oil-filter.jpg"
+    },
+    {
+      "id": "FP-008",
+      "name": "دیسک ترمز جلو ایساکو مدل 0670204501",
+      "sku": "FP-008",
+      "category": "brakes",
+      "brand": "ایساکو",
+      "price": 6300000,
+      "discount": 0,
+      "originalPrice": 6300000,
+      "stock": true,
+      "description": "دیسک ترمز جلو ایساکو مناسب سورن EF7.",
+      "specs": {
+        "diameter": "243mm",
+        "thickness": "19mm",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "سورن",
+        "دنا",
+        "دنا پلاس"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/brake-disc.jpg"
+    },
+    {
+      "id": "FP-009",
+      "name": "شمع موتور NGK مدل LZKR6AGP-E پلاتینیوم",
+      "sku": "FP-009",
+      "category": "consumable",
+      "brand": "NGK",
+      "price": 6000000,
+      "discount": 0,
+      "originalPrice": 6000000,
+      "stock": true,
+      "description": "شمع موتور NGK پلاتینیوم مناسب کیا پیکانتو (بسته 4 عددی).",
+      "specs": {
+        "count": 4,
+        "electrode": "پلاتینیوم",
+        "origin": "ژاپن"
+      },
+      "compatible_cars": [
+        "پیکانتو",
+        "kia Picanto"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/spark-plug.jpg"
+    },
+    {
+      "id": "FP-010",
+      "name": "پمپ هیدرولیک فرمان هارینگتون",
+      "sku": "FP-010",
+      "category": "suspension",
+      "brand": "هارینگتون",
+      "price": 17200000,
+      "discount": 0,
+      "originalPrice": 17200000,
+      "stock": true,
+      "description": "پمپ هیدرولیک فرمان هرینگتون مناسب رنو تندر 90.",
+      "specs": {
+        "pressure": "100 bar",
+        "volume": "1.5L",
+        "origin": "آلمان"
+      },
+      "compatible_cars": [
+        "تندر 90",
+        "لوگان",
+        "ساندیرو"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/power-steering.jpg"
+    },
+    {
+      "id": "FP-011",
+      "name": "شیشه بالابر جلو زانتیایی پراید",
+      "sku": "FP-011",
+      "category": "interior",
+      "brand": "اِزم",
+      "price": 29850000,
+      "discount": 5,
+      "originalPrice": 31400000,
+      "stock": true,
+      "description": "شیشه بالابر جلو زانتیایی مناسب پراید صبا.",
+      "specs": {
+        "type": "برقی",
+        "position": "جلو چپ",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "پراید صبا",
+        "پراید 131"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/window-regulator.jpg"
+    },
+    {
+      "id": "FP-012",
+      "name": "واتر پمپ ایساکو مناسب پژو 206",
+      "sku": "FP-012",
+      "category": "engine",
+      "brand": "ایساکو",
+      "price": 4200000,
+      "discount": 0,
+      "originalPrice": 4200000,
+      "stock": false,
+      "description": "واتر پمپ شرکتی ایساکو مناسب پژو 206.",
+      "specs": {
+        "impeller": "فلزی",
+        "seal": "مهره‌ای",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "پژو 206",
+        "پژو 405"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/water-pump.jpg"
+    },
+    {
+      "id": "FP-013",
+      "name": "فیلتر هوا موتور سرکان مدل SF 1342",
+      "sku": "FP-013",
+      "category": "consumable",
+      "brand": "سرکان",
+      "price": 950000,
+      "discount": 0,
+      "originalPrice": 950000,
+      "stock": true,
+      "description": "فیلتر هوای موتور سرکان مناسب کوییک.",
+      "specs": {
+        "type": "کاغذی",
+        "inlet_diameter": "120mm",
+        "origin": "ایران"
+      },
+      "compatible_cars": [
+        "کوییک",
+        "ساینا",
+        "تیبا"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/air-filter.jpg"
+    },
+    {
+      "id": "FP-014",
+      "name": "لنت ترمز جلو امکو مدل 95511128",
+      "sku": "FP-014",
+      "category": "brakes",
+      "brand": "اتحاد موتور",
+      "price": 4300000,
+      "discount": 0,
+      "originalPrice": 4300000,
+      "stock": true,
+      "description": "لنت ترمز جلو امکو مناسب برلیانس H320 و H330.",
+      "specs": {
+        "type": "نیم‌فلزی",
+        "weight": "0.6kg",
+        "origin": "کره جنوبی"
+      },
+      "compatible_cars": [
+        "برلیانس H320",
+        "برلیانس H330"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/lent-amko.jpg"
+    },
+    {
+      "id": "FP-015",
+      "name": "تسمه دینام فانتوم مدل 4PK885",
+      "sku": "FP-015",
+      "category": "engine",
+      "brand": "فانتوم",
+      "price": 1200000,
+      "discount": 0,
+      "originalPrice": 1200000,
+      "stock": true,
+      "description": "تسمه دینام فانتوم مناسب ساینا یورو 4.",
+      "specs": {
+        "length": "885mm",
+        "profile": "4PK",
+        "origin": "ترکیه"
+      },
+      "compatible_cars": [
+        "ساینا",
+        "تیبا",
+        "پراید"
+      ],
+      "created_at": 1795264563701,
+      "image": "uploads/products-compressed/alternator-belt.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": "body",
+      "name": "بدنه",
+      "slug": "بدنه",
+      "icon": "🚪",
+      "count": 12,
+      "subcategories": [
+        "آینه",
+        "درب",
+        "کاپوت",
+        "چراغ",
+        "گلگیر"
+      ]
+    },
+    {
+      "id": "brakes",
+      "name": "ترمز",
+      "slug": "ترمز",
+      "icon": "⚙️",
+      "count": 18,
+      "subcategories": [
+        "لنت ترمز",
+        "دیسک ترمز",
+        "کاسه ترمز",
+        "سیال ترمز"
+      ]
+    },
+    {
+      "id": "suspension",
+      "name": "جلوبندی و تعلیق",
+      "slug": "جلوبندی",
+      "icon": "🔧",
+      "count": 24,
+      "subcategories": [
+        "کمک فنر",
+        "فنر",
+        "سیبک",
+        "طبق",
+        "موجگیر",
+        "پلوس",
+        "دسته موتور"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "موتوری",
+      "slug": "موتوری",
+      "icon": "🚗",
+      "count": 32,
+      "subcategories": [
+        "تسمه تایم",
+        "واتر پمپ",
+        "ترموستات",
+        "سرسیلندر"
+      ]
+    },
+    {
+      "id": "consumable",
+      "name": "لوازم مصرفی",
+      "slug": "لوازم-مصرفی",
+      "icon": "🛢️",
+      "count": 15,
+      "subcategories": [
+        "فیلتر روغن",
+        "فیلتر هوا",
+        "فیلتر کابین",
+        "صافی بنزین",
+        "شمع موتور"
+      ]
+    },
+    {
+      "id": "electrical",
+      "name": "قطعات برقی",
+      "slug": "قطعات-برقی",
+      "icon": "⚡",
+      "count": 20,
+      "subcategories": [
+        "استارت",
+        "دینam",
+        "کوئل",
+        "سنسور",
+        "رله"
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "قطعات داخل اتاق",
+      "slug": "قطعات-داخل-اتاق",
+      "icon": "💺",
+      "count": 10,
+      "subcategories": [
+        "شیشه بالابر",
+        "دستگیره درب",
+        "آفتابگیر"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "نظافت و نگهداری",
+      "slug": "نظافت-نگهداری",
+      "icon": "🧹",
+      "count": 14,
+      "subcategories": [
+        "شامپو بدنه",
+        "واکس و پولیش",
+        "اسپری موتورشوی"
+      ]
+    },
+    {
+      "id": "oil",
+      "name": "روغن و روان‌کننده",
+      "slug": "روغن-روان‌کننده",
+      "icon": "🛢️",
+      "count": 8,
+      "subcategories": [
+        "روغن موتور",
+        "روغن ترز",
+        "ضد یخ",
+        "گریس"
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "id": "isaco",
+      "name": "ایساکو",
+      "logo": "",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "saipa-yadak",
+      "name": "سایپا یدک",
+      "logo": "",
+      "color": "#22c55e"
+    },
+    {
+      "id": "ezam",
+      "name": "اِزم (عظام)",
+      "logo": "",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "amirnia",
+      "name": "امیرنیا",
+      "logo": "",
+      "color": "#ef4444"
+    },
+    {
+      "id": "serkan",
+      "name": "سرکان",
+      "logo": "",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "behran",
+      "name": "بهران فیلتر",
+      "logo": "",
+      "color": "#06b6d4"
+    },
+    {
+      "id": "harrington",
+      "name": "هارینگتون",
+      "logo": "",
+      "color": "#ec4899"
+    },
+    {
+      "id": "ngk",
+      "name": "NGK",
+      "logo": "",
+      "color": "#f97316"
+    },
+    {
+      "id": "bosch",
+      "name": "بوش BOSCH",
+      "logo": "",
+      "color": "#6366f1"
+    },
+    {
+      "id": "iran-carb",
+      "name": "ایران کاربراتور",
+      "logo": "",
+      "color": "#14b8a6"
+    },
+    {
+      "id": "azin",
+      "name": "آذین پارت",
+      "logo": "",
+      "color": "#a855f7"
+    },
+    {
+      "id": "telda",
+      "name": "تلدا",
+      "logo": "",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "elyas",
+      "name": "الیاس",
+      "logo": "",
+      "color": "#fb923c"
+    },
+    {
+      "id": "pars-lent",
+      "name": "پارس لنت",
+      "logo": "",
+      "color": "#4ade80"
+    },
+    {
+      "id": "libero",
+      "name": "لیبرو LIBERO",
+      "logo": "",
+      "color": "#f472b6"
+    },
+    {
+      "id": "fag",
+      "name": "FAG",
+      "logo": "",
+      "color": "#38bdf8"
+    }
+  ],
+  "cars": [
+    {
+      "brand": "ایران خودرو",
+      "models": [
+        "پژو 206 تیپ 2",
+        "پژو 206 تیپ 5",
+        "پژو 206 تیپ 6",
+        "پژو 405",
+        "پژو پارس",
+        "سمند",
+        "سمند LX",
+        "سمند EF7",
+        "پارس TX",
+        "دنا",
+        "دنا پلاس",
+        "رایکا"
+      ]
+    },
+    {
+      "brand": "سایپا",
+      "models": [
+        "پراید صba",
+        "پراید صندوق‌دار",
+        "پراید 131",
+        "پراید 132",
+        "تیبا 1",
+        "تیبا 2",
+        "ساینا",
+        "ساینا اس",
+        "کوییک",
+        "کوییک R",
+        "کوییک رعد",
+        "شاهین"
+      ]
+    },
+    {
+      "brand": "برلیانس",
+      "models": [
+        "برلیانس H330",
+        "برلیانس H330 Cross",
+        "برلیانس H530"
+      ]
+    },
+    {
+      "brand": "هیوندای",
+      "models": [
+        "النترا",
+        "سوناتا",
+        "توسی",
+        "سانتافه",
+        "پراتو",
+        "کرنا",
+        "اکسنت",
+        "کونا",
+        "Venue"
+      ]
+    },
+    {
+      "brand": "کیا",
+      "models": [
+        "پیکانتو",
+        "ریو",
+        "سراتو",
+        "اپتیما",
+        "Sportage",
+        "Sorento",
+        "K5"
+      ]
+    },
+    {
+      "brand": "رنو",
+      "models": [
+        "تندر 90 (لوگان)",
+        "ساندیرو",
+        "لاگونا",
+        "مگان"
+      ]
+    },
+    {
+      "brand": "چري",
+      "models": [
+        "تیگو 7",
+        "تیگو 8",
+        "آریزو 5",
+        "آریزو 6"
+      ]
+    },
+    {
+      "brand": "ام وی ام",
+      "models": [
+        "X22",
+        "X33",
+        "X55",
+        "S5"
+      ]
+    },
+    {
+      "brand": "جاک",
+      "models": [
+        "J3",
+        "J4",
+        "J5",
+        "J7",
+        "S5"
+      ]
+    },
+    {
+      "brand": "تویوتا",
+      "models": [
+        "کمری",
+        "COROLLA",
+        "RAV4"
+      ]
+    },
+    {
+      "brand": "نیسان",
+      "models": [
+        "مراتی",
+        "پاترول",
+        "التیما"
+      ]
+    },
+    {
+      "brand": "فونیکس",
+      "models": [
+        "تارا",
+        "اِی+",
+        "جیان",
+        "کاو"
+      ]
+    }
+  ],
+  "settings": {
+    "site_name": "فرهان پارت",
+    "site_slug": "farhan-parts",
+    "currency": "تومان",
+    "tax_percent": 9,
+    "free_shipping_min": 5000000,
+    "shipping_cost": 35000,
+    "contact_phone": "09150770031",
+    "contact_address": "مشهد، اقدسیه ۲۲، رزم ۵",
+    "return_days": 7,
+    "announcement_bar": true,
+    "credit_purchase_active": true
+  },
+  "banners": [
+    {
+      "id": 1,
+      "title": "خرید اعتباری با اسنپ‌پی",
+      "subtitle": "الان بخر، ۴ قسطه پرداخت کن",
+      "color": "#3b82f6",
+      "link": "/credit.html",
+      "active": true
+    },
+    {
+      "id": 2,
+      "title": "خرید اعتباری با دیجی‌پی",
+      "subtitle": "پرداخت آسان تا ۶ ماه",
+      "color": "#f97316",
+      "link": "/credit.html",
+      "active": true
+    },
+    {
+      "id": 3,
+      "title": "ارسال رایگان بالای ۵ میلیون",
+      "subtitle": "سفارش‌های بالای ۵ میلیون تومان رایگان",
+      "color": "#22c55e",
+      "link": "/shop-full.html",
+      "active": true
+    }
+  ],
+  "payments": [],
+  "reviews": [],
+  "coupons": [
+    {
+      "id": "CPN-WELCOME",
+      "code": "WELCOME10",
+      "name": "تخفیف خوش‌آمدگویی",
+      "type": "percent",
+      "value": 10,
+      "min_order": 500000,
+      "max_discount": 50000,
+      "active": true,
+      "expires_at": 1826869400030,
+      "usages": 1,
+      "max_uses": null
+    },
+    {
+      "id": "CPN-SALE",
+      "code": "SALE20",
+      "name": "فروش ویژه ۲۰ درصد",
+      "type": "percent",
+      "value": 20,
+      "min_order": 1000000,
+      "max_discount": 200000,
+      "active": true,
+      "expires_at": 1797925400030,
+      "usages": 0,
+      "max_uses": 100
+    },
+    {
+      "id": "CPN-FREESHIP",
+      "code": "FREESHIP",
+      "name": "ارسال رایگان",
+      "type": "fixed",
+      "value": 35000,
+      "min_order": 0,
+      "max_discount": 35000,
+      "active": true,
+      "expires_at": 1803109400030,
+      "usages": 0,
+      "max_uses": null
+    }
+  ]
+}

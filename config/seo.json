@@ -1,0 +1,19 @@
+{
+  "baseUrl": "https://farhanparts.ir",
+  "siteName": "فرهان پارت",
+  "googleSiteVerification": "",
+  "business": {
+    "name": "فروشگاه لوازم یدکی فرهان پارت",
+    "telephone": "+989150770031",
+    "email": "info@farhanparts.ir",
+    "address": {
+      "streetAddress": "اقدسیه ۲۲، رزم ۵",
+      "addressLocality": "مشهد",
+      "addressRegion": "خراسان رضوی",
+      "addressCountry": "IR"
+    },
+    "geo": { "latitude": 36.3215, "longitude": 59.4920 },
+    "priceRange": "ریال",
+    "openingHours": "Sat-Thu 09:00-20:00"
+  }
+}

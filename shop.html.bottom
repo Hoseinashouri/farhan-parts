@@ -1,0 +1,108 @@
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Shop-specific logic
+    function getParams() {
+      const params = new URLSearchParams(window.location.search);
+      return { cat: params.get('cat'), brand: params.get('brand'), q: params.get('q'), sort: params.get('sort') };
+    }
+
+    async function loadShopData() {
+      try {
+        // Load products
+        const prodsRes = await fetch('data/products.json');
+        const prodsData = await prodsRes.json();
+        productsData = prodsData;
+
+        // Load categories
+        const catsRes = await fetch('data/categories.json');
+        const catsData = await catsRes.json();
+        categoriesData = catsData.categories || [];
+
+        // Load brands
+        const brandsRes = await fetch('data/brands.json');
+        const brandsDataRes = await brandsRes.json();
+        brandsData = brandsDataRes;
+
+        // Render category tree
+        const catContainer = document.getElementById('categoryTree');
+        if (catContainer && categoriesData.length) {
+          catContainer.innerHTML = categoriesData.map(cat => `
+            <a href="shop.html?cat=${cat.id}" class="category-tree-item">
+              <span>${cat.name}</span>
+              <span class="count">${toPersianNum(cat.count || 0)}</span>
+            </a>
+          `).join('');
+        }
+
+        // Render brand filter
+        const brandContainer = document.getElementById('brandFilter');
+        if (brandContainer && brandsData.brands) {
+          brandContainer.innerHTML = '<a href="shop.html" class="category-tree-item active"><span>همه برندها</span></a>' + 
+            brandsData.brands.map(b => `
+              <a href="shop.html?brand=${b.slug}" class="category-tree-item">
+                <span>${b.name}</span>
+              </a>
+            `).join('');
+        }
+
+        // Apply filters and render products
+        applyFilters();
+        updateCartUI();
+
+      } catch (err) {
+        console.error('Error loading shop data:', err);
+        const countEl = document.getElementById('resultCount');
+        if (countEl) countEl.textContent = 'خطا در بارگذاری';
+      }
+    }
+
+    function applyFilters() {
+      const params = getParams();
+      let items = [...(productsData.products || [])];
+
+      // Category filter
+      if (params.cat) {
+        items = items.filter(p => p.category === params.cat);
+      }
+
+      // Brand filter  
+      if (params.brand) {
+        items = items.filter(p => p.brand.toLowerCase().includes(params.brand));
+      }
+
+      // Sort
+      const sort = document.getElementById('sortSelect')?.value || 'default';
+      switch(sort) {
+        case 'price-asc': items.sort((a,b) => a.price - b.price); break;
+        case 'price-desc': items.sort((a,b) => b.price - a.price); break;
+        case 'discount': items.sort((a,b) => (b.discount||0) - (a.discount||0)); break;
+        case 'name': items.sort((a,b) => a.name.localeCompare(b.name, 'fa')); break;
+      }
+
+      // Render
+      const grid = document.getElementById('shopProductsGrid');
+      if (grid) {
+        grid.innerHTML = items.map(p => createProductCard(p)).join('');
+      }
+      
+      const countEl = document.getElementById('resultCount');
+      if (countEl) {
+        countEl.innerHTML = `نمایش <strong>${toPersianNum(items.length)}</strong> محصول`;
+      }
+    }
+
+    function setView(view) {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      const grid = document.getElementById('shopProductsGrid');
+      if (grid) {
+        grid.style.gridTemplateColumns = view === 'list' ? '1fr' : '';
+      }
+    }
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', loadShopData);
+  </script>
+</body>
+</html>

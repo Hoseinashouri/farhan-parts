@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0f0f0f; color:#fff; font-family:Tahoma,sans-serif; min-height:100vh; }
+    .header { background:linear-gradient(135deg,#1a1a2e,#0f0f1a); padding:30px; text-align:center; border-bottom:3px solid #ff6b35; }
+    .logo { font-size:40px; font-weight:bold; color:#ff6b35; }
+    .container { max-width:1400px; margin:0 auto; padding:20px; }
+    h1 { text-align:center; color:#ff6b35; margin:20px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .card { background:#1a1a1a; border-radius:12px; overflow:hidden; border:1px solid #333; position:relative; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(255,107,53,0.3); border-color:#ff6b35; }
+    .img { height:200px; overflow:hidden; }
+    .img img { width:100%; height:100%; object-fit:cover; transition:transform 0.3s; }
+    .card:hover .img img { transform:scale(1.05); }
+    .info { padding:15px; }
+    .brand { color:#888; font-size:12px; }
+    .name { font-size:14px; margin:8px 0; height:40px; overflow:hidden; }
+    .price { color:#ff6b35; font-size:18px; font-weight:bold; }
+    .btn { background:#ff6b35; color:white; border:none; padding:10px; width:100%; border-radius:6px; cursor:pointer; margin-top:10px; font-size:14px; }
+    .btn:hover { background:#e8590c; }
+  </style>
+</head>
+<body>
+  <div class="header"><div class="logo">FARHAN PART</div></div>
+  <div class="container">
+    <h1>🛒 فروشگاه محصولات</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+<script type="text/javascript">
+var products = [  {"id":"FP-001","name":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø¯ÛŒØ³Ú©ÛŒ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 1620100797","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":16900000,"discount":5,"image":"/uploads/brake-pad.jpg"},  {"id":"FP-002","name":"Ú©Ù…Ú© ÙÙ†Ø± Ø¹Ù‚Ø¨ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 1500200999","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":36500000,"discount":5,"image":"/uploads/shock-absorber.jpg"},  {"id":"FP-003","name":"ØªØ³Ù…Ù‡ ØªØ§ÛŒÙ… MotoPower Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 502242-POU","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":18900000,"discount":5,"image":"/uploads/timing-belt.jpg"},  {"id":"FP-004","name":"ÙˆØ§ÛŒØ± Ø´Ù…Ø¹ ÛŒÙˆØ±Ùˆ 4 Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 102014","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":15400000,"discount":5,"image":"/uploads/oil-change.jpg"},  {"id":"FP-005","name":"ØªÙˆÙ¾ÛŒ Ø³Ø±Ú©Ù…Ú© Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 502538","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":9800000,"discount":5,"image":"/uploads/shock-absorber.jpg"},  {"id":"FP-006","name":"Ù…Ø¬Ù…ÙˆØ¹Ù‡ Ø¬Ù„ÙˆØ¨Ù†Ø¯ÛŒ Ú©Ø§Ù…Ù„ 10 ØªÚ©Ù‡ Ø§Ù…ÛŒØ±Ù†ÛŒØ§","brand":"Ø§Ù…ÛŒØ±Ù†ÛŒØ§","price":93000000,"discount":5,"image":"/uploads/shock-absorber.jpg"},  {"id":"FP-007","name":"ÙÛŒÙ„ØªØ± Ø±ÙˆØºÙ† Ø³Ø±Ú©Ø§Ù† Ù…Ø¯Ù„ SF 7241 Ù¾Ø§ÛŒÙ‡ Ú©ÙˆØªØ§Ù‡","brand":"Ø³Ø±Ú©Ø§Ù†","price":750000,"discount":0,"image":"/uploads/oil-change.jpg"},  {"id":"FP-008","name":"Ø¯ÛŒØ³Ú© ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 0670204501","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":6300000,"discount":0,"image":"/uploads/brake-pad.jpg"},  {"id":"FP-009","name":"Ø´Ù…Ø¹ Ù…ÙˆØªÙˆØ± NGK Ù…Ø¯Ù„ LZKR6AGP-E Ù¾Ù„Ø§ØªÛŒÙ†ÛŒÙˆÙ…","brand":"NGK","price":6000000,"discount":0,"image":"/uploads/oil-change.jpg"},  {"id":"FP-010","name":"Ù¾Ù…Ù¾ Ù‡ÛŒØ¯Ø±ÙˆÙ„ÛŒÚ© ÙØ±Ù…Ø§Ù† Ù‡Ø§Ø±ÛŒÙ†Ú¯ØªÙˆÙ†","brand":"Ù‡Ø§Ø±ÛŒÙ†Ú¯ØªÙˆÙ†","price":17200000,"discount":0,"image":"/uploads/shock-absorber.jpg"},  {"id":"FP-011","name":"Ø´ÛŒØ´Ù‡ Ø¨Ø§Ù„Ø§Ø¨Ø± Ø¬Ù„Ùˆ Ø²Ø§Ù†ØªÛŒØ§ÛŒÛŒ Ù¾Ø±Ø§ÛŒØ¯","brand":"Ø§ÙØ²Ù…","price":29850000,"discount":5,"image":"/uploads/window-regulator.jpg"},  {"id":"FP-012","name":"ÙˆØ§ØªØ± Ù¾Ù…Ù¾ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 206","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":4200000,"discount":0,"image":"/uploads/timing-belt.jpg"},  {"id":"FP-013","name":"ÙÛŒÙ„ØªØ± Ù‡ÙˆØ§ Ù…ÙˆØªÙˆØ± Ø³Ø±Ú©Ø§Ù† Ù…Ø¯Ù„ SF 1342","brand":"Ø³Ø±Ú©Ø§Ù†","price":950000,"discount":0,"image":"/uploads/oil-change.jpg"},  {"id":"FP-014","name":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§Ù…Ú©Ùˆ Ù…Ø¯Ù„ 95511128","brand":"Ø§ØªØ­Ø§Ø¯ Ù…ÙˆØªÙˆØ±","price":4300000,"discount":0,"image":"/uploads/brake-pad.jpg"},  {"id":"FP-015","name":"ØªØ³Ù…Ù‡ Ø¯ÛŒÙ†Ø§Ù… ÙØ§Ù†ØªÙˆÙ… Ù…Ø¯Ù„ 4PK885","brand":"ÙØ§Ù†ØªÙˆÙ…","price":1200000,"discount":0,"image":"/uploads/timing-belt.jpg"},];
+var g=document.getElementById('grid');
+for(var i=0;i<products.length;i++){
+  var p=products[i];
+  g.innerHTML+='<article class="card">';
+  if(p.discount>0)g.innerHTML+='<span style="position:absolute;top:10px;right:10px;background:#e53e3e;color:white;padding:4px 10px;border-radius:20px;font-size:12px">'+p.discount+'% OFF</span>';
+  g.innerHTML+='<div class="img"><img src="'+p.image+'" alt="'+p.name+'"></div>';
+  g.innerHTML+='<div class="info"><div class="brand">'+p.brand+'</div>';
+  g.innerHTML+='<div class="name">'+p.name+'</div>';
+  g.innerHTML+='<div class="price">'+p.price.toLocaleString()+' تومان</div>';
+  g.innerHTML+='<button class="btn" onclick="alert(\'به سبد اضافه شد!\')">خرید</button>';
+  g.innerHTML+='</div></article>';
+}
+</script>
+</body>
+</html>

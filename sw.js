@@ -1,0 +1,61 @@
+﻿const CACHE_NAME = 'farhan-parts-v11';
+const STATIC_ASSETS = [
+  '/',
+  '/index.html',
+  '/shop-full.html',
+  '/product.html',
+  '/about.html',
+  '/contact.html',
+  '/blog.html',
+  '/checkout.html',
+  '/404.html',
+  '/payment-gateway.html',
+  '/faq.html',
+  '/login.html',
+  '/account.html',
+  '/credit.html',
+  '/wishlist.html',
+  '/track-order.html',
+  '/css/main.css?v=36',
+  '/js/main.js?v=22',
+  '/js/cart.js?v=8',
+  '/js/payment.js?v=1',
+  '/js/auth.js?v=5',
+  '/js/leaves.js?v=2',
+  '/data/products.json',
+  '/data/categories.json',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(STATIC_ASSETS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  // Always fetch fresh (bypass cache entirely)
+  event.respondWith(fetch(event.request).catch(() => caches.match('/index.html')));
+});
+
+self.addEventListener('push', (event) => {
+  const data = event.data?.json() || {};
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'فرهان پارت', {
+      body: data.body || 'تخفیف ویژه!',
+      icon: 'images/icons/icon-192.png',
+      badge: 'images/icons/icon-96.png',
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(clients.openWindow('/'));
+});

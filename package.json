@@ -1,0 +1,33 @@
+{
+  "name": "farhan-parts",
+  "version": "2.1.0",
+  "description": "فروشگاه آنلاین لوازم یدکی خودرو فرهان پارت - نسخه کامل با بک‌اند",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "compress": "node utils/compress-images.js"
+  },
+  "keywords": [
+    "auto",
+    "parts",
+    "ecommerce",
+    "iran"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.5",
+    "swiper": "^11.2.10"
+  }
+}

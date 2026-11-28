@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#0f0f0f; color:#fff; font-family:Tahoma; min-height:100vh; }
+    .header { background:linear-gradient(135deg,#1a1a2e,#0f0f1a); padding:30px; text-align:center; border-bottom:3px solid #ff6b35; }
+    .logo { font-size:40px; font-weight:bold; color:#ff6b35; }
+    .container { max-width:1400px; margin:0 auto; padding:20px; }
+    h1 { text-align:center; color:#ff6b35; margin:20px 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .card { background:#1a1a1a; border-radius:12px; overflow:hidden; border:1px solid #333; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(255,107,53,0.3); border-color:#ff6b35; }
+    .img { height:200px; overflow:hidden; }
+    .img img { width:100%; height:100%; object-fit:cover; }
+    .info { padding:15px; }
+    .brand { color:#888; font-size:12px; }
+    .name { font-size:14px; margin:8px 0; height:40px; overflow:hidden; }
+    .price { color:#ff6b35; font-size:18px; font-weight:bold; }
+    .btn { background:#ff6b35; color:white; border:none; padding:10px; width:100%; border-radius:6px; cursor:pointer; margin-top:10px; }
+    .btn:hover { background:#e8590c; }
+  </style>
+</head>
+<body>
+  <div class="header"><div class="logo">FARHAN PART</div></div>
+  <div class="container">
+    <h1>🛒 فروشگاه</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+<script>
+var products=[{"id":"FP-001","name":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø¯ÛŒØ³Ú©ÛŒ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 1620100797","sku":"FP-001","category":"brakes","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":16900000,"discount":5,"originalPrice":17800000,"stock":false,"description":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø¯ÛŒØ³Ú©ÛŒ Ø´Ø±Ú©ØªÛŒ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 405ØŒ Ù¾Ø§Ø±Ø³ Ùˆ Ø³Ù…Ù†Ø¯.","specs":{"weight":"0.5kg","origin":"Ø§ÛŒØ±Ø§Ù†","warranty":"6 Ù…Ø§Ù‡"},"compatible_cars":["Ù¾Ú˜Ùˆ 405","Ù¾Ú˜Ùˆ Ù¾Ø§Ø±Ø³","Ø³Ù…Ù†Ø¯"],"created_at":1795264563701,"views":1,"sales":1,"image":"uploads/products/brake-pad.jpg"},{"id":"FP-002","name":"Ú©Ù…Ú© ÙÙ†Ø± Ø¹Ù‚Ø¨ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 1500200999","sku":"FP-002","category":"suspension","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":36500000,"discount":5,"originalPrice":38400000,"stock":true,"description":"Ú©Ù…Ú© ÙÙ†Ø± Ø¹Ù‚Ø¨ Ø´Ø±Ú©ØªÛŒ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 206 ØªÛŒÙ¾ 2.","specs":{"weight":"2.1kg","origin":"Ø§ÛŒØ±Ø§Ù†","warranty":"12 Ù…Ø§Ù‡"},"compatible_cars":["Ù¾Ú˜Ùˆ 206 ØªÛŒÙ¾ 2","Ù¾Ú˜Ùˆ 206 ØªÛŒÙ¾ 5"],"created_at":1795264563701,"image":"uploads/products/shock-absorber.jpg"},{"id":"FP-003","name":"ØªØ³Ù…Ù‡ ØªØ§ÛŒÙ… MotoPower Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 502242-POU","sku":"FP-003","category":"engine","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":18900000,"discount":5,"originalPrice":19900000,"stock":true,"description":"ØªØ³Ù…Ù‡ ØªØ§ÛŒÙ… Ø´Ø±Ú©ØªÛŒ Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú© Ù…Ù†Ø§Ø³Ø¨ Ø§Ù†ÙˆØ§Ø¹ Ù¾Ø±Ø§ÛŒØ¯.","specs":{"length":"1.2m","teeth":136,"origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ù¾Ø±Ø§ÛŒØ¯ ØµØ¨Ø§","Ù¾Ø±Ø§ÛŒØ¯ ØµÙ†Ø¯ÙˆÙ‚â€ŒØ¯Ø§Ø±"],"created_at":1795264563701,"image":"uploads/products/timing-belt.jpg"},{"id":"FP-004","name":"ÙˆØ§ÛŒØ± Ø´Ù…Ø¹ ÛŒÙˆØ±Ùˆ 4 Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 102014","sku":"FP-004","category":"consumable","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":15400000,"discount":5,"originalPrice":16200000,"stock":true,"description":"ÙˆØ§ÛŒØ± Ø´Ù…Ø¹ ÛŒÙˆØ±Ùˆ 4 Ø´Ø±Ú©ØªÛŒ Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú© Ù…Ù†Ø§Ø³Ø¨ ØªÛŒØ¨Ø§ 1.","specs":{"wire_length":"35cm","resistance":"5 kohm","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["ØªÛŒØ¨Ø§ 1","ØªÛŒØ¨Ø§ 2","Ø³Ø§ÛŒÙ†Ø§"],"created_at":1795264563701,"image":"uploads/products/oil-change.jpg"},{"id":"FP-005","name":"ØªÙˆÙ¾ÛŒ Ø³Ø±Ú©Ù…Ú© Ø³Ø§ÛŒÙ¾Ø§ Ù…Ø¯Ù„ 502538","sku":"FP-005","category":"suspension","brand":"Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú©","price":9800000,"discount":5,"originalPrice":10300000,"stock":true,"description":"ØªÙˆÙ¾ÛŒ Ø³Ø±Ú©Ù…Ú© Ø´Ø±Ú©ØªÛŒ Ø³Ø§ÛŒÙ¾Ø§ ÛŒØ¯Ú© Ù…Ù†Ø§Ø³Ø¨ Ù¾Ø±Ø§ÛŒØ¯ ØµØ¨Ø§.","specs":{"material":"ÙÙˆÙ„Ø§Ø¯ Ø³Ø®Øªâ€ŒÚ©Ø§Ø±ÛŒ Ø´Ø¯Ù‡","weight":"0.8kg","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ù¾Ø±Ø§ÛŒØ¯ ØµØ¨Ø§","Ù¾Ø±Ø§ÛŒØ¯ 131"],"created_at":1795264563701,"image":"uploads/products/shock-absorber.jpg"},{"id":"FP-006","name":"Ù…Ø¬Ù…ÙˆØ¹Ù‡ Ø¬Ù„ÙˆØ¨Ù†Ø¯ÛŒ Ú©Ø§Ù…Ù„ 10 ØªÚ©Ù‡ Ø§Ù…ÛŒØ±Ù†ÛŒØ§","sku":"FP-006","category":"suspension","brand":"Ø§Ù…ÛŒØ±Ù†ÛŒØ§","price":93000000,"discount":5,"originalPrice":98000000,"stock":true,"description":"Ù…Ø¬Ù…ÙˆØ¹Ù‡ Ú©Ø§Ù…Ù„ Ø¬Ù„ÙˆØ¨Ù†Ø¯ÛŒ 10 ØªÚ©Ù‡ Ø§Ù…ÛŒØ±Ù†ÛŒØ§ Ù…Ù†Ø§Ø³Ø¨ Ú©ÙˆÛŒÛŒÚ©.","specs":{"pieces":10,"origin":"Ø§ÛŒØ±Ø§Ù†","warranty":"18 Ù…Ø§Ù‡"},"compatible_cars":["Ú©ÙˆÛŒÛŒÚ©","Ú©ÙˆÛŒÛŒÚ© R","Ø³Ø§ÛŒÙ†Ø§ Ø§Ø³"],"created_at":1795264563701,"image":"uploads/products/shock-absorber.jpg"},{"id":"FP-007","name":"ÙÛŒÙ„ØªØ± Ø±ÙˆØºÙ† Ø³Ø±Ú©Ø§Ù† Ù…Ø¯Ù„ SF 7241 Ù¾Ø§ÛŒÙ‡ Ú©ÙˆØªØ§Ù‡","sku":"FP-007","category":"consumable","brand":"Ø³Ø±Ú©Ø§Ù†","price":750000,"discount":0,"originalPrice":750000,"stock":false,"description":"ÙÛŒÙ„ØªØ± Ø±ÙˆØºÙ† Ù…ÙˆØªÙˆØ± Ø³Ø±Ú©Ø§Ù† Ù…Ø¯Ù„ Ù¾Ø§ÛŒÙ‡ Ú©ÙˆØªØ§Ù‡ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 206.","specs":{"type":"Ú©Ø§ØºØ°ÛŒ","base":"Ú©ÙˆØªØ§Ù‡","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ù¾Ú˜Ùˆ 206","Ù¾Ú˜Ùˆ 405"],"created_at":1795264563701,"sales":2,"image":"uploads/products/oil-change.jpg"},{"id":"FP-008","name":"Ø¯ÛŒØ³Ú© ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ø¯Ù„ 0670204501","sku":"FP-008","category":"brakes","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":6300000,"discount":0,"originalPrice":6300000,"stock":true,"description":"Ø¯ÛŒØ³Ú© ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ø³ÙˆØ±Ù† EF7.","specs":{"diameter":"243mm","thickness":"19mm","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ø³ÙˆØ±Ù†","Ø¯Ù†Ø§","Ø¯Ù†Ø§ Ù¾Ù„Ø§Ø³"],"created_at":1795264563701,"image":"uploads/products/brake-pad.jpg"},{"id":"FP-009","name":"Ø´Ù…Ø¹ Ù…ÙˆØªÙˆØ± NGK Ù…Ø¯Ù„ LZKR6AGP-E Ù¾Ù„Ø§ØªÛŒÙ†ÛŒÙˆÙ…","sku":"FP-009","category":"consumable","brand":"NGK","price":6000000,"discount":0,"originalPrice":6000000,"stock":true,"description":"Ø´Ù…Ø¹ Ù…ÙˆØªÙˆØ± NGK Ù¾Ù„Ø§ØªÛŒÙ†ÛŒÙˆÙ… Ù…Ù†Ø§Ø³Ø¨ Ú©ÛŒØ§ Ù¾ÛŒÚ©Ø§Ù†ØªÙˆ (Ø¨Ø³ØªÙ‡ 4 Ø¹Ø¯Ø¯ÛŒ).","specs":{"count":4,"electrode":"Ù¾Ù„Ø§ØªÛŒÙ†ÛŒÙˆÙ…","origin":"Ú˜Ø§Ù¾Ù†"},"compatible_cars":["Ù¾ÛŒÚ©Ø§Ù†ØªÙˆ","kia Picanto"],"created_at":1795264563701,"image":"uploads/products/oil-change.jpg"},{"id":"FP-010","name":"Ù¾Ù…Ù¾ Ù‡ÛŒØ¯Ø±ÙˆÙ„ÛŒÚ© ÙØ±Ù…Ø§Ù† Ù‡Ø§Ø±ÛŒÙ†Ú¯ØªÙˆÙ†","sku":"FP-010","category":"suspension","brand":"Ù‡Ø§Ø±ÛŒÙ†Ú¯ØªÙˆÙ†","price":17200000,"discount":0,"originalPrice":17200000,"stock":true,"description":"Ù¾Ù…Ù¾ Ù‡ÛŒØ¯Ø±ÙˆÙ„ÛŒÚ© ÙØ±Ù…Ø§Ù† Ù‡Ø±ÛŒÙ†Ú¯ØªÙˆÙ† Ù…Ù†Ø§Ø³Ø¨ Ø±Ù†Ùˆ ØªÙ†Ø¯Ø± 90.","specs":{"pressure":"100 bar","volume":"1.5L","origin":"Ø¢Ù„Ù…Ø§Ù†"},"compatible_cars":["ØªÙ†Ø¯Ø± 90","Ù„ÙˆÚ¯Ø§Ù†","Ø³Ø§Ù†Ø¯ÛŒØ±Ùˆ"],"created_at":1795264563701,"image":"uploads/products/shock-absorber.jpg"},{"id":"FP-011","name":"Ø´ÛŒØ´Ù‡ Ø¨Ø§Ù„Ø§Ø¨Ø± Ø¬Ù„Ùˆ Ø²Ø§Ù†ØªÛŒØ§ÛŒÛŒ Ù¾Ø±Ø§ÛŒØ¯","sku":"FP-011","category":"interior","brand":"Ø§ÙØ²Ù…","price":29850000,"discount":5,"originalPrice":31400000,"stock":true,"description":"Ø´ÛŒØ´Ù‡ Ø¨Ø§Ù„Ø§Ø¨Ø± Ø¬Ù„Ùˆ Ø²Ø§Ù†ØªÛŒØ§ÛŒÛŒ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ø±Ø§ÛŒØ¯ ØµØ¨Ø§.","specs":{"type":"Ø¨Ø±Ù‚ÛŒ","position":"Ø¬Ù„Ùˆ Ú†Ù¾","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ù¾Ø±Ø§ÛŒØ¯ ØµØ¨Ø§","Ù¾Ø±Ø§ÛŒØ¯ 131"],"created_at":1795264563701,"image":"uploads/products/window-regulator.jpg"},{"id":"FP-012","name":"ÙˆØ§ØªØ± Ù¾Ù…Ù¾ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 206","sku":"FP-012","category":"engine","brand":"Ø§ÛŒØ³Ø§Ú©Ùˆ","price":4200000,"discount":0,"originalPrice":4200000,"stock":false,"description":"ÙˆØ§ØªØ± Ù¾Ù…Ù¾ Ø´Ø±Ú©ØªÛŒ Ø§ÛŒØ³Ø§Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ù¾Ú˜Ùˆ 206.","specs":{"impeller":"ÙÙ„Ø²ÛŒ","seal":"Ù…Ù‡Ø±Ù‡â€ŒØ§ÛŒ","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ù¾Ú˜Ùˆ 206","Ù¾Ú˜Ùˆ 405"],"created_at":1795264563701,"image":"uploads/products/timing-belt.jpg"},{"id":"FP-013","name":"ÙÛŒÙ„ØªØ± Ù‡ÙˆØ§ Ù…ÙˆØªÙˆØ± Ø³Ø±Ú©Ø§Ù† Ù…Ø¯Ù„ SF 1342","sku":"FP-013","category":"consumable","brand":"Ø³Ø±Ú©Ø§Ù†","price":950000,"discount":0,"originalPrice":950000,"stock":true,"description":"ÙÛŒÙ„ØªØ± Ù‡ÙˆØ§ÛŒ Ù…ÙˆØªÙˆØ± Ø³Ø±Ú©Ø§Ù† Ù…Ù†Ø§Ø³Ø¨ Ú©ÙˆÛŒÛŒÚ©.","specs":{"type":"Ú©Ø§ØºØ°ÛŒ","inlet_diameter":"120mm","origin":"Ø§ÛŒØ±Ø§Ù†"},"compatible_cars":["Ú©ÙˆÛŒÛŒÚ©","Ø³Ø§ÛŒÙ†Ø§","ØªÛŒØ¨Ø§"],"created_at":1795264563701,"image":"uploads/products/oil-change.jpg"},{"id":"FP-014","name":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§Ù…Ú©Ùˆ Ù…Ø¯Ù„ 95511128","sku":"FP-014","category":"brakes","brand":"Ø§ØªØ­Ø§Ø¯ Ù…ÙˆØªÙˆØ±","price":4300000,"discount":0,"originalPrice":4300000,"stock":true,"description":"Ù„Ù†Øª ØªØ±Ù…Ø² Ø¬Ù„Ùˆ Ø§Ù…Ú©Ùˆ Ù…Ù†Ø§Ø³Ø¨ Ø¨Ø±Ù„ÛŒØ§Ù†Ø³ H320 Ùˆ H330.","specs":{"type":"Ù†ÛŒÙ…â€ŒÙÙ„Ø²ÛŒ","weight":"0.6kg","origin":"Ú©Ø±Ù‡ Ø¬Ù†ÙˆØ¨ÛŒ"},"compatible_cars":["Ø¨Ø±Ù„ÛŒØ§Ù†Ø³ H320","Ø¨Ø±Ù„ÛŒØ§Ù†Ø³ H330"],"created_at":1795264563701,"image":"uploads/products/brake-pad.jpg"},{"id":"FP-015","name":"ØªØ³Ù…Ù‡ Ø¯ÛŒÙ†Ø§Ù… ÙØ§Ù†ØªÙˆÙ… Ù…Ø¯Ù„ 4PK885","sku":"FP-015","category":"engine","brand":"ÙØ§Ù†ØªÙˆÙ…","price":1200000,"discount":0,"originalPrice":1200000,"stock":true,"description":"ØªØ³Ù…Ù‡ Ø¯ÛŒÙ†Ø§Ù… ÙØ§Ù†ØªÙˆÙ… Ù…Ù†Ø§Ø³Ø¨ Ø³Ø§ÛŒÙ†Ø§ ÛŒÙˆØ±Ùˆ 4.","specs":{"length":"885mm","profile":"4PK","origin":"ØªØ±Ú©ÛŒÙ‡"},"compatible_cars":["Ø³Ø§ÛŒÙ†Ø§","ØªÛŒØ¨Ø§","Ù¾Ø±Ø§ÛŒØ¯"],"created_at":1795264563701,"image":"uploads/products/timing-belt.jpg"}];
+var g=document.getElementById('grid');
+var h='';
+for(var i=0;i<products.length;i++){
+  var p=products[i];
+  h+='<article class="card">';
+  if(p.discount>0)h+='<span style="position:absolute;top:10px;right:10px;background:#e53e3e;color:white;padding:4px 10px;border-radius:20px;font-size:12px">'+p.discount+'%</span>';
+  h+='<div class="img"><img src="/'+p.image+'" alt="'+p.name+'"></div>';
+  h+='<div class="info"><div class="brand">'+(p.brand||'')+'</div>';
+  h+='<div class="name">'+p.name+'</div>';
+  h+='<div class="price">'+p.price.toLocaleString()+' تومان</div>';
+  h+='<button class="btn" onclick="alert(\'به سبد اضافه شد!\')">خرید</button>';
+  h+='</div></article>';
+}
+g.innerHTML=h;
+</script>
+</body>
+</html>

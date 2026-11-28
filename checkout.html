@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسویه حساب | فرهان پارت</title>
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <style>
+    .payment-methods { display: grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-bottom:16px; }
+    .payment-option { background:var(--bg-elevated); border:2px solid var(--border-color); border-radius:var(--radius-md); padding:14px; text-align:center; cursor:pointer; transition:all 0.2s; }
+    .payment-option:hover, .payment-option.selected { border-color:var(--accent-primary); background:rgba(232,89,12,0.06); }
+    .payment-option .icon { font-size:24px; margin-bottom:6px; }
+    .payment-option .name { font-size:13px; font-weight:700; }
+    .payment-option .desc { font-size:11px; color:var(--text-muted); margin-top:2px; }
+    .wallet-balance { background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(34,197,94,0.05)); border:1px solid rgba(34,197,94,0.2); border-radius:var(--radius-lg); padding:16px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+    .order-summary-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border-color); font-size:13px; }
+    .order-total { font-size:18px; font-weight:900; color:var(--accent-primary); }
+    .discount-row { color:var(--success); }
+    .shipping-free { color:var(--success); font-weight:700; }
+    .checkout-layout { display:grid; grid-template-columns:1fr 380px; gap:32px; align-items:start; }
+    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+    @media(max-width:768px) {
+      .checkout-layout { grid-template-columns:1fr; gap:20px; }
+      .form-row-2, .form-row-3 { grid-template-columns:1fr; }
+      .payment-methods { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ CONTACT STRIP ═══ -->
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+  <div class="announce-bar"><div class="container"><span class="announce-item"><span class="announce-dot"></span>🔒 پرداخت امن با درگاه‌های معتبر</span></div></div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
+        <div class="header-actions">
+          <button class="header-btn" onclick="window.location.href='login.html'" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+          <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">خانه</a></li>
+        <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+        <li class="nav-item">
+          <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+          <div class="mega-menu">
+            <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+            <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+            <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+            <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+            <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+            <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+          </div>
+        </li>
+        <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+        <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+        <li><a href="blog.html" class="nav-link">مجله</a></li>
+        <li><a href="contact.html" class="nav-link">تماس</a></li>
+      </ul>  </nav>
+
+  <div class="page-header"><div class="container">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><a href="shop-full.html">محصولات</a><span class="sep">/</span><span class="current">تسویه حساب</span></nav>
+    <h1 class="page-title">تسویه حساب</h1>
+  </div></div>
+
+  <main class="main-content">
+    <div class="container" style="max-width:1100px">
+      <div id="paymentStatus" class="payment-status" hidden></div>
+      <div class="checkout-layout">
+        
+        <!-- Checkout Form -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          
+          <!-- Step 1: Shipping -->
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px">
+            <h2 style="font-size:16px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px">
+              <span style="width:28px;height:28px;background:var(--accent-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:white">۱</span>
+              اطلاعات تحویل
+            </h2>
+            <div class="form-row-2">
+              <div class="field-group"><label class="field-label">نام</label><input type="text" class="field-input" placeholder="نام" required></div>
+              <div class="field-group"><label class="field-label">نام خانوادگی</label><input type="text" class="field-input" placeholder="نام خانوادگی" required></div>
+            </div>
+            <div class="field-group"><label class="field-label">شماره موبایل *</label><input type="tel" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required></div>
+            <div class="field-group"><label class="field-label">آدرس کامل *</label><textarea class="field-input" rows="2" placeholder="آدرس دقیق پستی..." style="resize:vertical"></textarea></div>
+            <div class="form-row-3">
+              <div class="field-group"><label class="field-label">استان</label>
+                <select class="field-input">
+                  <option>خراسان رضوی</option><option>تهران</option><option>اصفهان</option><option>فارس</option><option>خوزستان</option><option>آذربایجان شرقی</option><option>مازندران</option><option>گیلان</option>
+                </select>
+              </div>
+              <div class="field-group"><label class="field-label">شهر</label><input type="text" class="field-input" placeholder="شهر"></div>
+              <div class="field-group"><label class="field-label">کد پستی *</label><input type="text" class="field-input" placeholder="کد پستی ۱۰ رقمی" maxlength="10" required></div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">روش ارسال</label>
+              <div style="display:flex;gap:10px;margin-top:8px">
+                <label class="payment-option selected" style="flex:1;padding:10px">
+                  <div class="icon">🚚</div>
+                  <div class="name">پست پیشتاز</div>
+                  <div class="desc">۳ تا ۵ روز کاری — رایگان</div>
+                </label>
+                <label class="payment-option" style="flex:1;padding:10px">
+                  <div class="icon">⚡</div>
+                  <div class="name">تیپاکس</div>
+                  <div class="desc">۲ تا ۳ روز کاری — ۲۵,۰۰۰ ت</div>
+                </label>
+                <label class="payment-option" style="flex:1;padding:10px">
+                  <div class="icon">🏍️</div>
+                  <div class="name">پیک موتوری</div>
+                  <div class="desc">همان روز (مشهد) — ۱۵,۰۰۰ ت</div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment -->
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px">
+            <h2 style="font-size:16px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px">
+              <span style="width:28px;height:28px;background:var(--accent-gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:white">۲</span>
+              روش پرداخت
+            </h2>
+            <div class="payment-methods">
+              <label class="payment-option selected" onclick="selectPayment(this)">
+                <div class="icon">💳</div>
+                <div class="name">درگاه بانکی</div>
+                <div class="desc">زرین‌پال / آیدی‌پی</div>
+              </label>
+              <label class="payment-option" onclick="selectPayment(this)">
+                <div class="icon">🟢</div>
+                <div class="name">شارژ کیف پول</div>
+                <div class="desc">استفاده از موجودی</div>
+              </label>
+              <label class="payment-option" onclick="selectPayment(this)">
+                <div class="icon">📍</div>
+                <div class="name">پرداخت در محل</div>
+                <div class="desc">فقط مشهد</div>
+              </label>
+              <label class="payment-option" onclick="selectPayment(this)">
+                <div class="icon">🔄</div>
+                <div class="name">کارت به کارت</div>
+                <div class="desc">انتقال دستی</div>
+              </label>
+            </div>
+            
+            <!-- Wallet section (hidden by default) -->
+            <div id="walletSection" style="display:none">
+              <div class="wallet-balance">
+                <div style="font-size:24px">💰</div>
+                <div>
+                  <div style="font-size:13px;color:var(--text-muted)">موجودی کیف پول شما</div>
+                  <div style="font-size:20px;font-weight:900;color:var(--success)">۰ تومان</div>
+                </div>
+                <button class="btn btn-sm btn-outline" style="margin-right:auto" onclick="alert('این قابلیت در نسخه بعدی فعال می‌شود')">شارژ کیف پول</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Coupon -->
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px">
+            <h2 style="font-size:16px;font-weight:800;margin-bottom:16px">🏷️ کد تخفیف</h2>
+            <div class="coupon-section">
+              <input type="text" class="coupon-input" id="couponCode" placeholder="کد تخفیف خود را وارد کنید...">
+              <button class="btn btn-primary" onclick="applyCouponCheckout()">اعمال کد</button>
+            </div>
+            <div id="couponMessage" style="margin-top:8px;font-size:13px"></div>
+            <div style="margin-top:12px;padding:12px;background:var(--bg-elevated);border-radius:var(--radius-md);font-size:12px;color:var(--text-muted)">
+              💡 کدهای پیشنهادی: <code style="color:var(--accent-primary);margin:0 4px">WELCOME10</code> 
+              <code style="color:var(--accent-primary);margin:0 4px">SALE20</code> 
+              <code style="color:var(--accent-primary);margin:0 4px">FREESHIP</code>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px">
+            <h2 style="font-size:16px;font-weight:800;margin-bottom:12px">📝 توضیحات (اختیاری)</h2>
+            <textarea class="field-input" rows="2" placeholder="اگر توضیح خاصی دارید..." style="resize:vertical"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" onclick="placeOrder()" style="font-size:16px;padding:16px">
+            ✅ ثبت نهایی سفارش
+          </button>
+          <p style="text-align:center;font-size:12px;color:var(--text-muted)">🔒 اطلاعات پرداخت شما کاملاُ امن است</p>
+        </div>
+
+        <!-- Order Summary -->
+        <div style="position:sticky;top:80px">
+          <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:24px">
+            <h2 style="font-size:16px;font-weight:800;margin-bottom:16px">🧾 خلاصه سفارش</h2>
+            <div id="checkoutItems"></div>
+            <div style="border-top:1px solid var(--border-color);padding-top:16px;margin-top:12px">
+              <div class="order-summary-item"><span>جمع محصولات:</span><span id="sumSubtotal">۰ تومان</span></div>
+              <div class="order-summary-item discount-row" id="sumDiscountRow" style="display:none"><span>تخفیف کد:</span><span id="sumDiscount">۰ تومان</span></div>
+              <div class="order-summary-item"><span>هزینه ارسال:</span><span id="sumShipping" class="shipping-free">رایگان ✓</span></div>
+              <div class="order-summary-item"><span>مالیات (۹٪):</span><span id="sumTax">۰ تومان</span></div>
+              <div class="order-summary-item" style="border:none;padding-top:12px;font-size:16px">
+                <span style="font-weight:700">مبلغ قابل پرداخت:</span>
+                <span id="sumTotal" class="order-total">۰ تومان</span>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)">
+                <span style="color:var(--success)">✓</span> ضمانت بازگشت ۷ روزه
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)">
+                <span style="color:var(--success)">✓</span> تضمین اصالت کالا
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)">
+                <span style="color:var(--success)">✓</span> پشتیبانی تلفنی
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ۱۴۰۵ فرهان پارت</span></div></div>
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js?v=22"></script>
+  <script src="js/cart.js?v=8"></script>
+  <script src="js/payment.js?v=1"></script>
+  <script>
+    function notify(message, type = 'error') {
+      if (typeof showToast === 'function') showToast(message, type);
+      else alert(message);
+    }
+
+    function selectedPaymentMethod() {
+      const name = document.querySelector('.payment-option.selected .name')?.textContent || '';
+      if (name.includes('شارژ')) return 'wallet';
+      if (name.includes('در محل')) return 'cash';
+      if (name.includes('کارت')) return 'card';
+      return 'zarinpal';
+    }
+
+    function selectPayment(el) {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      const isWallet = el.querySelector('.name')?.textContent.includes('شارژ');
+      document.getElementById('walletSection').style.display = isWallet ? '' : 'none';
+    }
+
+    function showPaymentStatus(result) {
+      const box = document.getElementById('paymentStatus');
+      if (!box || !result || !result.order) return;
+      const order = result.order;
+      const state = result.status === 'success' ? 'success'
+        : (result.status === 'cancel' ? 'cancel'
+        : (result.status === 'pending' ? 'pending' : 'failure'));
+      const ok = state === 'success';
+      const title = ok ? 'پرداخت با موفقیت انجام شد'
+        : (state === 'cancel' ? 'پرداخت لغو شد'
+        : (state === 'pending' ? 'سفارش در انتظار پرداخت' : 'پرداخت ناموفق بود'));
+      const message = ok
+        ? `سفارش ${order.id} ثبت و پرداخت آن تأیید شد. فاکتور سفارش آماده است.`
+        : (state === 'pending'
+          ? `سفارش ${order.id} ذخیره شد. پرداخت این روش در مرحله بعدی فعال می‌شود.`
+          : `سفارش ${order.id} ذخیره شد، اما پرداخت تکمیل نشد. دوباره تلاش کنید.`);
+
+      box.className = `payment-status ${state}`;
+      box.innerHTML = `
+        <div class="status-head">
+          <div class="status-icon">${ok ? '✓' : '!'}</div>
+          <div class="status-title">${title}</div>
+        </div>
+        <div class="status-text">${message}</div>
+        <div class="status-meta">
+          <span>شماره سفارش: <b dir="ltr">${order.id}</b></span>
+          <span>مبلغ: <b>${FPPay.format(order.total)}</b></span>
+          ${order.tracking_code ? `<span>کد پیگیری: <b dir="ltr">${order.tracking_code}</b></span>` : ''}
+        </div>
+        <div class="status-actions">
+          ${ok ? `<button class="btn btn-sm btn-outline" onclick="printInvoice('${order.id}')">🖨️ چاپ فاکتور</button>` : ''}
+          <a class="btn btn-sm btn-primary" href="shop-full.html">ادامه خرید</a>
+          <a class="btn btn-sm btn-outline" href="track-order.html?order_id=${encodeURIComponent(order.id)}">پیگیری سفارش</a>
+        </div>`;
+      box.hidden = false;
+      if (typeof updateCartUI === 'function') updateCartUI();
+    }
+
+    function handlePaymentReturn() {
+      const result = FPPay.handleCallback();
+      if (!result || !result.order) return false;
+      showPaymentStatus(result);
+      history.replaceState({}, '', location.pathname);
+      return true;
+    }
+
+    // Render checkout items
+    function renderCheckout() {
+      const cart = getCart();
+      const container = document.getElementById('checkoutItems');
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px">سبد خرید شما خالی است</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="order-summary-item">
+          <div>
+            <div style="font-weight:600">${item.name.slice(0, 20)}...</div>
+            <div style="font-size:11px;color:var(--text-muted)">× ${toPersianNum(item.qty)}</div>
+          </div>
+          <div style="font-weight:700;color:var(--accent-primary)">${formatPrice(item.price * item.qty)}</div>
+        </div>
+      `).join('');
+
+      const totals = getCartTotals();
+      const tax = Math.round(totals.subtotal * 0.09);
+      document.getElementById('sumSubtotal').textContent = formatPrice(totals.subtotal);
+      document.getElementById('sumDiscountRow').style.display = totals.discount ? '' : 'none';
+      document.getElementById('sumDiscount').textContent = formatPrice(totals.discount);
+      document.getElementById('sumShipping').textContent = totals.shipping === 0 ? 'رایگان ✓' : formatPrice(totals.shipping);
+      document.getElementById('sumTax').textContent = formatPrice(tax);
+      document.getElementById('sumTotal').textContent = formatPrice(totals.total + tax);
+    }
+
+    async function applyCouponCheckout() {
+      const code = document.getElementById('couponCode').value.trim();
+      const msgEl = document.getElementById('couponMessage');
+      if (!code) { msgEl.innerHTML = '<span style="color:var(--danger)">لطفاً کد تخفیف را وارد کنید</span>'; return; }
+
+      try {
+        const r = await fetch('/api/coupons/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, total: getCartTotal() })
+        });
+        const d = await r.json();
+        if (d.success) {
+          sessionStorage.setItem('fp_coupon_code', code);
+          sessionStorage.setItem('fp_coupon_data', JSON.stringify(d.data));
+          msgEl.innerHTML = `<span style="color:var(--success)">✓ کد ${code} اعمال شد! تخفیف: ${formatPrice(d.data.discount)}</span>`;
+          renderCheckout();
+        } else {
+          msgEl.innerHTML = `<span style="color:var(--danger)">✕ ${d.message}</span>`;
+        }
+      } catch (e) {
+        msgEl.innerHTML = '<span style="color:var(--danger)">خطا در بررسی کد</span>';
+      }
+    }
+
+    async function placeOrder() {
+      const cart = getCart();
+      if (cart.length === 0) { notify('سبد خرید شما خالی است!'); return; }
+
+      const name = document.querySelector('input[placeholder="نام"]')?.value || '';
+      const family = document.querySelector('input[placeholder="نام خانوادگی"]')?.value || '';
+      const phone = document.querySelector('input[placeholder="۰۹۱۲۳۴۵۶۷۸۹"]')?.value || '';
+      const address = document.querySelector('textarea[placeholder*="آدرس"]')?.value || '';
+      const postalCode = document.querySelector('input[placeholder*="کد پستی"]')?.value || '';
+      const city = document.querySelector('select + input')?.value || 'مشهد';
+      const notes = document.querySelector('textarea[placeholder*="توضیح"]')?.value || '';
+
+      if (!name || !family || !phone || !address || !postalCode) {
+        notify('لطفاً تمام فیلدهای ضروری را پر کنید');
+        return;
+      }
+
+      const totals = getCartTotals();
+      const tax = Math.round(totals.subtotal * 0.09);
+      const finalTotal = totals.total + tax;
+      const method = selectedPaymentMethod();
+
+      const btn = document.querySelector('.btn-lg');
+      const originalText = btn?.innerHTML || '';
+      if (btn) {
+        btn.innerHTML = '⏳ در حال ثبت سفارش و اتصال به درگاه...';
+        btn.disabled = true;
+      }
+
+      try {
+        const order = FPPay.createOrder({
+          items: cart,
+          subtotal: totals.subtotal,
+          discount: totals.discount,
+          shipping: totals.shipping,
+          tax,
+          total: finalTotal,
+          payment_method: method,
+          user_name: `${name} ${family}`.trim(),
+          user_phone: phone,
+          shipping_address: address,
+          city,
+          postal_code: postalCode,
+          notes
+        });
+
+        if (window.gaTrack && window.gtag) {
+          gaTrack.purchase(order.id, finalTotal, cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })));
+        }
+
+        if (method === 'zarinpal') {
+          const payment = FPPay.requestPayment(order);
+          window.location.href = payment.start_url;
+          return;
+        }
+
+        showPaymentStatus({
+          status: 'pending',
+          order: Object.assign({}, order, { status: 'pending', payment_status: 'awaiting_' + method })
+        });
+        notify('سفارش ذخیره شد. پرداخت این روش در مرحله بعدی فعال می‌شود.', 'info');
+      } catch (err) {
+        console.error('Payment error:', err);
+        notify('خطا در ثبت سفارش. لطفاً دوباره تلاش کنید.');
+      } finally {
+        if (btn && method !== 'zarinpal') {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartUI();
+      const returned = handlePaymentReturn();
+      if (!returned || FPPay.getLastOrder()?.status !== 'processing') renderCheckout();
+    });
+  </script>
+</body>
+</html>

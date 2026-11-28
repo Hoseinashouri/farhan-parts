@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    body { background: #0f0f0f; color: white; font-family: Tahoma; margin: 0; padding: 20px; }
+    h1 { color: #e8590c; text-align: center; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+    @media(max-width: 800px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 500px) { .products-grid { grid-template-columns: 1fr; } }
+    .product-card { background: #1a1a1a; border-radius: 10px; overflow: hidden; border: 1px solid #333; }
+    .product-image { height: 200px; background: #222; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; }
+    .product-info { padding: 15px; }
+    .product-name { font-size: 14px; margin-bottom: 10px; height: 40px; overflow: hidden; }
+    .product-price { color: #e8590c; font-size: 18px; font-weight: bold; }
+    .add-btn { background: #e8590c; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; }
+    .loading { text-align: center; padding: 50px; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 فروشگاه لوازم یدکی</h1>
+    <p style="text-align:center;color:#888;">محصولات به صورت خودکار از سرور بارگذاری می‌شوند</p>
+    
+    <div id="status" class="loading">در حال اتصال به سرور...</div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <script>
+    // Simple direct approach - no complex functions
+    var allProducts = [];
+    
+    function showError(msg) {
+      document.getElementById('status').innerHTML = '❌ ' + msg;
+      document.getElementById('status').style.color = '#e53e3e';
+    }
+    
+    function formatPrice(price) {
+      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' تومان';
+    }
+    
+    function renderProducts() {
+      var grid = document.getElementById('productsGrid');
+      var status = document.getElementById('status');
+      
+      if (!allProducts || allProducts.length === 0) {
+        showError('محصولی یافت نشد');
+        return;
+      }
+      
+      status.innerHTML = '';
+      var html = '';
+      
+      for (var i = 0; i < allProducts.length; i++) {
+        var p = allProducts[i];
+        var imgPath = '';
+        if (p.image) {
+          imgPath = '/uploads/' + p.image.split('/').pop();
+        }
+        
+        html += '<article class="product-card">';
+        html += '<div class="product-image">';
+        if (imgPath) {
+          html += '<img src="' + imgPath + '" alt="' + p.name + '" onerror="this.parentElement.innerHTML=\'بدون تصویر\'">';
+        } else {
+          html += '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#666">بدون تصویر</div>';
+        }
+        html += '</div>';
+        html += '<div class="product-info">';
+        html += '<div style="color:#888;font-size:12px">' + (p.brand || 'بدون برند') + '</div>';
+        html += '<h3 class="product-name">' + p.name + '</h3>';
+        html += '<div class="product-price">' + formatPrice(p.price) + '</div>';
+        if (p.discount > 0) {
+          html += '<div style="color:#48bb78;font-size:12px">٪' + p.discount + ' تخفیف</div>';
+        }
+        html += '<button class="add-btn" onclick="addToCart(\'' + p.id + '\',\'' + p.name.replace(/'/g, "\\'") + '\')">افزودن به سبد</button>';
+        html += '</div></article>';
+      }
+      
+      grid.innerHTML = html;
+    }
+    
+    function addToCart(id, name) {
+      alert(name + ' (' + id + ') به سبد اضافه شد!');
+    }
+    
+    // Load data directly
+    fetch('/api/products')
+      .then(function(response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(function(data) {
+        if (data.success && data.data) {
+          allProducts = data.data;
+          renderProducts();
+          console.log('Loaded ' + allProducts.length + ' products');
+        } else {
+          showError('خطا در دریافت داده‌ها');
+        }
+      })
+      .catch(function(err) {
+        console.error('Fetch error:', err);
+        showError('خطا در اتصال: ' + err.message);
+      });
+  </script>
+</body>
+</html>

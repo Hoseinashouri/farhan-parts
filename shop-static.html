@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه | فرهان پارت</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #fff; font-family: Tahoma; min-height: 100vh; }
+    .header { background: linear-gradient(135deg, #1a1a2e, #0f0f1a); padding: 40px 20px; text-align: center; border-bottom: 4px solid #ff6b35; }
+    .logo { font-size: 48px; font-weight: 900; color: #ff6b35; letter-spacing: 4px; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #141414; border-radius: 16px; overflow: hidden; border: 1px solid #2a2a2a; transition: all 0.3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(255,107,53,0.3); border-color: #ff6b35; }
+    .img-box { height: 220px; overflow: hidden; position: relative; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .badge { position: absolute; top: 12px; right: 12px; background: #e53e3e; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .info { padding: 18px; }
+    .brand { color: #888; font-size: 12px; margin-bottom: 8px; }
+    h3 { font-size: 14px; margin: 0 0 12px; height: 42px; overflow: hidden; }
+    .price { color: #ff6b35; font-size: 20px; font-weight: bold; }
+    .btn { background: #ff6b35; color: white; border: none; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; margin-top: 12px; font-size: 14px; }
+    .btn:hover { background: #e8590c; }
+  </style>
+</head>
+<body>
+  <div class="header"><div class="logo">FARHAN PART</div></div>
+  <div class="container">
+    <h1 style="text-align:center;margin-bottom:30px;color:#ff6b35">🛒 فروشگاه لوازم یدکی</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+<script>
+var products=[@((Get-Content data/db.json -Raw) | ForEach-Object { 
+    # Parse the JSON and extract products array  
+}))];
+window.onload=function(){
+  var g=document.getElementById('grid');
+  var h='';
+  for(var i=0;i<products.length;i++){
+    var p=products[i];
+    h+='<article class="card">';
+    if(p.discount>0)h+='<span class="badge">'+p.discount+'% تخفیف</span>';
+    h+='<div class="img-box"><img src="/'+p.image+'" alt="'+p.name+'"></div>';
+    h+='<div class="info"><div class="brand">'+(p.brand||'')+'</div>';
+    h+='<h3>'+p.name+'</h3><div class="price">'+p.price.toLocaleString()+' تومان</div>';
+    h+='<button class="btn" onclick="alert(\'محصول '+p.id+' به سبد اضافه شد!\')">خرید</button>';
+    h+='</div></article>';
+  }
+  g.innerHTML=h;
+};
+</script>
+</body>
+</html>

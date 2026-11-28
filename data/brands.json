@@ -1,0 +1,116 @@
+{
+  "brands": [
+    {
+      "id": "isaco",
+      "name": "ایساکو",
+      "slug": "",
+      "color": "#3b82f6",
+      "product_count": 0
+    },
+    {
+      "id": "saipa-yadak",
+      "name": "سایپا یدک",
+      "slug": "",
+      "color": "#22c55e",
+      "product_count": 0
+    },
+    {
+      "id": "ezam",
+      "name": "اِزم (عظام)",
+      "slug": "",
+      "color": "#f59e0b",
+      "product_count": 0
+    },
+    {
+      "id": "amirnia",
+      "name": "امیرنیا",
+      "slug": "",
+      "color": "#ef4444",
+      "product_count": 0
+    },
+    {
+      "id": "serkan",
+      "name": "سرکان",
+      "slug": "",
+      "color": "#8b5cf6",
+      "product_count": 0
+    },
+    {
+      "id": "behran",
+      "name": "بهران فیلتر",
+      "slug": "",
+      "color": "#06b6d4",
+      "product_count": 0
+    },
+    {
+      "id": "harrington",
+      "name": "هارینگتون",
+      "slug": "",
+      "color": "#ec4899",
+      "product_count": 0
+    },
+    {
+      "id": "ngk",
+      "name": "NGK",
+      "slug": "",
+      "color": "#f97316",
+      "product_count": 0
+    },
+    {
+      "id": "bosch",
+      "name": "بوش BOSCH",
+      "slug": "",
+      "color": "#6366f1",
+      "product_count": 0
+    },
+    {
+      "id": "iran-carb",
+      "name": "ایران کاربراتور",
+      "slug": "",
+      "color": "#14b8a6",
+      "product_count": 0
+    },
+    {
+      "id": "azin",
+      "name": "آذین پارت",
+      "slug": "",
+      "color": "#a855f7",
+      "product_count": 0
+    },
+    {
+      "id": "telda",
+      "name": "تلدا",
+      "slug": "",
+      "color": "#22d3ee",
+      "product_count": 0
+    },
+    {
+      "id": "elyas",
+      "name": "الیاس",
+      "slug": "",
+      "color": "#fb923c",
+      "product_count": 0
+    },
+    {
+      "id": "pars-lent",
+      "name": "پارس لنت",
+      "slug": "",
+      "color": "#4ade80",
+      "product_count": 0
+    },
+    {
+      "id": "libero",
+      "name": "لیبرو LIBERO",
+      "slug": "",
+      "color": "#f472b6",
+      "product_count": 0
+    },
+    {
+      "id": "fag",
+      "name": "FAG",
+      "slug": "",
+      "color": "#38bdf8",
+      "product_count": 0
+    }
+  ]
+}

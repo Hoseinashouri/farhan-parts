@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>فروشگاه | فرهان پارت</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f0f0f;color:#fff;font-family:Tahoma,sans-serif;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e,#0f0f1a);padding:30px;text-align:center;border-bottom:3px solid #ff6b35}
+.logo{font-size:40px;font-weight:bold;color:#ff6b35}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+h1{text-align:center;color:#ff6b35;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:#1a1a1a;border-radius:12px;overflow:hidden;border:1px solid #333;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(255,107,53,0.3);border-color:#ff6b35}
+.img{height:200px;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.info{padding:15px}
+.brand{color:#888;font-size:12px}
+.name{font-size:14px;margin:8px 0;height:40px;overflow:hidden}
+.price{color:#ff6b35;font-size:18px;font-weight:bold}
+.btn{background:#ff6b35;color:white;border:none;padding:10px;width:100%;border-radius:6px;cursor:pointer;margin-top:10px}
+.loading{text-align:center;padding:60px;color:#666}
+.error{color:#e53e3e;text-align:center;padding:40px}
+</style>
+</head>
+<body>
+<div class="header"><div class="logo">FARHAN PART</div></div>
+<div class="container">
+<h1>فروشگاه محصولات</h1>
+<div class="grid" id="grid"><div class="loading">در حال بارگذاری...</div></div>
+</div>
+<script>
+fetch('/api/products')
+.then(function(r){return r.json()})
+.then(function(data){
+if(data.success&&data.data){
+var g=document.getElementById('grid');
+var h='';
+for(var i=0;i<data.data.length;i++){
+var p=data.data[i];
+h+='<article class="card">';
+if(p.discount>0)h+='<span style="position:absolute;top:10px;right:10px;background:#e53e3e;color:white;padding:4px 10px;border-radius:20px;font-size:12px">'+p.discount+'%</span>';
+h+='<div class="img"><img src="'+p.image+'" alt="'+p.name+'"></div>';
+h+='<div class="info"><div class="brand">'+p.brand+'</div>';
+h+='<div class="name">'+p.name+'</div>';
+h+='<div class="price">'+p.price.toLocaleString()+' تومان</div>';
+h+='<button class="btn" onclick="alert(\'محصول '+p.id+' به سبد اضافه شد!\')">خرید</button>';
+h+='</div></article>';
+}
+g.innerHTML=h;
+}
+})
+.catch(function(e){document.getElementById('grid').innerHTML='<div class="error">خطا در بارگذاری</div>'});
+</script>
+</body>
+</html>

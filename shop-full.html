@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فروشگاه لوازم یدکی | فرهان پارت</title>
+  <meta name="description" content="فروشگاه آنلاین لوازم یدکی خودرو فرهان پارت - قطعه اصلی با قیمت مناسب و ارسال سریع">
+  <meta name="theme-color" content="#f97316">
+  <link rel="manifest" href="manifest.json">
+  <script src="js/ga-inline.js?v=1"></script>
+  <script src="js/numbers.js?v=1"></script>
+  <link rel="stylesheet" href="css/main.css?v=36">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    /* منو کمی به سمت راست (غیروسط) در صفحات پهن */
+    @media(min-width:900px){ .nav-list { margin-left: auto; margin-right: 80px; } }
+    .main-content .shop-container { width: 100%; max-width: none; padding: 0 16px; }
+    .shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+    .shop-sidebar { position: sticky; top: 140px; }
+    .filter-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 16px; }
+    .filter-title { padding: 14px 18px; font-size: 13px; font-weight: 800; color: var(--text-primary); border-bottom: 1px solid var(--border-color); background: var(--bg-elevated); display: flex; align-items: center; gap: 8px; }
+    .filter-list { list-style: none; padding: 8px; }
+    .filter-item { padding: 10px 12px; border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--text-secondary); }
+    .filter-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .filter-item.active { background: rgba(234,88,12,0.1); color: var(--accent-primary); font-weight: 700; }
+    .filter-count { font-size: 11px; background: var(--bg-secondary); padding: 2px 8px; border-radius: var(--radius-full); color: var(--text-muted); }
+    .filter-item.active .filter-count { background: rgba(234,88,12,0.15); color: var(--accent-primary); }
+    .shop-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .shop-result { font-size: 14px; color: var(--text-muted); }
+    .shop-result strong { color: var(--text-primary); }
+    .sort-select { padding: 8px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-card); color: var(--text-primary); font-family: inherit; font-size: 13px; outline: none; }
+    .view-toggle { display: flex; gap: 4px; }
+    .view-btn { width: 36px; height: 36px; border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; transition: all 0.2s; background: var(--bg-card); }
+    .view-btn.active { background: var(--accent-primary); color: white; border-color: var(--accent-primary); }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .product-status { position: absolute; bottom: 10px; left: 10px; z-index: 2; padding: 3px 8px; border-radius: var(--radius-full); font-size: 10px; font-weight: 800; color: #fff; line-height: 1.4; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .product-status.in { background: rgba(16,185,129,0.92); }
+    .product-status.out { background: rgba(100,116,139,0.92); }
+    .shop-grid .product-info { padding: 12px; }
+    .shop-grid .product-name { font-size: 13px; margin-bottom: 6px; }
+    .shop-grid .product-new-price { font-size: 15px; }
+    .shop-grid .product-actions { padding: 0 12px 12px; }
+    .shop-grid .product-actions .btn { font-size: 11px; padding: 8px; }
+    .shop-grid.list-view { grid-template-columns: 1fr; }
+    .shop-grid.list-view .product-card { flex-direction: row; }
+    .shop-grid.list-view .product-img { width: 140px; aspect-ratio: 1/1; flex-shrink: 0; }
+    .load-more-wrap { text-align: center; margin-top: 40px; }
+
+    /* === Digikala-style filter sidebar === */
+    .shop-layout { grid-template-columns: 280px 1fr; gap: 18px; }
+    .dk-filter { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; }
+    .dk-filter-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border-color); }
+    .dk-filter-head h2 { font-size: 15px; font-weight: 800; color: var(--text-primary); margin: 0; }
+    .dk-filter-clear { font-size: 12px; color: var(--accent-primary); cursor: pointer; background: none; border: none; font-family: inherit; }
+    .dk-filter-clear:hover { text-decoration: underline; }
+    .dk-section { border-bottom: 1px solid var(--border-color); }
+    .dk-section:last-child { border-bottom: none; }
+    .dk-section-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+    .dk-section-toggle:hover { background: var(--bg-elevated); }
+    .dk-section-toggle svg { width: 16px; height: 16px; transition: transform 0.2s; color: var(--text-muted); }
+    .dk-section.collapsed .dk-section-toggle svg { transform: rotate(180deg); }
+    .dk-section-body { padding: 0 12px 12px; max-height: 360px; overflow-y: auto; }
+    .dk-section.collapsed .dk-section-body { display: none; }
+    .dk-check-row { display: flex; align-items: center; gap: 8px; padding: 7px 4px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; border-radius: 8px; }
+    .dk-check-row:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .dk-check-row input { appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--border-light); border-radius: 4px; background: var(--bg-card); cursor: pointer; flex-shrink: 0; position: relative; }
+    .dk-check-row input:checked { background: var(--accent-primary); border-color: var(--accent-primary); }
+    .dk-check-row input:checked::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: bold; }
+    .dk-check-label { flex: 1; line-height: 1.4; }
+    .dk-check-count { font-size: 11px; color: var(--text-muted); }
+    .dk-search { width: 100%; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; font-size: 12px; margin-bottom: 8px; outline: none; }
+    .dk-search:focus { border-color: var(--accent-primary); }
+    .dk-more { display: block; margin-top: 6px; background: none; border: none; color: var(--accent-primary); font-size: 12px; cursor: pointer; padding: 4px; font-family: inherit; }
+    .dk-show-more-hidden { display: none; }
+    /* Active filter chips */
+    .dk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .dk-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: rgba(234,88,12,0.1); color: var(--accent-primary); border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .dk-chip button { background: none; border: none; color: inherit; cursor: pointer; font-size: 14px; line-height: 1; padding: 0; }
+    /* Mobile filter button */
+    .dk-filter-btn { display: none; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-card); color: var(--text-primary); font-family: inherit; font-size: 13px; cursor: pointer; }
+    .dk-filter-btn svg { width: 16px; height: 16px; }
+    /* Scrollbar */
+    .dk-section-body::-webkit-scrollbar { width: 5px; }
+    .dk-section-body::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+    @media(max-width:900px){
+      .shop-layout{grid-template-columns:1fr;}
+      .shop-sidebar{position:static;}
+      .dk-filter-btn{display:inline-flex;}
+      .shop-sidebar:not(.mobile-open) .dk-filter{display:none;}
+      .shop-sidebar.mobile-open .dk-filter{margin-bottom:16px;}
+    }
+    @media(max-width:700px){ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;} .product-info{padding:12px;} .product-name{font-size:12px;} .product-new-price{font-size:13px;} .product-actions{padding:0 12px 12px;} .product-actions .btn{font-size:11px;padding:8px;} }
+  </style>
+</head>
+<body>
+
+<!-- Contact Strip -->
+<div class="contact-strip">
+  <div class="contact-inner container">
+    <a href="tel:09150770031" class="contact-link">📞 ۰۹۱۵۰۷۷۰۰۳۱</a>
+    <span class="contact-sep">|</span>
+    <a href="https://www.instagram.com/farhanparts" target="_blank" rel="noopener" class="contact-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#feda75"/><stop offset="25%" style="stop-color:#fa7e1e"/><stop offset="50%" style="stop-color:#d62976"/><stop offset="75%" style="stop-color:#962fbf"/><stop offset="100%" style="stop-color:#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.5" fill="url(#ig)"/></svg> اینستاگرام</a>
+    <span class="contact-sep">|</span>
+    <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" target="_blank" rel="noopener" class="contact-link">📍 مشهد، اقدسیه ۲۲، رزم ۵</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-top">
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">F</div>
+        <div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div>
+      </a>
+      <div class="search-bar">
+        <input type="text" placeholder="دنبال چه قطعه‌ای می‌گردی؟" id="searchInput" autocomplete="off">
+        <button aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="loginBtn" title="حساب کاربری" data-tip="ورود / ثبت نام — حساب کاربری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" data-tip="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+        <button class="header-btn" onclick="window.location.href='wishlist.html'" title="علاقه مندی" data-tip="علاقه مندی ها — محصولات ذخیره شده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="badge-count" id="wishlistBadge" style="display:none">0</span></button>
+        <button class="header-btn" id="cartToggle" title="سبد خرید" data-tip="سبد خرید — محصولات و ادامه پرداخت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="badge-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav" id="mainNav">
+    <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">خانه</a></li>
+        <li><a href="shop-full.html" class="nav-link" style="color:var(--accent-primary)">محصولات</a></li>
+        <li class="nav-item">
+          <a href="shop-full.html" class="nav-link">دسته‌بندی قطعات</a>
+          <div class="mega-menu">
+            <a href="shop-full.html?cat=brakes" class="mega-menu-item"><div class="mega-menu-icon">⚙️</div><span class="mega-menu-text">ترمز</span></a>
+            <a href="shop-full.html?cat=suspension" class="mega-menu-item"><div class="mega-menu-icon">🔧</div><span class="mega-menu-text">جلوبندی و تعلیق</span></a>
+            <a href="shop-full.html?cat=engine" class="mega-menu-item"><div class="mega-menu-icon">🚗</div><span class="mega-menu-text">موتوری</span></a>
+            <a href="shop-full.html?cat=electric" class="mega-menu-item"><div class="mega-menu-icon">⚡</div><span class="mega-menu-text">برقی و سنسور</span></a>
+            <a href="shop-full.html?cat=filters" class="mega-menu-item"><div class="mega-menu-icon">🛢️</div><span class="mega-menu-text">فیلترها</span></a>
+            <a href="shop-full.html?cat=cooling" class="mega-menu-item"><div class="mega-menu-icon">❄️</div><span class="mega-menu-text">خنک‌کننده</span></a>
+          </div>
+        </li>
+        <li><a href="shop-full.html?sale=1" class="nav-link" style="color:var(--danger)">🔥 فروش ویژه</a></li>
+        <li><a href="credit.html" class="nav-link">خرید اعتباری</a></li>
+        <li><a href="blog.html" class="nav-link">مجله</a></li>
+        <li><a href="contact.html" class="nav-link">تماس</a></li>
+      </ul>  </nav>
+</header>
+
+<!-- Theme Switcher -->
+<div class="theme-switcher">
+  <button class="theme-btn active" data-theme="light" aria-label="تم روشن" onclick="applyTheme('light')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="white" stroke-width="2" fill="none"/></svg>
+  </button>
+  <button class="theme-btn" data-theme="dark" aria-label="تم تیره" onclick="applyTheme('dark')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <button class="theme-btn" data-theme="blue" aria-label="تم آبی" onclick="applyTheme('blue')"><span style="color:white;font-size:14px">B</span></button>
+  <button class="theme-btn" data-theme="purple" aria-label="تم بنفش" onclick="applyTheme('purple')"><span style="color:white;font-size:14px">P</span></button>
+</div>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <nav class="breadcrumb"><a href="index.html">خانه</a><span class="sep">/</span><span class="current">فروشگاه</span></nav>
+    <h1 class="page-title">فروشگاه محصولات</h1>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="shop-container">
+    <div class="shop-layout">
+      
+      <!-- Sidebar Filters (Digikala style) -->
+      <aside class="shop-sidebar" id="filterSidebar">
+        <div class="dk-filter">
+          <div class="dk-filter-head">
+            <h2>فیلترها</h2>
+            <button class="dk-filter-clear" onclick="clearAllFilters()">حذف فیلترها</button>
+          </div>
+
+          <div class="dk-section" id="secCat">
+            <button class="dk-section-toggle" onclick="toggleSection('secCat')">دسته بندی
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="dk-section-body" id="catFilters"></div>
+          </div>
+
+          <div class="dk-section" id="secBrand">
+            <button class="dk-section-toggle" onclick="toggleSection('secBrand')">برند
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="dk-section-body">
+              <input class="dk-search" id="brandSearch" type="search" placeholder="جستجوی برند" oninput="renderBrandFilters()">
+              <div id="brandFilters"></div>
+              <button class="dk-more" id="brandMore" onclick="brandShowAll=true;renderBrandFilters()">نمایش بیشتر ↓</button>
+            </div>
+          </div>
+
+          <div class="dk-section collapsed" id="secPrice">
+            <button class="dk-section-toggle" onclick="toggleSection('secPrice')">محدوده قیمت
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="dk-section-body" id="priceFilters"></div>
+          </div>
+
+          <div class="dk-section collapsed" id="secCar">
+            <button class="dk-section-toggle" onclick="toggleSection('secCar')">مناسب برای خودرو
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="dk-section-body">
+              <input class="dk-search" id="carSearch" type="search" placeholder="جستجوی خودرو" oninput="renderCarFilters()">
+              <div id="carFilters"></div>
+              <button class="dk-more" id="carMore" onclick="carShowAll=true;renderCarFilters()">نمایش بیشتر ↓</button>
+            </div>
+          </div>
+
+          <div class="dk-section">
+            <label class="dk-check-row" style="padding:13px 16px">
+              <input type="checkbox" id="stockOnly" onchange="toggleStockOnly(this.checked)">
+              <span class="dk-check-label" style="font-weight:700;color:var(--text-primary)">فقط کالاهای موجود</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <div>
+        <div class="shop-toolbar">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="dk-filter-btn" onclick="document.getElementById('filterSidebar').classList.toggle('mobile-open')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> فیلترها
+            </button>
+            <div class="shop-result">نمایش <strong id="resultCount">0</strong> محصول</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <select class="sort-select" id="sortSelect" aria-label="مرتب سازی محصولات" onchange="sortProducts()">
+              <option value="default">مرتب‌سازی: پیش‌فرض</option>
+              <option value="price-asc">قیمت: کم به زیاد</option>
+              <option value="price-desc">قیمت: زیاد به کم</option>
+              <option value="name">نام محصول</option>
+              <option value="popular">پرفروش‌ترین</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" onclick="setView('grid',this)" title="شبکه‌ای">▦</button>
+              <button class="view-btn" onclick="setView('list',this)" title="لیستی">☰</button>
+            </div>
+          </div>
+        </div>
+        <div class="dk-chips" id="activeChips"></div>
+        <div class="shop-grid" id="productsGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted)">
+            <div style="font-size:48px;margin-bottom:16px">⏳</div>
+            <div>در حال بارگذاری محصولات...</div>
+          </div>
+        </div>
+        <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+          <button class="btn btn-outline btn-lg" onclick="loadMore()">بارگذاری بیشتر ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-icon">F</div>
+        <p>فروشگاه تخصصی لوازم یدکی خودرو فرهان پارت — ارائه‌دهنده قطعات اصل و باکیفیت.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/farhanparts" target="_blank">📸</a>
+          <a href="tel:09150770031">📞</a>
+          <a href="https://neshan.org/maps/places/54c1f3f371326dcfc92a7d72d46a606e#c36.369-59.492-21z-0p" aria-label="مشاهده آدرس در نقشه">📍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>دسترسی سریع</h3>
+        <ul>
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="shop-full.html">فروشگاه</a></li>
+          <li><a href="credit.html">خرید اعتباری</a></li>
+          <li><a href="blog.html">مجله</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>دسته‌بندی‌ها</h3>
+        <ul>
+          <li><a href="shop-full.html?cat=brakes">لنت ترمز</a></li>
+          <li><a href="shop-full.html?cat=suspension">تعلیق</a></li>
+          <li><a href="shop-full.html?cat=engine">موتوری</a></li>
+          <li><a href="shop-full.html?cat=filters">فیلترها</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>راهنما</h3>
+        <ul>
+          <li><a href="track-order.html">پیگیری سفارش</a></li>
+          <li><a href="faq.html#returns">شرایط بازگشت</a></li>
+          <li><a href="faq.html#privacy">حریم خصوصی</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۵ فرهان پارت — تمامی حقوق محفوظ است.</div>
+  </div>
+
+    <nav class="seo-footer-links" aria-label="لینکهای مفید سایت">
+      <a href="about.html">درباره فرهان پارت</a>
+      <a href="shop-full.html">فروشگاه لوازم یدکی</a>
+      <a href="blog.html">راهنمای خرید و نگهداری خودرو</a>
+      <a href="faq.html">سوالات متداول</a>
+      <a href="credit.html">خرید اعتباری</a>
+      <a href="track-order.html">پیگیری سفارش</a>
+      <a href="contact.html">تماس با ما</a>
+    </nav>
+  </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
+
+<script src="js/main.js?v=22"></script>
+<script src="js/auth.js?v=5"></script>
+<script src="js/cart.js?v=8"></script>
+<script>
+  let allProducts = [];
+  let displayedCount = 0;
+  const PAGE_SIZE = 12;
+  let currentCats = [];
+  let selectedBrands = [];
+  let selectedCars = [];
+  let currentPrice = '';
+  let currentSort = 'default';
+  let currentSearch = '';
+  let onlyStock = false;
+  let brandShowAll = false;
+  let carShowAll = false;
+  const normText = s => String(s || '').toLowerCase()
+    .replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه')
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+
+  const CATS = [
+    { id: 'brakes', name: 'ترمز', icon: '🛑' },
+    { id: 'suspension', name: 'جلوبندی و تعلیق', icon: '🔧' },
+    { id: 'engine', name: 'موتوری', icon: '⚙️' },
+    { id: 'electric', name: 'قطعات برقی', icon: '⚡' },
+    { id: 'filters', name: 'فیلترها', icon: '🛢️' },
+    { id: 'cooling', name: 'خنک کننده', icon: '❄️' }
+  ];
+  const PRICE_RANGES = [
+    { id: '0-500000', label: 'تا ۵۰۰ هزار تومان' },
+    { id: '500000-2000000', label: '۵۰۰ هزار تا ۲ میلیون' },
+    { id: '2000000-5000000', label: '۲ تا ۵ میلیون' },
+    { id: '5000000-99999999', label: 'بالای ۵ میلیون' }
+  ];
+  const priceOf = p => p.discount ? Math.round(p.price * (1 - p.discount / 100)) : p.price;
+
+  function toggleSection(id) {
+    document.getElementById(id)?.classList.toggle('collapsed');
+  }
+
+  function renderCatFilters() {
+    const box = document.getElementById('catFilters');
+    if (!box) return;
+    let html = '<label class="dk-check-row"><input type="checkbox" id="catAll"' + (currentCats.length === 0 ? ' checked' : '') + ' onchange="if(this.checked){currentCats=[];renderCatFilters();renderProducts();renderActiveChips();}"><span class="dk-check-label">همه محصولات</span><span class="dk-check-count">' + allProducts.length + '</span></label>';
+    CATS.forEach(c => {
+      const count = allProducts.filter(p => p.category === c.id).length;
+      if (!count) return;
+      html += '<label class="dk-check-row"><input type="checkbox" data-cat="' + c.id + '"' + (currentCats.includes(c.id) ? ' checked' : '') + ' onchange="toggleCat(this.dataset.cat,this.checked)"><span class="dk-check-label">' + c.icon + ' ' + c.name + '</span><span class="dk-check-count">' + count + '</span></label>';
+    });
+    box.innerHTML = html;
+  }
+
+  function toggleCat(cat, checked) {
+    if (checked) { if (!currentCats.includes(cat)) currentCats.push(cat); }
+    else currentCats = currentCats.filter(c => c !== cat);
+    displayedCount = 0;
+    renderCatFilters();
+    renderProducts();
+    renderActiveChips();
+  }
+
+  function renderBrandFilters() {
+    const box = document.getElementById('brandFilters');
+    if (!box) return;
+    const q = normText(document.getElementById('brandSearch')?.value || '');
+    const counts = {};
+    allProducts.forEach(p => { if (p.brand) counts[p.brand] = (counts[p.brand] || 0) + 1; });
+    let brands = Object.entries(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],'fa'));
+    if (q) brands = brands.filter(([name]) => normText(name).includes(q));
+    const limit = (brandShowAll || q) ? brands.length : 5;
+    box.innerHTML = brands.slice(0, limit).map(([name, count]) =>
+      '<label class="dk-check-row"><input type="checkbox" data-brand="' + escapeAttr(name) + '"' + (selectedBrands.includes(name) ? ' checked' : '') + ' onchange="toggleBrand(this.dataset.brand,this.checked)"><span class="dk-check-label">' + name + '</span><span class="dk-check-count">' + count + '</span></label>'
+    ).join('') || '<div style="padding:8px;color:var(--text-muted);font-size:12px">برندی یافت نشد</div>';
+    const more = document.getElementById('brandMore');
+    if (more) more.style.display = (!q && brands.length > 5 && !brandShowAll) ? 'block' : 'none';
+  }
+
+  function toggleBrand(brand, checked) {
+    if (checked) { if (!selectedBrands.includes(brand)) selectedBrands.push(brand); }
+    else selectedBrands = selectedBrands.filter(b => b !== brand);
+    displayedCount = 0;
+    renderProducts();
+    renderActiveChips();
+  }
+
+  function renderCarFilters() {
+    const box = document.getElementById('carFilters');
+    if (!box) return;
+    const q = normText(document.getElementById('carSearch')?.value || '');
+    const counts = {};
+    allProducts.forEach(p => (p.compatible_cars || []).forEach(c => { counts[c] = (counts[c] || 0) + 1; }));
+    let cars = Object.entries(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],'fa'));
+    if (q) cars = cars.filter(([name]) => normText(name).includes(q));
+    const limit = (carShowAll || q) ? cars.length : 5;
+    box.innerHTML = cars.slice(0, limit).map(([name, count]) =>
+      '<label class="dk-check-row"><input type="checkbox" data-car="' + escapeAttr(name) + '"' + (selectedCars.includes(name) ? ' checked' : '') + ' onchange="toggleCar(this.dataset.car,this.checked)"><span class="dk-check-label">' + name + '</span><span class="dk-check-count">' + count + '</span></label>'
+    ).join('') || '<div style="padding:8px;color:var(--text-muted);font-size:12px">خودرویی یافت نشد</div>';
+    const more = document.getElementById('carMore');
+    if (more) more.style.display = (!q && cars.length > 5 && !carShowAll) ? 'block' : 'none';
+  }
+
+  function toggleCar(car, checked) {
+    if (checked) { if (!selectedCars.includes(car)) selectedCars.push(car); }
+    else selectedCars = selectedCars.filter(c => c !== car);
+    displayedCount = 0;
+    renderProducts();
+    renderActiveChips();
+  }
+
+  function renderPriceFilters() {
+    const box = document.getElementById('priceFilters');
+    if (!box) return;
+    let html = '<label class="dk-check-row"><input type="radio" name="priceRange"' + (!currentPrice ? ' checked' : '') + ' onchange="setPrice(\'\')"><span class="dk-check-label">همه قیمت ها</span><span class="dk-check-count">' + allProducts.length + '</span></label>';
+    PRICE_RANGES.forEach(r => {
+      const [min, max] = r.id.split('-').map(Number);
+      const count = allProducts.filter(p => { const v = priceOf(p); return v >= min && v < max; }).length;
+      html += '<label class="dk-check-row"><input type="radio" name="priceRange" data-range="' + r.id + '"' + (currentPrice === r.id ? ' checked' : '') + ' onchange="setPrice(this.dataset.range)"><span class="dk-check-label">' + r.label + '</span><span class="dk-check-count">' + count + '</span></label>';
+    });
+    box.innerHTML = html;
+  }
+
+  function setPrice(range) {
+    currentPrice = range;
+    displayedCount = 0;
+    renderProducts();
+    renderActiveChips();
+  }
+
+  function toggleStockOnly(checked) {
+    onlyStock = checked;
+    displayedCount = 0;
+    renderProducts();
+    renderActiveChips();
+  }
+
+  function escapeAttr(s) { return String(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+  function clearAllFilters() {
+    currentCats = []; selectedBrands = []; selectedCars = [];
+    currentPrice = ''; onlyStock = false;
+    brandShowAll = false; carShowAll = false;
+    const bs = document.getElementById('brandSearch'); if (bs) bs.value = '';
+    const cs = document.getElementById('carSearch'); if (cs) cs.value = '';
+    const so = document.getElementById('stockOnly'); if (so) so.checked = false;
+    displayedCount = 0;
+    renderCatFilters(); renderBrandFilters(); renderCarFilters(); renderPriceFilters();
+    renderProducts(); renderActiveChips();
+  }
+
+  function renderActiveChips() {
+    const box = document.getElementById('activeChips');
+    if (!box) return;
+    let chips = [];
+    currentCats.forEach(c => {
+      const cat = CATS.find(x => x.id === c);
+      chips.push({ label: cat ? cat.name : c, remove: () => toggleCat(c, false) });
+    });
+    selectedBrands.forEach(b => chips.push({ label: b, remove: () => toggleBrand(b, false) }));
+    selectedCars.forEach(c => chips.push({ label: c, remove: () => toggleCar(c, false) }));
+    if (currentPrice) {
+      const r = PRICE_RANGES.find(x => x.id === currentPrice);
+      chips.push({ label: r ? r.label : currentPrice, remove: () => setPrice('') });
+    }
+    if (onlyStock) chips.push({ label: 'فقط موجود', remove: () => { onlyStock = false; document.getElementById('stockOnly').checked = false; renderProducts(); renderActiveChips(); } });
+    if (currentSearch) chips.push({ label: 'جستجو: ' + currentSearch, remove: () => { currentSearch = ''; const si = document.getElementById('searchInput'); if (si) si.value = ''; renderProducts(); renderActiveChips(); } });
+    box.innerHTML = chips.map((c, i) => '<span class="dk-chip">' + c.label + '<button onclick="removeChip(' + i + ')" aria-label="حذف فیلتر">×</button></span>').join('');
+    window._activeChips = chips;
+  }
+
+  function removeChip(i) { window._activeChips?.[i]?.remove(); }
+
+  function sortProducts() {
+    currentSort = document.getElementById('sortSelect').value;
+    displayedCount = 0;
+    renderProducts();
+  }
+
+  function setView(view, btn) {
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('productsGrid');
+    grid.classList.toggle('list-view', view === 'list');
+  }
+
+  async function loadProducts() {
+    const apply = (list) => {
+      allProducts = list || [];
+      const urlCat = new URLSearchParams(location.search).get('cat');
+      if (urlCat && CATS.some(c => c.id === urlCat)) currentCats = [urlCat];
+      renderCatFilters();
+      renderBrandFilters();
+      renderCarFilters();
+      renderPriceFilters();
+      currentSearch = (new URLSearchParams(location.search).get('q') || '').trim();
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = currentSearch;
+      displayedCount = 0;
+      renderProducts();
+      renderActiveChips();
+    };
+    if (Array.isArray(window.__SSR_PRODUCTS__)) { apply(window.__SSR_PRODUCTS__); return; }
+    try {
+      const r = await fetch('/api/products?limit=100');
+      const d = await r.json();
+      if (d.success && d.data) apply(d.data);
+    } catch(e) { console.error(e); }
+  }
+
+  function getFilteredProducts() {
+    let filtered = [...allProducts];
+    if (currentSearch) {
+      const nq = normText(currentSearch);
+      filtered = filtered.filter(p => normText([p.name, p.brand, p.sku, p.description, ...(p.compatible_cars||[])].join(' ')).includes(nq));
+    }
+    if (currentCats.length) filtered = filtered.filter(p => currentCats.includes(p.category));
+    if (selectedBrands.length) filtered = filtered.filter(p => selectedBrands.includes(p.brand));
+    if (selectedCars.length) filtered = filtered.filter(p => selectedCars.some(c => (p.compatible_cars || []).includes(c)));
+    if (currentPrice) {
+      const [min, max] = currentPrice.split('-').map(Number);
+      filtered = filtered.filter(p => { const v = priceOf(p); return v >= min && v < max; });
+    }
+    if (onlyStock) filtered = filtered.filter(p => p.stock !== false);
+    switch(currentSort) {
+      case 'price-asc': filtered.sort((a,b) => priceOf(a) - priceOf(b)); break;
+      case 'price-desc': filtered.sort((a,b) => priceOf(b) - priceOf(a)); break;
+      case 'name': filtered.sort((a,b) => a.name.localeCompare(b.name,'fa')); break;
+      case 'popular': filtered.sort((a,b) => (b.sales||0) - (a.sales||0)); break;
+    }
+    return filtered;
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const filtered = getFilteredProducts();
+    const page = Math.ceil(displayedCount / PAGE_SIZE) + 1;
+    const toShow = filtered.slice(0, page * PAGE_SIZE);
+    document.getElementById('resultCount').textContent = filtered.length;
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted)"><div style="font-size:48px;margin-bottom:16px">🔍</div><div>محصولی یافت نشد</div></div>';
+      document.getElementById('loadMoreWrap').style.display = 'none';
+      return;
+    }
+    grid.innerHTML = toShow.map(p => {
+      const finalPrice = priceOf(p);
+      return '<div class="product-card">' +
+        '<div class="product-img">' +
+          '<a href="product.html?id=' + encodeURIComponent(p.id) + '" aria-label="مشاهده و خرید ' + escapeAttr(p.name) + '"><img src="' + String(p.image || '').replace(/(^|\/)uploads\/products\//, '$1uploads/products-compressed/') + '" alt="' + escapeAttr(p.name) + '" loading="lazy" width="300" height="300"></a>' +
+          (p.discount ? '<span class="product-badge">' + p.discount + '٪</span>' : '') +
+          '<span class="product-status ' + (p.stock !== false ? 'in' : 'out') + '">' + (p.stock !== false ? '✓ موجود' : '✕ ناموجود') + '</span>' +
+          '<button class="product-wishlist" onclick="event.stopPropagation();toggleWishlist(\'' + p.id + '\',this)" data-id="' + p.id + '">♥</button>' +
+        '</div>' +
+        '<div class="product-info">' +
+          '<div class="product-brand">' + (p.brand || '') + '</div>' +
+          '<a class="product-name" href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + '</a>' +
+          '<div class="product-price"><span class="product-new-price">' + formatPrice(finalPrice) + '</span>' +
+          (p.originalPrice && p.discount ? '<span class="product-old-price">' + formatPrice(p.originalPrice) + '</span>' : '') +
+          '<span style="font-size:11px;color:var(--text-muted)">تومان</span></div>' +
+          '<div class="product-stock ' + (p.stock !== false ? 'in-stock' : 'out-stock') + '">' + (p.stock === false ? 'ناموجود' : 'موجود') + '</div>' +
+        '</div>' +
+        '<div class="product-actions"><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();addToCart(\'' + p.id + '\')"' + (p.stock === false ? ' disabled style="opacity:0.4"' : '') + '>افزودن به سبد</button></div>' +
+      '</div>';
+    }).join('');
+    const wished = JSON.parse(localStorage.getItem('fp_wishlist') || '[]');
+    grid.querySelectorAll('.product-wishlist').forEach(b => { if (wished.includes(b.dataset.id)) b.classList.add('wished'); });
+    const loadMoreWrap = document.getElementById('loadMoreWrap');
+    loadMoreWrap.style.display = toShow.length < filtered.length ? 'block' : 'none';
+  }
+
+  function loadMore() { displayedCount += PAGE_SIZE; renderProducts(); }
+
+  document.getElementById('searchInput')?.addEventListener('input', function() {
+    currentSearch = this.value.trim();
+    displayedCount = 0;
+    renderProducts();
+    renderActiveChips();
+  });
+
+  document.getElementById('menuToggle')?.addEventListener('click', () => {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backToTop');
+    if (btn) btn.classList.toggle('show', window.scrollY > 400);
+  });
+  document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  loadProducts();
+  updateCartUI?.();
+  initPriceInputs?.();
+</script>
+</body>
+</html>
