@@ -508,6 +508,11 @@
   async function loadProducts() {
     const apply = (list) => {
       allProducts = list || [];
+      // Keep the shared product catalogue in sync so add-to-cart and wishlist
+      // buttons rendered on this page can resolve products by id.
+      if (typeof productsData !== 'undefined' && productsData) {
+        productsData.products = allProducts;
+      }
       const urlCat = new URLSearchParams(location.search).get('cat');
       if (urlCat && CATS.some(c => c.id === urlCat)) currentCats = [urlCat];
       renderCatFilters();
