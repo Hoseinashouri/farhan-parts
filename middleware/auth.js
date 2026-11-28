@@ -1,7 +1,8 @@
 // ============ Auth Middleware ============
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-require('dotenv').config();
+const { loadLocalEnv } = require('../lib/env');
+loadLocalEnv();
 
 const JWT_SECRET = process.env.JWT_SECRET || 'frhan-secret-key';
 

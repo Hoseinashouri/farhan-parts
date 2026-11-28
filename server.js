@@ -1,5 +1,6 @@
 // ============ Main Server ============
-require('dotenv').config();
+const { loadLocalEnv } = require('./lib/env');
+loadLocalEnv();
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
