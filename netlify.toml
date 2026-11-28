@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  command = "npm install && node scripts/build-netlify.js"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[server]
+  region = "fra"
+  includedFiles = ["netlify/server/public/**"]

@@ -7,10 +7,12 @@ const path = require('path');
 const fs = require('fs');
 const jwt = require('jsonwebtoken');
 const seo = require('./utils/seo');
+const files = require('./lib/files');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'frhan-secret-key';
+const IS_NETLIFY = process.env.NETLIFY === 'true' || process.env.NETLIFY_SERVER === 'true';
 
 // Initialize DB
 const { loadDB, saveDB } = require('./models/db');
@@ -33,7 +35,7 @@ app.use((req, res, next) => {
 });
 
 // ============ SEO / SSR ============
-const seoProducts = require('./data/products.json').products || [];
+const seoProducts = files.readJSON('data/products.json').products || [];
 const LEGACY_REDIRECTS = {
   '/shop.html': '/shop-full.html',
   '/shop-clean.html': '/shop-full.html',
@@ -53,9 +55,8 @@ const LEGACY_REDIRECTS = {
 };
 
 function sendNotFound(req, res) {
-  const file = path.join(__dirname, '404.html');
-  if (!fs.existsSync(file)) return res.status(404).send('404 - Not Found');
-  const html = seo.renderGenericPage(fs.readFileSync(file, 'utf8'), file, req.query).html;
+  if (!files.exists('404.html')) return res.status(404).send('404 - Not Found');
+  const html = seo.renderGenericPage(files.readText('404.html'), '404.html', req.query).html;
   res.status(404).type('html').send(html);
 }
 
@@ -89,10 +90,9 @@ app.use((req, res, next) => {
 
   const file = clean === '/' ? 'index.html' : clean.replace(/^\//, '');
   if (!/^[a-zA-Z0-9\-]+\.html$/.test(file)) return next();
-  const filePath = path.join(__dirname, file);
-  if (!fs.existsSync(filePath)) return next();
+  if (!files.exists(file)) return next();
 
-  let html = fs.readFileSync(filePath, 'utf8');
+  let html = files.readText(file);
   const query = req.query || {};
 
   if (file === 'product.html') {
@@ -103,7 +103,7 @@ app.use((req, res, next) => {
   } else if (file === 'shop-full.html') {
     html = seo.renderShopPage(html, seoProducts, query);
   } else {
-    const rendered = seo.renderGenericPage(html, filePath, query);
+    const rendered = seo.renderGenericPage(html, file, query);
     html = rendered.html;
     if (rendered.private) res.setHeader('X-Robots-Tag', 'noindex, follow');
   }
@@ -197,7 +197,7 @@ function ensureAdmin() {
     console.log('✅ ادمین ایجاد شد: ' + (process.env.ADMIN_PHONE || '09120000000') + ' / ' + (process.env.ADMIN_PASSWORD ? '(از متغیر محیطی)' : 'admin123'));
   }
 }
-ensureAdmin();
+if (!IS_NETLIFY) ensureAdmin();
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -207,7 +207,7 @@ app.get('/api/health', (req, res) => {
 // Admin pages routing (using middleware instead of wildcards)
 app.use((req, res, next) => {
   if (req.path.startsWith('/admin')) {
-    return res.sendFile(path.join(__dirname, 'admin', 'index.html'));
+    return res.type('html').send(files.readText('admin/index.html'));
   }
   next();
 });
@@ -230,13 +230,18 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: err.message || 'خطای سرور' });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n${'═'.repeat(50)}`);
-  console.log('  فرهان پارت - فروشگاه لوازم یدکی خودرو');
-  console.log(`${'═'.repeat(50)}\n`);
-  console.log(`   🌐 سایت:   http://localhost:${PORT}`);
-  console.log(`   🔌 API:     http://localhost:${PORT}/api`);
-  console.log(`   👤 مدیریت: http://localhost:${PORT}/admin`);
-  console.log(`   📊 سلامت:  http://localhost:${PORT}/api/health\n`);
-  console.log(`   🔑 ادمین:   ${process.env.ADMIN_PHONE || '09120000000'} / ${process.env.ADMIN_PASSWORD ? '(از متغیر محیطی)' : 'admin123'}\n`);
-});
+if (!IS_NETLIFY && require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n${'═'.repeat(50)}`);
+    console.log('  فرهان پارت - فروشگاه لوازم یدکی خودرو');
+    console.log(`${'═'.repeat(50)}\n`);
+    console.log(`   🌐 سایت:   http://localhost:${PORT}`);
+    console.log(`   🔌 API:     http://localhost:${PORT}/api`);
+    console.log(`   👤 مدیریت: http://localhost:${PORT}/admin`);
+    console.log(`   📊 سلامت:  http://localhost:${PORT}/api/health\n`);
+    console.log(`   🔑 ادمین:   ${process.env.ADMIN_PHONE || '09120000000'} / ${process.env.ADMIN_PASSWORD ? '(از متغیر محیطی)' : 'admin123'}\n`);
+  });
+}
+
+module.exports = app;
+module.exports.ensureAdmin = ensureAdmin;

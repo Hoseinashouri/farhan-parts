@@ -1,4 +1,7 @@
 node_modules/
 .env
+public/
+netlify/server/public/
 *.log
-.DS_Store
+admin_token.txt
+deploy-farhanparts.zip

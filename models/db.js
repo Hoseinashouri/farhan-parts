@@ -2,9 +2,38 @@
 const fs = require('fs');
 const path = require('path');
 
+const IS_NETLIFY = process.env.NETLIFY === 'true' || process.env.NETLIFY_SERVER === 'true' || !!process.env.NETLIFY_BLOBS_SITE_ID;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'db.json');
+const BLOB_STORE = process.env.DB_BLOB_STORE || 'farhan-parts-db';
+const BLOB_KEY = process.env.DB_BLOB_KEY || 'db.json';
 
 let db = null;
+let blobStore = null;
+let blobEtag = null;
+let writeQueue = Promise.resolve();
+
+async function getBlobStore() {
+  if (!blobStore) {
+    const { getStore } = require('@netlify/blobs');
+    blobStore = getStore(BLOB_STORE, { consistency: 'strong' });
+  }
+  return blobStore;
+}
+
+// Call once from the Netlify server entry file before the Express app is loaded.
+async function initDB() {
+  if (!IS_NETLIFY) return loadDB();
+  const store = await getBlobStore();
+  const entry = await store.getWithMetadata(BLOB_KEY, { type: 'json' });
+  if (entry && entry.data) {
+    db = entry.data;
+    blobEtag = entry.etag || null;
+  } else {
+    db = getDefaultDB();
+    blobEtag = null;
+  }
+  return db;
+}
 
 function loadDB() {
   if (db) return db;
@@ -19,8 +48,32 @@ function loadDB() {
 }
 
 function saveDB() {
-  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf-8');
+  if (!IS_NETLIFY) {
+    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+    fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf-8');
+    return;
+  }
+
+  const snapshot = JSON.parse(JSON.stringify(db));
+  writeQueue = writeQueue.then(async () => {
+    const store = await getBlobStore();
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const options = blobEtag ? { onlyIfMatch: blobEtag } : { onlyIfNew: true };
+      const result = await store.setJSON(BLOB_KEY, snapshot, options);
+      if (result.modified) {
+        blobEtag = result.etag || blobEtag;
+        return;
+      }
+      const current = await store.getWithMetadata(BLOB_KEY, { type: 'json' });
+      blobEtag = current?.etag || null;
+    }
+    throw new Error('DB blob write conflict after 4 attempts');
+  }).catch(err => console.error('DB save failed:', err.message));
+}
+
+async function flushDB() {
+  await writeQueue;
+  writeQueue = Promise.resolve();
 }
 
 function getDefaultDB() {
@@ -115,4 +168,4 @@ function getDefaultDB() {
   };
 }
 
-module.exports = { loadDB, saveDB, getDB: loadDB };
+module.exports = { initDB, loadDB, saveDB, flushDB, getDB: loadDB };

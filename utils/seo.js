@@ -1,12 +1,9 @@
 // SEO + SSR helpers (server-side only)
-const fs = require('fs');
 const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
-const configPath = path.join(ROOT, 'config', 'seo.json');
+const files = require('../lib/files');
 
 function getConfig() {
-  try { return JSON.parse(fs.readFileSync(configPath, 'utf8')); }
+  try { return files.readJSON('config/seo.json'); }
   catch (e) { return { baseUrl: 'http://localhost:3000', siteName: 'فرهان پارت', googleSiteVerification: '', business: {} }; }
 }
 
