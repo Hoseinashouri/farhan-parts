@@ -395,7 +395,7 @@
       grid.innerHTML = d.data.map(p => `
         <div class="product-card" onclick="location.href='product.html?id=${p.id}'">
           <div class="product-img">
-            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <img src="${p.image || (p.images || [])[0] || 'uploads/products/brake-pad.jpg'}" alt="${p.name}" loading="lazy">
             ${p.discount ? `<span class="product-badge">${p.discount}٪</span>` : ''}
             <span class="product-status ${p.stock !== false ? 'in' : 'out'}">${p.stock !== false ? '✓ موجود' : '✕ ناموجود'}</span>
             <button class="product-wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}',this)" data-id="${p.id}">♥</button>

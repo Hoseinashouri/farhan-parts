@@ -3,6 +3,27 @@ const express = require('express');
 const router = express.Router();
 const { loadDB, saveDB } = require('../models/db');
 const { authRequired, isAdmin } = require('../middleware/auth');
+const staticProducts = require('../data/products.json').products || [];
+
+// The live DB stores catalogue data without image paths. Fill them from the
+// static catalogue so every API response can render a real product photo.
+function decorateProduct(product) {
+  if (!product) return product;
+  const staticProduct = staticProducts.find(
+    p => p.id === product.id || p.sku === product.sku
+  );
+  const image =
+    product.image ||
+    staticProduct?.image ||
+    (product.images || [])[0] ||
+    (staticProduct?.images || [])[0] ||
+    'uploads/products/brake-pad.jpg';
+  return { ...product, image };
+}
+
+function decorateProducts(products) {
+  return products.map(decorateProduct);
+}
 
 // GET /api/products - List products with filters
 router.get('/', (req, res) => {
@@ -43,7 +64,7 @@ router.get('/', (req, res) => {
     const skip = (parseInt(page) - 1) * perPage;
     products = products.slice(skip, skip + perPage);
 
-    res.json({ success: true, data: products, pagination: { total, page: parseInt(page), pages: totalPages, perPage } });
+    res.json({ success: true, data: decorateProducts(products), pagination: { total, page: parseInt(page), pages: totalPages, perPage } });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -59,7 +80,7 @@ router.get('/:id', (req, res) => {
   product.views = (product.views || 0) + 1;
   saveDB();
   
-  res.json({ success: true, data: product });
+  res.json({ success: true, data: decorateProduct(product) });
 });
 
 // POST /api/products - Create (admin)
@@ -90,7 +111,7 @@ router.post('/', authRequired, isAdmin, (req, res) => {
 
     db.products.push(product);
     saveDB();
-    res.json({ success: true, message: 'محصول اضافه شد', data: product });
+    res.json({ success: true, message: 'محصول اضافه شد', data: decorateProduct(product) });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -104,7 +125,7 @@ router.put('/:id', authRequired, isAdmin, (req, res) => {
 
   Object.assign(db.products[idx], req.body, { updated_at: Date.now() });
   saveDB();
-  res.json({ success: true, message: 'محصول بروزرسانی شد', data: db.products[idx] });
+  res.json({ success: true, message: 'محصول بروزرسانی شد', data: decorateProduct(db.products[idx]) });
 });
 
 // DELETE /api/products/:id - Delete (admin)
@@ -126,7 +147,7 @@ router.get('/search/q/:query', (req, res) => {
     p.name.includes(query) || p.sku.toLowerCase().includes(query) ||
     p.brand?.includes(query)
   ).slice(0, 10);
-  res.json({ success: true, data: results });
+  res.json({ success: true, data: decorateProducts(results) });
 });
 
 // GET /api/products/related/:id
@@ -139,7 +160,7 @@ router.get('/related/:id', (req, res) => {
     .filter(p => p.id !== product.id && p.category === product.category)
     .slice(0, 8);
   
-  res.json({ success: true, data: related });
+  res.json({ success: true, data: decorateProducts(related) });
 });
 
 module.exports = router;
