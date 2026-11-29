@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # These values are public placeholders documented throughout the repo.
+  SECRETS_SCAN_OMIT_KEYS = "BASE_URL,NODE_ENV,ZARINPAL_MERCHANT_ID,ADMIN_PHONE"
 
 [server]
   region = "fra"
