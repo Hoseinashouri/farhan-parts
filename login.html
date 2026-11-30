@@ -7,7 +7,7 @@
   <meta name="description" content="ورود یا ثبت‌نام در فرهان پارت - فروشگاه آنلاین لوازم یدکی خودرو">
   <link rel="manifest" href="manifest.json">
   <script src="js/ga-inline.js?v=1"></script>
-  <link rel="stylesheet" href="css/main.css?v=36">
+  <link rel="stylesheet" href="css/main.css?v=37">
   <link rel="stylesheet" href="css/vazirmatn.css">
   <style>
     .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 20% 40%, rgba(245,158,11,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.05) 0%, transparent 50%), var(--bg-primary); }
@@ -54,7 +54,7 @@
     <div class="header-top">
       <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
       <div class="header-actions">
-        <button class="header-btn" id="headerLoginBtn" onclick="document.getElementById('loginPhone').focus();document.querySelector('.auth-card').scrollIntoView({behavior:'smooth',block:'start'})" title="ورود / ثبت نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button class="header-btn" id="headerLoginBtn" onclick="headerPersonClick()" title="حساب کاربری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
         <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
         <button class="header-btn" onclick="window.location.href='checkout.html'">🛒<span class="badge-count" id="cartCount">0</span></button>
       </div>
@@ -106,7 +106,8 @@
           <input type="password" id="adminPassword" class="field-input" placeholder="رمز عبور" autocomplete="current-password">
           <button type="button" onclick="togglePassword('adminPassword', this)">👁️</button>
         </div>
-        <button type="button" class="btn btn-primary btn-block" onclick="handleAdminLogin(event)">ورود به پنل مدیریت</button>
+        <button type="button" class="btn btn-primary btn-block" onclick="handleAdminLogin(event,'admin')">👑 مشاهده به عنوان مدیر</button>
+        <button type="button" class="btn btn-outline btn-block" onclick="handleAdminLogin(event,'user')" style="margin-top:8px">👤 مشاهده به عنوان کاربر</button>
       </div>
     </form>
 
@@ -193,12 +194,28 @@
     </nav>
   </footer>
 
-<script src="js/main.js?v=22"></script>
-<script src="js/cart.js?v=10"></script>
+<script src="js/numbers.js?v=1"></script>
+<script src="js/cart.js?v=11"></script>
 <script>
   const params = new URLSearchParams(location.search);
   const requestedNext = params.get('next') || params.get('redirect') || 'index.html';
   const nextUrl = /^(\/|[A-Za-z0-9_.-]+\.html)/.test(requestedNext) ? requestedNext : 'index.html';
+
+  function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    const colors = { success: '#22c55e', warning: '#f59e0b', error: '#ef4444', info: '#f97316' };
+    toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:' + (colors[type] || colors.info) + ';color:white;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2200);
+  }
+
+  function headerPersonClick() {
+    const user = JSON.parse(localStorage.getItem('farhan_auth') || 'null');
+    if (user) { location.href = 'account.html'; return; }
+    document.getElementById('loginPhone').focus();
+    document.querySelector('.auth-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function switchTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
@@ -225,11 +242,12 @@
     }
   }
 
-  function saveSession(d, goAdmin) {
+  function saveSession(d, target) {
     localStorage.setItem('farhan_auth', JSON.stringify(d.data.user));
     localStorage.setItem('fp_token', d.data.token);
     if (d.data.user.role === 'admin') localStorage.setItem('admin_token', d.data.token);
-    if (goAdmin) location.href = 'admin/index.html';
+    if (target === 'admin') { localStorage.setItem('fp_view_mode', 'admin'); location.href = 'admin/index.html'; }
+    else if (target === 'user') { localStorage.setItem('fp_view_mode', 'user'); location.href = 'index.html'; }
     else location.href = nextUrl;
   }
 
@@ -245,13 +263,13 @@
         body: JSON.stringify({ phone, password })
       });
       const d = await r.json();
-      if (d.success) { showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success'); setTimeout(() => saveSession(d, false), 500); }
+      if (d.success) { showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success'); saveSession(d, null); }
       else showToast(d.message || 'خطا در ورود', 'error');
     } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ورود به حساب';
   }
 
-  async function handleAdminLogin(e) {
+  async function handleAdminLogin(e, target) {
     e.preventDefault();
     const username = document.getElementById('adminUsername').value.trim();
     const password = document.getElementById('adminPassword').value;
@@ -262,7 +280,7 @@
         body: JSON.stringify({ username, password })
       });
       const d = await r.json();
-      if (d.success && d.data.user.role === 'admin') { showToast('ورود مدیر موفق', 'success'); setTimeout(() => saveSession(d, true), 500); }
+      if (d.success && d.data.user.role === 'admin') { showToast('ورود مدیر موفق', 'success'); saveSession(d, target); }
       else showToast(d.message || 'دسترسی غیرمجاز', 'error');
     } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
   }
@@ -288,7 +306,7 @@
         body: JSON.stringify({ name: name + ' ' + family, national_id, phone, email, province, address, postal_code, password })
       });
       const d = await r.json();
-      if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); setTimeout(() => saveSession(d, false), 500); }
+      if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); saveSession(d, null); }
       else showToast(d.message || 'خطا در ثبت نام', 'error');
     } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ثبت نام';

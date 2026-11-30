@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>پنل مدیریت | فرهان پارت</title>
-  <link rel="stylesheet" href="../css/main.css?v=10">
+  <link rel="stylesheet" href="../css/main.css?v=37">
   <link href="../css/vazirmatn.css" rel="stylesheet">
   <script src="../js/numbers.js?v=1"></script>
+  <script src="../js/auth.js?v=9"></script>
   <style>
     body { display: flex; min-height: 100vh; background: #f1f5f9; }
     .admin-sidebar { width: 270px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); padding: 0; position: fixed; right: 0; top: 0; bottom: 0; overflow-y: auto; z-index: 50; box-shadow: -4px 0 20px rgba(0,0,0,0.15); }
@@ -113,10 +114,25 @@
     .role-btn[data-role="editor"].active { border-color: #0ea5e9; background: #eff6ff; color: #0ea5e9; }
     .role-btn[data-role="viewer"].active { border-color: #10b981; background: #f0fdf4; color: #10b981; }
     
-    @media(max-width:768px){ .admin-sidebar{width:220px;} .admin-main{margin-right:220px;padding:20px;} .stats-grid{grid-template-columns:repeat(2,1fr);} }
+    .admin-mobile-toggle { display:none; position:fixed; top:14px; right:14px; z-index:60; width:44px; height:44px; border:none; border-radius:12px; background:#ea580c; color:white; font-size:20px; cursor:pointer; box-shadow:0 6px 18px rgba(234,88,12,0.35); }
+    .sidebar-close { display:none; margin-right:auto; background:none; border:none; color:white; font-size:22px; cursor:pointer; line-height:1; }
+    .admin-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:45; }
+    .admin-overlay.active { display:block; }
+    @media(max-width:768px){
+      .admin-sidebar{width:min(86vw,290px); transform:translateX(100%); transition:transform 0.25s ease;}
+      body.sidebar-open .admin-sidebar{transform:translateX(0);}
+      .admin-main{margin-right:0;padding:74px 16px 100px;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .admin-mobile-toggle{display:flex;align-items:center;justify-content:center;}
+      .sidebar-close{display:block;}
+      .admin-header{flex-wrap:wrap;gap:10px;}
+    }
   </style>
 </head>
 <body>
+
+<button class="admin-mobile-toggle" type="button" onclick="toggleAdminSidebar()" aria-label="باز کردن منو">☰</button>
+<div class="admin-overlay" id="adminOverlay" onclick="toggleAdminSidebar(false)"></div>
 
 <!-- Sidebar -->
 <aside class="admin-sidebar">
@@ -128,6 +144,7 @@
         <span>پنل مدیریت پیشرفته</span>
       </div>
     </a>
+    <button class="sidebar-close" type="button" onclick="toggleAdminSidebar(false)" aria-label="بستن منو">✕</button>
   </div>
   <nav class="sidebar-nav" id="sideNav">
     <div class="nav-section-title">📊 اصلی</div>
@@ -496,7 +513,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ===== NAVIGATION =====
+function toggleAdminSidebar(open) {
+  const shouldOpen = typeof open === 'boolean' ? open : !document.body.classList.contains('sidebar-open');
+  document.body.classList.toggle('sidebar-open', shouldOpen);
+  document.getElementById('adminOverlay').classList.toggle('active', shouldOpen);
+}
+
 function showPage(page) {
+  toggleAdminSidebar(false);
   currentPage = page;
   document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
   document.getElementById('page-' + page)?.classList.remove('hidden');

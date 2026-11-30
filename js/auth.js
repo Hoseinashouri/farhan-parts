@@ -61,63 +61,77 @@ function canViewOrders() {
   return ['viewer', 'editor', 'admin'].includes(role);
 }
 
+function getViewMode() {
+  return localStorage.getItem('fp_view_mode') === 'user' ? 'user' : 'admin';
+}
+
+function setViewMode(mode, silent) {
+  const next = mode === 'user' ? 'user' : 'admin';
+  localStorage.setItem('fp_view_mode', next);
+  document.body.dataset.viewMode = next;
+  document.body.classList.toggle('view-as-user', next === 'user');
+
+  if (next === 'user' && /\/admin\//.test(location.pathname)) {
+    location.href = '../index.html';
+    return;
+  }
+
+  const adminBtn = document.getElementById('adminBtn');
+  if (adminBtn) adminBtn.style.display = (isSuperAdmin() && next === 'admin') ? 'flex' : 'none';
+
+  document.querySelectorAll('[data-admin-only]').forEach(el => {
+    el.style.display = next === 'user' ? 'none' : '';
+  });
+
+  const switcher = document.getElementById('fpViewSwitch');
+  if (switcher) {
+    switcher.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === next);
+    });
+  }
+
+  if (!silent && typeof showToast === 'function') {
+    showToast(next === 'admin' ? 'حالتمدیر فعال شد' : 'حالت کاربر فعال شد', 'success');
+  }
+}
+
+function initViewSwitch() {
+  if (!isSuperAdmin()) return;
+  let switcher = document.getElementById('fpViewSwitch');
+  if (!switcher) {
+    switcher = document.createElement('div');
+    switcher.id = 'fpViewSwitch';
+    switcher.className = 'fp-view-switch';
+    switcher.innerHTML = `
+      <span class="fp-view-label">حالت نمایش:</span>
+      <button type="button" data-mode="admin" onclick="setViewMode('admin')">👑 مشاهده به عنوان مدیر</button>
+      <button type="button" data-mode="user" onclick="setViewMode('user')">👤 مشاهده به عنوان کاربر</button>
+    `;
+    document.body.appendChild(switcher);
+  }
+  setViewMode(getViewMode(), true);
+}
+
 function updateAuthUI() {
   const user = getAuthUser();
   const loginBtn = document.getElementById('loginBtn');
   const adminBtn = document.getElementById('adminBtn');
-  
-  // Show/hide admin button
-  if (adminBtn) {
-    adminBtn.style.display = isSuperAdmin() ? 'flex' : 'none';
+
+  document.getElementById('userDropdown')?.remove();
+  if (adminBtn) adminBtn.style.display = isSuperAdmin() ? 'flex' : 'none';
+
+  if (loginBtn) {
+    loginBtn.removeAttribute('onclick');
+    loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+    loginBtn.title = user ? 'تنظیمات پروفایل' : 'ورود / ثبت نام';
+    loginBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = user ? 'account.html' : 'login.html';
+    };
   }
 
-  if (!loginBtn) return;
-
-  // Always remove any old inline onclick first
-  loginBtn.removeAttribute('onclick');
-
-  if (user) {
-    // User dropdown menu
-    let dropdown = document.getElementById('userDropdown');
-    if (!dropdown) {
-      dropdown = document.createElement('div');
-      dropdown.id = 'userDropdown';
-      dropdown.style.cssText = 'display:none;position:absolute;top:calc(100% + 8px);left:0;background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:8px;min-width:200px;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,0.15)';
-
-      const roleLabels = { admin:'👑 مدیر کل', editor:'✏️ ویرایشگر', viewer:'👁️ ناظر', customer:'👤 مشتری' };
-      const roleColor = { admin:'#7c3aed', editor:'#0ea5e9', viewer:'#10b981', customer:'#f59e0b' };
-
-      dropdown.innerHTML = `
-        <div style="padding:10px 12px;border-bottom:1px solid var(--border-color);margin-bottom:6px">
-          <div style="font-size:14px;font-weight:800;color:var(--text-primary)">${user.name || 'کاربر'}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${user.phone || ''}</div>
-        </div>
-        <div style="padding:4px 12px 8px">
-          <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:${roleColor[user.role] || '#f59e0b'}20;color:${roleColor[user.role] || '#f59e0b'}">${roleLabels[user.role] || 'مشتری'}</span>
-        </div>
-        <a href="account.html" data-dd-link style="display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:8px;transition:all 0.2s">👤 حساب کاربری</a>
-        ${isSuperAdmin() ? '<a href="admin/" data-dd-link style="display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:8px;margin-top:2px">⚙️ پنل مدیریت</a>' : ''}
-        <button onclick="handleLogout()" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;font-size:13px;color:#ef4444;border:none;background:none;cursor:pointer;border-radius:8px;text-align:right;margin-top:4px">🚪 خروج از حساب</button>
-      `;
-      document.body.appendChild(dropdown);
-    }
-
-    loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-    loginBtn.title = `${user.name || 'حساب کاربری'}`;
-    loginBtn.style.position = 'relative';
-    loginBtn.onclick = (e) => { e.stopPropagation(); dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block'; };
-    dropdown.querySelectorAll('[data-dd-link]').forEach(a => {
-      a.onmouseenter = () => a.style.background = 'var(--bg-elevated)';
-      a.onmouseleave = () => a.style.background = '';
-    });
-    document.addEventListener('click', (e) => {
-      if (!loginBtn.contains(e.target) && !dropdown.contains(e.target)) dropdown.style.display = 'none';
-    }, true);
-  } else {
-    loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-    loginBtn.title = 'ورود / ثبت‌نام';
-    loginBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.location.href = 'login.html'; };
-  }
+  initViewSwitch();
 }
 
 function handleLogout() {

@@ -598,3 +598,17 @@ body { margin: 0; padding: 0; }
   .trust-grid { grid-template-columns: 1fr; }
   .cat-showcase-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Super-admin view mode switcher */
+.fp-view-switch { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 9998; padding: 6px; background: rgba(15,23,42,0.95); border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); direction: rtl; max-width: calc(100vw - 24px); }
+.fp-view-switch .fp-view-label { color: rgba(255,255,255,0.65); font-size: 11px; font-weight: 700; padding: 0 8px; white-space: nowrap; }
+.fp-view-switch button { border: 0; border-radius: 999px; padding: 8px 14px; background: transparent; color: rgba(255,255,255,0.75); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+.fp-view-switch button:hover { background: rgba(255,255,255,0.1); color: white; }
+.fp-view-switch button.active { background: linear-gradient(135deg, #f97316, #ef4444); color: white; box-shadow: 0 4px 12px rgba(249,115,22,0.35); }
+body.view-as-user #adminBtn { display: none !important; }
+body.view-as-user [data-admin-only] { display: none !important; }
+@media (max-width: 768px) {
+  .fp-view-switch { bottom: 76px; width: calc(100% - 24px); justify-content: center; flex-wrap: wrap; border-radius: 16px; }
+  .fp-view-switch .fp-view-label { width: 100%; text-align: center; padding: 2px 0 0; }
+  .fp-view-switch button { flex: 1; min-width: 0; font-size: 11px; padding: 9px 6px; }
+}
