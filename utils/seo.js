@@ -165,10 +165,7 @@ function injectHead(html, opts) {
     const graphs = Array.isArray(o.jsonLd) ? o.jsonLd : [o.jsonLd];
     graphs.forEach(g => snippet.push(`<script type="application/ld+json">${json(g)}</script>`));
   }
-  if (!html.includes('fonts.googleapis.com')) {
-    snippet.push('<link rel="preconnect" href="https://fonts.googleapis.com">');
-    snippet.push('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
-  }
+  // Fonts are self-hosted (css/vazirmatn.css); no external connections needed.
 
   return html.replace('</head>', snippet.join('\n') + '\n</head>');
 }
