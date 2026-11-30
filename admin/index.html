@@ -257,7 +257,27 @@
       <h2 style="font-size:20px;font-weight:900">👥 مدیریت کاربران</h2>
       <button class="btn btn-outline btn-sm" onclick="loadUsers()">🔄 تازه‌سازی</button>
     </div>
-    <table class="data-table">
+    <div style="background:white;border-radius:20px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:20px">
+      <h3 style="font-size:15px;font-weight:900;margin-bottom:16px">➕ ایجاد کاربر ویژه (فقط توسط مدیر کل)</h3>
+      <p style="font-size:12px;color:#64748b;margin-bottom:16px">کاربران عادی خودشان را از صفحه ثبت نام میسازند. در اینجا فقط نقش ناظر یا ویرایشگر ایجاد میشود.</p>
+      <div class="form-row-2">
+        <div class="field-group"><label class="field-label">نام کاربری</label><input id="newStaffUsername" class="field-input" placeholder="مثال: viewer1" autocomplete="off"></div>
+        <div class="field-group"><label class="field-label">نام نمایشی</label><input id="newStaffName" class="field-input" placeholder="مثال: ناظر انبار"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="field-group"><label class="field-label">شماره موبایل</label><input id="newStaffPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11"></div>
+        <div class="field-group"><label class="field-label">رمز عبور</label><input id="newStaffPassword" type="password" class="field-input" placeholder="حداقل ۶ کاراکتر"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">سطح دسترسی</label>
+        <select id="newStaffRole" class="field-input">
+          <option value="viewer">👁️ ناظر</option>
+          <option value="editor">✏️ ویرایشگر</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="createSpecialUser()">💾 ایجاد کاربر</button>
+      <span id="createUserMsg" style="font-size:12px;margin-right:10px"></span>
+    </div>    <table class="data-table">
       <thead><tr><th>نام</th><th>شماره موبایل</th><th>نقش</th><th>تعداد سفارش</th><th>تاریخ عضویت</th><th>عملیات</th></tr></thead>
       <tbody id="usersTableBody"></tbody>
     </table>
@@ -437,7 +457,6 @@
           <button class="role-btn" data-role="customer" onclick="selectRole('customer')">👤 مشتری</button>
           <button class="role-btn" data-role="viewer" onclick="selectRole('viewer')">👁️ ناظر</button>
           <button class="role-btn" data-role="editor" onclick="selectRole('editor')">✏️ ویرایشگر</button>
-          <button class="role-btn" data-role="admin" onclick="selectRole('admin')">👑 مدیر</button>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-top:20px">
@@ -456,9 +475,12 @@ let currentRole = 'customer';
 
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
-  // Auth check
+  // Auth check — only the super admin account may open the panel.
   const token = localStorage.getItem('admin_token') || document.cookie.match(/token=([^;]+)/)?.[1];
-  if (!token) { window.location.href = '../login.html'; return; }
+  let authUser = {};
+  try { authUser = JSON.parse(localStorage.getItem('farhan_auth') || '{}'); } catch {}
+  const isSuper = authUser.role === 'admin' || authUser.username === 'farhan';
+  if (!token || !isSuper) { window.location.href = '../login.html?next=admin%2Findex.html'; return; }
   
   // Date
   document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fa-IR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
@@ -655,6 +677,35 @@ async function deleteProduct(id) {
 }
 
 // ===== USERS MANAGEMENT =====
+async function createSpecialUser() {
+  const msg = document.getElementById('createUserMsg');
+  const username = document.getElementById('newStaffUsername').value.trim();
+  const name = document.getElementById('newStaffName').value.trim();
+  const phone = document.getElementById('newStaffPhone').value.trim();
+  const password = document.getElementById('newStaffPassword').value;
+  const role = document.getElementById('newStaffRole').value;
+
+  if (!username || !password || password.length < 6) {
+    msg.textContent = 'نام کاربری و رمز حداقل ۶ کاراکتر الزامی است';
+    msg.style.color = '#ef4444';
+    return;
+  }
+
+  const res = await apiFetch(`${API}/admin/users`, {
+    method: 'POST',
+    body: JSON.stringify({ username, name, phone, password, role })
+  });
+  if (res.success) {
+    msg.textContent = '✅ کاربر ایجاد شد';
+    msg.style.color = '#16a34a';
+    ['newStaffUsername','newStaffName','newStaffPhone','newStaffPassword'].forEach(id => document.getElementById(id).value = '');
+    loadUsers();
+  } else {
+    msg.textContent = res.message || 'خطا در ایجاد کاربر';
+    msg.style.color = '#ef4444';
+  }
+}
+
 async function loadUsers() {
   const res = await apiFetch(`${API}/admin/users`);
   usersData = res.data || [];
@@ -672,7 +723,7 @@ async function loadUsers() {
       <td>${toPersianNum(u.order_count || 0)}</td>
       <td>${new Date(u.created_at).toLocaleDateString('fa-IR')}</td>
       <td>
-        <button class="btn btn-outline btn-sm" onclick="openUserEdit('${u.id}')">✏️ ویرایش نقش</button>
+        ${u.username === 'farhan' || u.id === 'admin-001' ? '<span style="font-size:12px;color:#7c3aed;font-weight:700">مدیر کل — غیرقابل تغییر</span>' : `<button class="btn btn-outline btn-sm" onclick="openUserEdit('${u.id}')">✏️ ویرایش نقش</button>`}
       </td>
     </tr>
   `).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8">کاربری وجود ندارد</td></tr>';
@@ -713,8 +764,9 @@ function selectRole(role) {
 
 async function saveUserRole() {
   const userId = document.getElementById('editUserId').value;
-  await apiFetch(`${API}/admin/users/${userId}/role`, { method: 'PUT', body: JSON.stringify({ role: currentRole }) });
+  const res = await apiFetch(`${API}/admin/users/${userId}/role`, { method: 'PUT', body: JSON.stringify({ role: currentRole }) });
   closeUserModal();
+  if (!res.success) { showToast(res.message || 'خطا در بروزرسانی نقش', 'error'); loadUsers(); return; }
   loadUsers();
   loadDashboard();
   showToast('✅ نقش کاربر بروزرسانی شد', 'success');

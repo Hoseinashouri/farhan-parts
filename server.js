@@ -9,6 +9,7 @@ const fs = require('fs');
 const jwt = require('jsonwebtoken');
 const seo = require('./utils/seo');
 const files = require('./lib/files');
+const { verifyToken, isSuperAdminUser } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -147,28 +148,26 @@ function adminAuth(req, res, next) {
   const authHeader = req.headers.authorization;
   const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : req.cookies?.token;
   if (!token) return res.status(401).json({ success: false, message: 'Unauthorized' });
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    if (decoded.role !== 'admin') return res.status(403).json({ success: false, message: 'فقط مدیر' });
-    req.user = decoded;
-    next();
-  } catch {
-    res.status(401).json({ success: false, message: 'توکن نامعتبر' });
-  }
+  const decoded = verifyToken(token);
+  if (!decoded) return res.status(401).json({ success: false, message: 'توکن نامعتبر' });
+  if (!isSuperAdminUser(decoded)) return res.status(403).json({ success: false, message: 'فقط مدیر کل دسترسی دارد' });
+  req.user = decoded;
+  next();
 }
 
-// Admin login
+// Admin login — only the super admin account may enter the control panel.
 app.post('/api/admin/login', (req, res) => {
-  const { phone, password } = req.body;
+  const { username, phone, password } = req.body;
   const db = loadDB();
-  const user = db.users.find(u => u.phone === phone && u.role === 'admin');
-  const bcrypt = require('bcryptjs');
-  if (!user || !bcrypt.compareSync(password, user.password)) {
+  const user = db.users.find(u =>
+    isSuperAdminUser(u) && (username ? u.username === username : u.phone === phone)
+  );
+  if (!user || !user.password || !require('bcryptjs').compareSync(String(password || ''), user.password)) {
     return res.status(401).json({ success: false, message: 'اطلاعات وارد شده اشتباه است' });
   }
-  const token = jwt.sign({ id: user.id, phone: user.phone, name: user.name, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
+  const token = require('./middleware/auth').generateToken(user);
   res.cookie('token', token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 });
-  res.json({ success: true, data: { token, name: user.name } });
+  res.json({ success: true, message: 'ورود موفق', data: { token, name: user.name, role: user.role, user: { id: user.id, username: user.username, name: user.name, phone: user.phone, role: user.role } } });
 });
 
 // Order tracking API
@@ -180,25 +179,8 @@ app.post('/api/orders/track', (req, res) => {
   res.json({ success: true, data: order });
 });
 
-// Create admin user if not exists
-function ensureAdmin() {
-  const db = loadDB();
-  const bcrypt = require('bcryptjs');
-  const adminExists = db.users.some(u => u.role === 'admin');
-  if (!adminExists) {
-    db.users.push({
-      id: 'admin-001',
-      name: 'مدیر سیستم',
-      phone: process.env.ADMIN_PHONE || '09120000000',
-      password: bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'admin123'),
-      role: 'admin',
-      created_at: Date.now()
-    });
-    saveDB();
-    console.log('✅ ادمین ایجاد شد: ' + (process.env.ADMIN_PHONE || '09120000000') + ' / ' + (process.env.ADMIN_PASSWORD ? '(از متغیر محیطی)' : 'admin123'));
-  }
-}
-if (!IS_NETLIFY) ensureAdmin();
+// The super admin is created and repaired by models/db.js on every DB load.
+// No other code path is allowed to create an admin account.
 
 // Blog preview placeholder (no published posts yet)
 app.get('/api/blog/posts', (req, res) => {
@@ -245,9 +227,8 @@ if (!IS_NETLIFY && require.main === module) {
     console.log(`   🔌 API:     http://localhost:${PORT}/api`);
     console.log(`   👤 مدیریت: http://localhost:${PORT}/admin`);
     console.log(`   📊 سلامت:  http://localhost:${PORT}/api/health\n`);
-    console.log(`   🔑 ادمین:   ${process.env.ADMIN_PHONE || '09120000000'} / ${process.env.ADMIN_PASSWORD ? '(از متغیر محیطی)' : 'admin123'}\n`);
+    console.log(`   🔑 ادمین:   farhan / (رمز تنظیم شده در models/db.js)\n`);
   });
 }
 
 module.exports = app;
-module.exports.ensureAdmin = ensureAdmin;

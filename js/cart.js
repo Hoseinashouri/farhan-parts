@@ -13,6 +13,31 @@ function saveCart(cart) {
   syncCartWithServer();
 }
 
+// Customers may browse freely, but checkout requires a registered account.
+function hasCheckoutAccess() {
+  const token = localStorage.getItem('fp_token');
+  let user = null;
+  try { user = JSON.parse(localStorage.getItem('farhan_auth') || 'null'); } catch {}
+  return !!(token && user);
+}
+
+function goToCheckout() {
+  if (!hasCheckoutAccess()) {
+    location.href = 'login.html?next=checkout.html';
+    return false;
+  }
+  location.href = 'checkout.html';
+  return true;
+}
+
+function gateCheckoutLinks(event) {
+  const link = event.target.closest && event.target.closest('a[href$="checkout.html"], .cart-checkout');
+  if (!link || hasCheckoutAccess()) return;
+  event.preventDefault();
+  event.stopPropagation();
+  location.href = 'login.html?next=checkout.html';
+}
+
 async function syncCartWithServer() {
   try {
     await fetch('/api/cart/sync', {
@@ -188,7 +213,7 @@ function ensureCartPopover() {
       <div class="cart-row"><span>تخفیف</span><span id="cartDiscount">۰ تومان</span></div>
       <div class="cart-row"><span>ارسال</span><span id="cartShipping">۰ تومان</span></div>
       <div class="cart-row total"><span>قابل پرداخت</span><span id="cartTotal">۰ تومان</span></div>
-      <a href="checkout.html" class="btn btn-primary cart-checkout">ادامه خرید و پرداخت ←</a>
+      <a href="checkout.html" class="btn btn-primary cart-checkout" onclick="return goToCheckout()">ادامه خرید و پرداخت ←</a>
     </div>
   `;
   document.body.appendChild(pop);
@@ -272,6 +297,7 @@ function bindCartToggles() {
 document.addEventListener('DOMContentLoaded', () => {
   updateCartUI();
   bindCartToggles();
+  document.addEventListener('click', gateCheckoutLinks, true);
   if (location.hash === '#cart') {
     const target = document.querySelector('.header-btn[data-cart-bound]');
     if (target) cartAnchorBtn = target;

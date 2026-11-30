@@ -30,6 +30,10 @@
     .password-toggle input { padding-left: 40px !important; }
     .password-toggle button { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px; }
     .btn-wazaap { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .login-mode { display:flex; gap:6px; background:var(--bg-elevated); border-radius:var(--radius-md); padding:4px; margin-bottom:16px; }
+    .login-mode button { flex:1; padding:8px; border:none; border-radius:8px; background:transparent; color:var(--text-muted); font-size:12px; font-weight:700; cursor:pointer; }
+    .login-mode button.active { background:var(--accent-gradient); color:white; }
+    .auth-note { font-size:12px; color:var(--text-muted); line-height:1.9; margin-bottom:16px; }
     @media(max-width:480px){ .form-row{grid-template-columns:1fr;} .auth-card{margin:0 4px;} }
   </style>
 </head>
@@ -80,94 +84,59 @@
 
     <!-- Login Form -->
     <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
-      <div class="account-exists-msg" id="existsMsg">
-        <span style="font-size:18px">ℹ️</span>
-        <span>این شماره قبلاً ثبت شده! <a href="#" onclick="switchTab('register');return false;" style="color:var(--accent-primary)">ثبت‌نام کنید</a></span>
+      <div class="login-mode">
+        <button type="button" id="modeCustomer" class="active" onclick="setLoginMode('customer')">👤 ورود مشتری</button>
+        <button type="button" id="modeStaff" onclick="setLoginMode('staff')">🔐 ورود پرسنل</button>
       </div>
-      
-      <div class="field-group">
-        <label class="field-label">شماره موبایل</label>
-        <input type="tel" id="loginPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required autocomplete="tel" autofocus>
+
+      <div id="customerLoginFields">
+        <div class="field-group">
+          <label class="field-label">کد ملی</label>
+          <input type="text" id="loginNationalId" class="field-input" placeholder="کد ملی ۱۰ رقمی" maxlength="10" inputmode="numeric" required autofocus>
+        </div>
+        <div class="field-group">
+          <label class="field-label">شماره همراه</label>
+          <input type="tel" id="loginPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">ایمیل</label>
+          <input type="email" id="loginEmail" class="field-input" placeholder="name@example.com" required>
+        </div>
       </div>
-      
-      <div class="field-group password-toggle">
-        <label class="field-label">رمز عبور</label>
-        <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" required minlength="6">
-        <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
+
+      <div id="staffLoginFields" style="display:none">
+        <div class="field-group">
+          <label class="field-label">نام کاربری</label>
+          <input type="text" id="loginUsername" class="field-input" placeholder="نام کاربری پرسنل" autocomplete="username">
+        </div>
+        <div class="field-group password-toggle">
+          <label class="field-label">رمز عبور</label>
+          <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" autocomplete="current-password">
+          <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
+        </div>
       </div>
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
-          <input type="checkbox" id="rememberMe" style="accent-color:var(--accent-primary)"> مرا به خاطر بسپار
-        </label>
-        <a href="#" onclick="alert('برای بازیابی رمز با ۰۹۱۵۰۷۷۰۰۳۱ تماس بگیرید');return false;" style="color:var(--accent-primary)">فراموشی رمز؟</a>
-      </div>
-      
+
+      <p class="auth-note">برای خرید و پیگیری سفارش، ثبت نام با کد ملی، شماره همراه و ایمیل الزامی است.</p>
       <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">ورود به حساب</button>
-      
-      <div class="form-divider">یا</div>
-      
-      <button type="button" class="btn btn-outline btn-block btn-wazaap" onclick="window.open('https://wa.me/989150770031','_blank')">
-        📱 ورود از طریق واتساپ
-      </button>
     </form>
 
     <!-- Register Form -->
     <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
-      <div class="form-row">
-        <div class="field-group">
-          <label class="field-label">نام</label>
-          <input type="text" id="regName" class="field-input" placeholder="نام" required minlength="2">
-        </div>
-        <div class="field-group">
-          <label class="field-label">نام خانوادگی</label>
-          <input type="text" id="regFamily" class="field-input" placeholder="نام خانوادگی" required minlength="2">
-        </div>
-      </div>
-      
+      <p class="auth-note">فقط سه فیلد زیر ثبت میشود. پس از ثبت نام میتوانید خرید خود را تکمیل کنید.</p>
       <div class="field-group">
-        <label class="field-label">شماره موبایل</label>
+        <label class="field-label">کد ملی</label>
+        <input type="text" id="regNationalId" class="field-input" placeholder="کد ملی ۱۰ رقمی" maxlength="10" inputmode="numeric" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label">شماره همراه</label>
         <input type="tel" id="regPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required>
       </div>
-      
-      <div class="field-group password-toggle">
-        <label class="field-label">رمز عبور</label>
-        <input type="password" id="regPassword" class="field-input" placeholder="حداقل ۶ کاراکتر" required minlength="6">
-        <button type="button" onclick="togglePassword('regPassword', this)">👁️</button>
-      </div>
-      
-      <div class="field-group password-toggle">
-        <label class="field-label">تکرار رمز عبور</label>
-        <input type="password" id="regConfirm" class="field-input" placeholder="تکرار رمز عبور" required minlength="6">
-        <button type="button" onclick="togglePassword('regConfirm', this)">👁️</button>
-      </div>
-      
       <div class="field-group">
-        <label class="field-label">استان</label>
-        <select id="regProvince" class="field-input" required>
-          <option value="">انتخاب استان...</option>
-          <option value="خراسان رضوی">خراسان رضوی</option>
-          <option value="تهران">تهران</option>
-          <option value="اصفهان">اصفهان</option>
-          <option value="فارس">فارس</option>
-          <option value="خوزستان">خوزستان</option>
-          <option value="مازندران">مازندران</option>
-          <option value="گیلان">گیلان</option>
-          <option value="آذربایجان شرقی">آذربایجان شرقی</option>
-          <option value="آذربایجان غربی">آذربایجان غربی</option>
-          <option value="کرمان">کرمان</option>
-          <option value="其他地区">سایر استان‌ها</option>
-        </select>
+        <label class="field-label">ایمیل</label>
+        <input type="email" id="regEmail" class="field-input" placeholder="name@example.com" required>
       </div>
-      
-      <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:20px;font-size:13px;cursor:pointer;line-height:1.8">
-        <input type="checkbox" id="regTerms" required style="accent-color:var(--accent-primary);margin-top:3px">
-        <span><a href="#" style="color:var(--accent-primary)" onclick="alert('قوانین و مقررات سایت فرهان پارت');return false;">شرایط و قوانین</a> سایت را مطالعه کرده و می‌پذیرم.</span>
-      </label>
-      
-      <button type="submit" class="btn btn-primary btn-block btn-lg" id="regBtn">ثبت‌نام</button>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="regBtn">ثبت نام</button>
     </form>
-
     <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted)">
       نیاز به کمک دارید؟ <a href="contact.html" style="color:var(--accent-primary)">تماس با ما</a>
     </p>
@@ -189,138 +158,107 @@
   </footer>
 
 <script src="js/main.js?v=22"></script>
-<script src="js/cart.js?v=8"></script>
+<script src="js/cart.js?v=9"></script>
 <script>
-  // ===== Tab Switching =====
+  const params = new URLSearchParams(location.search);
+  const requestedNext = params.get('next') || params.get('redirect') || 'index.html';
+  const nextUrl = /^(\/|[A-Za-z0-9_.-]+\.html)/.test(requestedNext) ? requestedNext : 'index.html';
+  let loginMode = 'customer';
+
+  function setLoginMode(mode) {
+    loginMode = mode;
+    document.getElementById('modeCustomer').classList.toggle('active', mode === 'customer');
+    document.getElementById('modeStaff').classList.toggle('active', mode === 'staff');
+    document.getElementById('customerLoginFields').style.display = mode === 'customer' ? '' : 'none';
+    document.getElementById('staffLoginFields').style.display = mode === 'staff' ? '' : 'none';
+    ['loginNationalId', 'loginPhone', 'loginEmail'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.required = mode === 'customer';
+    });
+    ['loginUsername', 'loginPass'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.required = mode === 'staff';
+    });
+  }
+
   function switchTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
     document.getElementById('loginForm').classList.toggle('active', tab === 'login');
     document.getElementById('registerForm').classList.toggle('active', tab === 'register');
     document.getElementById('authSubtitle').textContent = tab === 'login' ? 'به حساب خود وارد شوید' : 'حساب جدید بسازید';
-    document.getElementById('existsMsg').classList.remove('show');
   }
 
-  // ===== Password Toggle =====
   function togglePassword(inputId, btn) {
     const inp = document.getElementById(inputId);
     if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
     else { inp.type = 'password'; btn.textContent = '👁️'; }
   }
 
-  // ===== Login Handler =====
+  function saveSession(d) {
+    localStorage.setItem('farhan_auth', JSON.stringify(d.data.user));
+    localStorage.setItem('fp_token', d.data.token);
+    if (d.data.user.role === 'admin') localStorage.setItem('admin_token', d.data.token);
+  }
+
   async function handleLogin(e) {
     e.preventDefault();
-    const phone = document.getElementById('loginPhone').value.trim();
-    const password = document.getElementById('loginPass').value;
     const btn = document.getElementById('loginBtn');
-    
+    const payload = loginMode === 'staff'
+      ? { username: document.getElementById('loginUsername').value.trim(), password: document.getElementById('loginPass').value }
+      : {
+          national_id: document.getElementById('loginNationalId').value.trim(),
+          phone: document.getElementById('loginPhone').value.trim(),
+          email: document.getElementById('loginEmail').value.trim()
+        };
+
     btn.disabled = true; btn.innerHTML = '⏳ بررسی...';
-    
     try {
       const r = await fetch('/api/auth/login', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ phone, password })
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
       });
       const d = await r.json();
-      
       if (d.success) {
-        localStorage.setItem('farhan_auth', JSON.stringify({ name: d.data.user.name, phone: d.data.user.phone, role: d.data.user.role }));
-        localStorage.setItem('fp_token', d.data.token);
-        if (d.data.user.role === 'admin') {
-          localStorage.setItem('admin_token', d.data.token);
-        }
-        if (document.getElementById('rememberMe').checked) {
-          localStorage.setItem('fp_remember', phone);
-        }
-        showToast(`سلام ${d.data.user.name}! خوش آمدید 👋`, 'success');
-        setTimeout(() => window.location.href = 'index.html', 800);
+        saveSession(d);
+        showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success');
+        setTimeout(() => window.location.href = nextUrl, 700);
       } else {
         showToast(d.message || 'خطا در ورود', 'error');
       }
-    } catch(err) {
+    } catch (err) {
       showToast('خطا در ارتباط با سرور', 'error');
     }
-    
     btn.disabled = false; btn.innerHTML = 'ورود به حساب';
   }
 
-  // ===== Register Handler =====
   async function handleRegister(e) {
     e.preventDefault();
-    const name = document.getElementById('regName').value.trim();
-    const family = document.getElementById('regFamily').value.trim();
+    const national_id = document.getElementById('regNationalId').value.trim();
     const phone = document.getElementById('regPhone').value.trim();
-    const password = document.getElementById('regPassword').value;
-    const confirm = document.getElementById('regConfirm').value;
-    const province = document.getElementById('regProvince').value;
+    const email = document.getElementById('regEmail').value.trim();
     const btn = document.getElementById('regBtn');
-    
-    if (password !== confirm) { showToast('رمز عبور و تکرار آن مطابقت ندارند', 'error'); return; }
-    if (!name || !family || !phone || !password || !province) { showToast('لطفاً تمام فیلدها را پر کنید', 'warning'); return; }
-    
+
     btn.disabled = true; btn.innerHTML = '⏳ ثبت...';
-    
     try {
       const r = await fetch('/api/auth/register', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ name: name + ' ' + family, phone, password })
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ national_id, phone, email })
       });
       const d = await r.json();
-      
       if (d.success) {
-        localStorage.setItem('farhan_auth', JSON.stringify({ name: name + ' ' + family, phone, role: 'customer' }));
-        localStorage.setItem('fp_token', d.data.token);
-        showToast(`ثبت‌نام موفق! خوش آمدید ${name} 🎉`, 'success');
-        setTimeout(() => window.location.href = 'index.html', 800);
-      } else if (d.message?.includes('قبلا')) {
-        showToast('این شماره قبلاً ثبت شده! لطفاً وارد شوید.', 'warning');
-        setTimeout(() => switchTab('login'), 2000);
+        saveSession(d);
+        showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success');
+        setTimeout(() => window.location.href = nextUrl, 700);
       } else {
-        showToast(d.message || 'خطا در ثبت‌نام', 'error');
+        showToast(d.message || 'خطا در ثبت نام', 'error');
       }
-    } catch(err) {
+    } catch (err) {
       showToast('خطا در ارتباط با سرور', 'error');
     }
-    
-    btn.disabled = false; btn.innerHTML = 'ثبت‌نام';
+    btn.disabled = false; btn.innerHTML = 'ثبت نام';
   }
 
-  // ===== Auto-check existing account when typing phone in login =====
-  let checkTimeout;
-  document.getElementById('loginPhone')?.addEventListener('input', function() {
-    clearTimeout(checkTimeout);
-    const phone = this.value.trim();
-    if (phone.length < 10) return;
-    
-    checkTimeout = setTimeout(async () => {
-      try {
-        const r = await fetch('/api/auth/check-exists', {
-          method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ phone })
-        });
-        const d = await r.json();
-        if (d.success && d.exists) {
-          document.getElementById('existsMsg').classList.add('show');
-          document.querySelector('#existsMsg span:last-child').innerHTML = 
-            `✅ <strong>${d.name}</strong> — حساب شما وجود دارد. رمز عبور را وارد کنید.`;
-        } else {
-          document.getElementById('existsMsg').classList.remove('show');
-        }
-      } catch {}
-    }, 500);
+  document.addEventListener('DOMContentLoaded', () => {
+    setLoginMode('customer');
+    updateCartUI();
   });
-
-  // ===== Load remembered phone =====
-  (function() {
-    const remembered = localStorage.getItem('fp_remember');
-    if (remembered) {
-      document.getElementById('loginPhone').value = remembered;
-      document.getElementById('rememberMe').checked = true;
-    }
-  })();
-
-  // Cart badge
-  document.addEventListener('DOMContentLoaded', updateCartUI);
 </script>
 <style>
   .form-divider { text-align:center; margin:20px 0; position:relative; }

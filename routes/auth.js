@@ -4,57 +4,110 @@ const router = express.Router();
 const { loadDB, saveDB } = require('../models/db');
 const { generateToken, authRequired, hashPassword, comparePassword } = require('../middleware/auth');
 
-// POST /api/auth/register
+function validPhone(phone) {
+  return /^09\d{9}$/.test(String(phone || ''));
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''));
+}
+
+function validNationalId(code) {
+  const value = code === undefined || code === null ? '' : String(code);
+  if (!/^\d{10}$/.test(value)) return false;
+  const digits = value.split('').map(Number);
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += digits[i] * (10 - i);
+  const remainder = sum % 11;
+  const check = remainder < 2 ? remainder : 11 - remainder;
+  return check === digits[9];
+}
+
+function publicUser(user) {
+  return {
+    id: user.id,
+    username: user.username || '',
+    name: user.name || '',
+    phone: user.phone || '',
+    national_id: user.national_id || '',
+    email: user.email || '',
+    role: user.role || 'customer',
+  };
+}
+
+// POST /api/auth/register — customers register with national ID, phone and email only.
 router.post('/register', (req, res) => {
   try {
-    const { name, phone, password } = req.body;
-    if (!name || !phone || !password) {
-      return res.status(400).json({ success: false, message: 'تمام فیلدها الزامی است' });
+    const { national_id, phone, email } = req.body;
+    if (!validNationalId(national_id)) {
+      return res.status(400).json({ success: false, message: 'کد ملی معتبر نیست' });
     }
-    if (phone.length !== 11 || !phone.startsWith('09')) {
+    if (!validPhone(phone)) {
       return res.status(400).json({ success: false, message: 'شماره موبایل معتبر نیست' });
+    }
+    if (!validEmail(email)) {
+      return res.status(400).json({ success: false, message: 'ایمیل معتبر نیست' });
     }
 
     const db = loadDB();
-    const existing = db.users.find(u => u.phone === phone);
-    if (existing) {
-      return res.status(409).json({ success: false, message: 'این شماره قبلاً ثبت شده است' });
+    const duplicate = db.users.find(u =>
+      u.phone === phone || u.national_id === national_id || (u.email || '').toLowerCase() === email.toLowerCase()
+    );
+    if (duplicate) {
+      return res.status(409).json({ success: false, message: 'این مشخصات قبلاً ثبت شده است' });
     }
 
     const user = {
-      id: Date.now().toString(),
-      name,
+      id: 'CUST-' + Date.now().toString(),
+      username: '',
+      name: String(email).split('@')[0] || 'مشتری',
       phone,
-      password: hashPassword(password),
+      national_id,
+      email,
       role: 'customer',
-      created_at: Date.now()
+      created_at: Date.now(),
     };
     db.users.push(user);
     saveDB();
 
     const token = generateToken(user);
-    res.json({ success: true, message: 'ثبت‌نام موفق', data: { token, user: { id: user.id, name: user.name, phone: user.phone } } });
+    res.json({ success: true, message: 'ثبت نام موفق', data: { token, user: publicUser(user) } });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
 });
 
 // POST /api/auth/login
+// - staff: { username, password } or { phone, password }
+// - customer: { national_id, phone, email }
 router.post('/login', (req, res) => {
   try {
-    const { phone, password } = req.body;
-    if (!phone || !password) {
-      return res.status(400).json({ success: false, message: 'شماره موبایل و رمز عبور الزامی است' });
-    }
-
     const db = loadDB();
-    const user = db.users.find(u => u.phone === phone);
-    if (!user || !comparePassword(password, user.password)) {
-      return res.status(401).json({ success: false, message: 'شماره موبایل یا رمز عبور اشتباه است' });
+    const { username, phone, password, national_id, email } = req.body;
+
+    if (username || (phone && password)) {
+      const loginName = username || phone;
+      const user = db.users.find(u =>
+        (username && u.username === username) || (!username && u.phone === phone)
+      );
+      if (!user || !user.password || !comparePassword(password, user.password)) {
+        return res.status(401).json({ success: false, message: 'نام کاربری یا رمز عبور اشتباه است' });
+      }
+      const token = generateToken(user);
+      return res.json({ success: true, message: 'ورود موفق', data: { token, user: publicUser(user), login: String(loginName) } });
     }
 
-    const token = generateToken(user);
-    res.json({ success: true, message: 'ورود موفق', data: { token, user: { id: user.id, name: user.name, phone: user.phone, role: user.role } } });
+    if (national_id && phone && email) {
+      const user = db.users.find(u =>
+        u.role === 'customer' && u.national_id === national_id && u.phone === phone &&
+        (u.email || '').toLowerCase() === String(email).toLowerCase()
+      );
+      if (!user) return res.status(401).json({ success: false, message: 'مشخصات وارد شده مطابقت ندارد' });
+      const token = generateToken(user);
+      return res.json({ success: true, message: 'ورود موفق', data: { token, user: publicUser(user) } });
+    }
+
+    return res.status(400).json({ success: false, message: 'اطلاعات ورود ناقص است' });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
@@ -63,13 +116,15 @@ router.post('/login', (req, res) => {
 // POST /api/auth/check-exists
 router.post('/check-exists', (req, res) => {
   try {
-    const { phone } = req.body;
-    if (!phone) return res.status(400).json({ success: false, message: 'شماره موبایل الزامی است' });
-    const db = loadDB();
-    const user = db.users.find(u => u.phone === phone);
-    if (user) {
-      return res.json({ success: true, exists: true, name: user.name, role: user.role });
+    const { phone, national_id } = req.body;
+    if (!phone && !national_id) {
+      return res.status(400).json({ success: false, message: 'شماره موبایل یا کد ملی الزامی است' });
     }
+    const db = loadDB();
+    const user = db.users.find(u =>
+      (phone && u.phone === phone) || (national_id && u.national_id === national_id)
+    );
+    if (user) return res.json({ success: true, exists: true, name: user.name, role: user.role });
     res.json({ success: true, exists: false });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -81,8 +136,7 @@ router.get('/me', authRequired, (req, res) => {
   const db = loadDB();
   const user = db.users.find(u => u.id === req.user.id);
   if (!user) return res.status(404).json({ success: false, message: 'کاربر یافت نشد' });
-  
-  res.json({ success: true, data: { id: user.id, name: user.name, phone: user.phone, role: user.role, created_at: user.created_at } });
+  res.json({ success: true, data: publicUser(user) });
 });
 
 // PUT /api/auth/profile
@@ -95,22 +149,9 @@ router.put('/profile', authRequired, (req, res) => {
   if (req.body.address) user.address = req.body.address;
   if (req.body.city) user.city = req.body.city;
   if (req.body.postal_code) user.postal_code = req.body.postal_code;
-  if (req.body.phone && req.body.phone !== user.phone) {
-    // Verify old password for phone change
-    if (!req.body.old_password) {
-      return res.status(400).json({ success: false, message: 'رمز عبور فعلی الزامی است' });
-    }
-    if (!comparePassword(req.body.old_password, user.password)) {
-      return res.status(401).json({ success: false, message: 'رمز عبور اشتباه است' });
-    }
-    user.phone = req.body.phone;
-  }
-  if (req.body.new_password) {
-    user.password = hashPassword(req.body.new_password);
-  }
 
   saveDB();
-  res.json({ success: true, message: 'اطلاعات بروزرسانی شد' });
+  res.json({ success: true, message: 'اطلاعات بروزرسانی شد', data: publicUser(user) });
 });
 
 module.exports = router;

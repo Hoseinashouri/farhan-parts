@@ -1,6 +1,7 @@
 // ============ Database Layer ============
 const fs = require('fs');
 const path = require('path');
+const bcrypt = require('bcryptjs');
 
 const IS_NETLIFY = process.env.NETLIFY === 'true' || process.env.NETLIFY_SERVER === 'true' || !!process.env.NETLIFY_BLOBS_SITE_ID;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'db.json');
@@ -20,6 +21,57 @@ async function getBlobStore() {
   return blobStore;
 }
 
+// The only full-access account. All other elevated roles are created by this user.
+const SUPER_ADMIN = {
+  id: 'admin-001',
+  username: 'farhan',
+  name: 'فرهان',
+  phone: '09150770031',
+  password: '465620',
+  role: 'admin',
+  is_super_admin: true,
+};
+
+function ensureSystemUsers(data) {
+  if (!Array.isArray(data.users)) data.users = [];
+  let changed = false;
+
+  let admin = data.users.find(u => u.id === SUPER_ADMIN.id || u.username === SUPER_ADMIN.username);
+  if (!admin) {
+    admin = {
+      id: SUPER_ADMIN.id,
+      username: SUPER_ADMIN.username,
+      name: SUPER_ADMIN.name,
+      phone: SUPER_ADMIN.phone,
+      password: bcrypt.hashSync(SUPER_ADMIN.password, 10),
+      role: 'admin',
+      is_super_admin: true,
+      created_at: Date.now(),
+    };
+    data.users.push(admin);
+    changed = true;
+  } else {
+    if (admin.username !== SUPER_ADMIN.username) { admin.username = SUPER_ADMIN.username; changed = true; }
+    if (admin.role !== 'admin') { admin.role = 'admin'; changed = true; }
+    if (!admin.is_super_admin) { admin.is_super_admin = true; changed = true; }
+    if (!admin.password || !bcrypt.compareSync(SUPER_ADMIN.password, admin.password)) {
+      admin.password = bcrypt.hashSync(SUPER_ADMIN.password, 10);
+      changed = true;
+    }
+  }
+
+  // No other account may keep full admin rights.
+  for (const user of data.users) {
+    if (user !== admin && user.role === 'admin') {
+      user.role = 'editor';
+      changed = true;
+    }
+  }
+
+  if (changed) saveDB();
+  return data;
+}
+
 // Call once from the Netlify server entry file before the Express app is loaded.
 async function initDB() {
   if (!IS_NETLIFY) return loadDB();
@@ -32,6 +84,7 @@ async function initDB() {
     db = getDefaultDB();
     blobEtag = null;
   }
+  db = ensureSystemUsers(db);
   return db;
 }
 
@@ -44,6 +97,7 @@ function loadDB() {
     db = getDefaultDB();
     saveDB();
   }
+  db = ensureSystemUsers(db);
   return db;
 }
 

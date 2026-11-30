@@ -8,7 +8,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'frhan-secret-key';
 
 function generateToken(user) {
   return jwt.sign(
-    { id: user.id, phone: user.phone, name: user.name, role: user.role || 'customer' },
+    { id: user.id, username: user.username || '', phone: user.phone, name: user.name, role: user.role || 'customer' },
     JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
   );
@@ -52,4 +52,15 @@ function isAdmin(req, res, next) {
   next();
 }
 
-module.exports = { generateToken, verifyToken, authRequired, hashPassword, comparePassword, isAdmin };
+function isSuperAdmin(req, res, next) {
+  if (req.user?.id !== 'admin-001' && req.user?.username !== 'farhan') {
+    return res.status(403).json({ success: false, message: 'فقط مدیر کل می‌تواند کاربران ویژه ایجاد کند' });
+  }
+  next();
+}
+
+function isSuperAdminUser(user) {
+  return !!user && (user.id === 'admin-001' || user.username === 'farhan');
+}
+
+module.exports = { generateToken, verifyToken, authRequired, hashPassword, comparePassword, isAdmin, isSuperAdmin, isSuperAdminUser };

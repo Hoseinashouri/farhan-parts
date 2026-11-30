@@ -249,12 +249,19 @@
   </footer>
 
   <script src="js/main.js?v=22"></script>
-  <script src="js/cart.js?v=8"></script>
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/cart.js?v=9"></script>
   <script src="js/payment.js?v=1"></script>
   <script>
     function notify(message, type = 'error') {
       if (typeof showToast === 'function') showToast(message, type);
       else alert(message);
+    }
+
+    function checkoutAccess() {
+      if (typeof isLoggedIn === 'function' && isLoggedIn()) return true;
+      location.href = 'login.html?next=checkout.html';
+      return false;
     }
 
     function selectedPaymentMethod() {
@@ -375,6 +382,7 @@
     }
 
     async function placeOrder() {
+      if (!checkoutAccess()) return;
       const cart = getCart();
       if (cart.length === 0) { notify('سبد خرید شما خالی است!'); return; }
 
@@ -449,6 +457,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       updateCartUI();
       const returned = handlePaymentReturn();
+      if (!returned && !checkoutAccess()) return;
       if (!returned || FPPay.getLastOrder()?.status !== 'processing') renderCheckout();
     });
   </script>

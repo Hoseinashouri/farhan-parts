@@ -27,6 +27,26 @@ function getUserRole() {
   return user?.role || 'customer';
 }
 
+function getAuthToken() {
+  return localStorage.getItem('fp_token') || '';
+}
+
+function isLoggedIn() {
+  return !!(getAuthToken() && getAuthUser());
+}
+
+function isSuperAdmin() {
+  const user = getAuthUser();
+  return !!user && (user.role === 'admin' || user.username === 'farhan');
+}
+
+function requireAuth(next) {
+  if (isLoggedIn()) return true;
+  const target = next || (location.pathname.endsWith('checkout.html') ? 'checkout.html' : location.pathname.split('/').pop() || 'index.html');
+  location.href = 'login.html?next=' + encodeURIComponent(target);
+  return false;
+}
+
 function isAdmin() {
   return getUserRole() === 'admin';
 }
@@ -48,7 +68,7 @@ function updateAuthUI() {
   
   // Show/hide admin button
   if (adminBtn) {
-    adminBtn.style.display = (user && user.role === 'admin') ? 'flex' : 'none';
+    adminBtn.style.display = isSuperAdmin() ? 'flex' : 'none';
   }
 
   if (!loginBtn) return;
@@ -76,7 +96,7 @@ function updateAuthUI() {
           <span style="display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:${roleColor[user.role] || '#f59e0b'}20;color:${roleColor[user.role] || '#f59e0b'}">${roleLabels[user.role] || 'مشتری'}</span>
         </div>
         <a href="account.html" data-dd-link style="display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:8px;transition:all 0.2s">👤 حساب کاربری</a>
-        ${user.role === 'admin' ? '<a href="admin/" data-dd-link style="display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:8px;margin-top:2px">⚙️ پنل مدیریت</a>' : ''}
+        ${isSuperAdmin() ? '<a href="admin/" data-dd-link style="display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;color:var(--text-secondary);text-decoration:none;border-radius:8px;margin-top:2px">⚙️ پنل مدیریت</a>' : ''}
         <button onclick="handleLogout()" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;font-size:13px;color:#ef4444;border:none;background:none;cursor:pointer;border-radius:8px;text-align:right;margin-top:4px">🚪 خروج از حساب</button>
       `;
       document.body.appendChild(dropdown);
@@ -107,18 +127,18 @@ function handleLogout() {
 }
 
 // API functions
-async function apiLogin(phone, password) {
+async function apiLogin(payload) {
   const r = await fetch('/api/auth/login', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ phone, password })
+    body: JSON.stringify(payload)
   });
   return await r.json();
 }
 
-async function apiRegister(name, phone, password) {
+async function apiRegister(national_id, phone, email) {
   const r = await fetch('/api/auth/register', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ name, phone, password })
+    body: JSON.stringify({ national_id, phone, email })
   });
   return await r.json();
 }
