@@ -84,45 +84,44 @@
 
     <!-- Login Form -->
     <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
-      <div class="login-mode">
-        <button type="button" id="modeCustomer" class="active" onclick="setLoginMode('customer')">👤 ورود مشتری</button>
-        <button type="button" id="modeStaff" onclick="setLoginMode('staff')">🔐 ورود پرسنل</button>
+      <div class="field-group">
+        <label class="field-label">شماره همراه</label>
+        <input type="tel" id="loginPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required autocomplete="tel" autofocus>
       </div>
-
-      <div id="customerLoginFields">
-        <div class="field-group">
-          <label class="field-label">کد ملی</label>
-          <input type="text" id="loginNationalId" class="field-input" placeholder="کد ملی ۱۰ رقمی" maxlength="10" inputmode="numeric" required autofocus>
-        </div>
-        <div class="field-group">
-          <label class="field-label">شماره همراه</label>
-          <input type="tel" id="loginPhone" class="field-input" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxlength="11" required>
-        </div>
-        <div class="field-group">
-          <label class="field-label">ایمیل</label>
-          <input type="email" id="loginEmail" class="field-input" placeholder="name@example.com" required>
-        </div>
+      <div class="field-group password-toggle">
+        <label class="field-label">رمز عبور</label>
+        <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" required autocomplete="current-password">
+        <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
       </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">ورود به حساب</button>
 
-      <div id="staffLoginFields" style="display:none">
+      <button type="button" class="btn btn-outline btn-block" id="adminBtnLogin" onclick="toggleAdminLogin()" style="margin-top:12px">👑 ورود مدیر</button>
+      <div id="adminLoginFields" style="display:none;margin-top:16px;padding:16px;border:1px solid var(--border-color);border-radius:var(--radius-md)">
         <div class="field-group">
-          <label class="field-label">نام کاربری</label>
-          <input type="text" id="loginUsername" class="field-input" placeholder="نام کاربری پرسنل" autocomplete="username">
+          <label class="field-label">نام کاربری مدیر</label>
+          <input type="text" id="adminUsername" class="field-input" placeholder="farhan" autocomplete="username">
         </div>
         <div class="field-group password-toggle">
-          <label class="field-label">رمز عبور</label>
-          <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" autocomplete="current-password">
-          <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
+          <label class="field-label">رمز عبور مدیر</label>
+          <input type="password" id="adminPassword" class="field-input" placeholder="رمز عبور" autocomplete="current-password">
+          <button type="button" onclick="togglePassword('adminPassword', this)">👁️</button>
         </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="handleAdminLogin(event)">ورود به پنل مدیریت</button>
       </div>
-
-      <p class="auth-note">برای خرید و پیگیری سفارش، ثبت نام با کد ملی، شماره همراه و ایمیل الزامی است.</p>
-      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">ورود به حساب</button>
     </form>
 
     <!-- Register Form -->
     <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
-      <p class="auth-note">فقط سه فیلد زیر ثبت میشود. پس از ثبت نام میتوانید خرید خود را تکمیل کنید.</p>
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label">نام</label>
+          <input type="text" id="regName" class="field-input" placeholder="نام" required minlength="2">
+        </div>
+        <div class="field-group">
+          <label class="field-label">نام خانوادگی</label>
+          <input type="text" id="regFamily" class="field-input" placeholder="نام خانوادگی" required minlength="2">
+        </div>
+      </div>
       <div class="field-group">
         <label class="field-label">کد ملی</label>
         <input type="text" id="regNationalId" class="field-input" placeholder="کد ملی ۱۰ رقمی" maxlength="10" inputmode="numeric" required>
@@ -134,6 +133,35 @@
       <div class="field-group">
         <label class="field-label">ایمیل</label>
         <input type="email" id="regEmail" class="field-input" placeholder="name@example.com" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label">استان</label>
+        <select id="regProvince" class="field-input" required>
+          <option value="">انتخاب استان...</option>
+          <option value="خراسان رضوی">خراسان رضوی</option>
+          <option value="تهران">تهران</option>
+          <option value="اصفهان">اصفهان</option>
+          <option value="فارس">فارس</option>
+          <option value="خوزستان">خوزستان</option>
+          <option value="مازندران">مازندران</option>
+          <option value="گیلان">گیلان</option>
+          <option value="آذربایجان شرقی">آذربایجان شرقی</option>
+          <option value="آذربایجان غربی">آذربایجان غربی</option>
+          <option value="کرمان">کرمان</option>
+          <option value="سایر">سایر استانها</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="field-group password-toggle">
+          <label class="field-label">رمز عبور</label>
+          <input type="password" id="regPassword" class="field-input" placeholder="حداقل ۶ کاراکتر" required minlength="6">
+          <button type="button" onclick="togglePassword('regPassword', this)">👁️</button>
+        </div>
+        <div class="field-group password-toggle">
+          <label class="field-label">تکرار رمز</label>
+          <input type="password" id="regConfirm" class="field-input" placeholder="تکرار رمز" required minlength="6">
+          <button type="button" onclick="togglePassword('regConfirm', this)">👁️</button>
+        </div>
       </div>
       <button type="submit" class="btn btn-primary btn-block btn-lg" id="regBtn">ثبت نام</button>
     </form>
@@ -163,27 +191,13 @@
   const params = new URLSearchParams(location.search);
   const requestedNext = params.get('next') || params.get('redirect') || 'index.html';
   const nextUrl = /^(\/|[A-Za-z0-9_.-]+\.html)/.test(requestedNext) ? requestedNext : 'index.html';
-  let loginMode = 'customer';
-
-  function setLoginMode(mode) {
-    loginMode = mode;
-    document.getElementById('modeCustomer').classList.toggle('active', mode === 'customer');
-    document.getElementById('modeStaff').classList.toggle('active', mode === 'staff');
-    document.getElementById('customerLoginFields').style.display = mode === 'customer' ? '' : 'none';
-    document.getElementById('staffLoginFields').style.display = mode === 'staff' ? '' : 'none';
-    ['loginNationalId', 'loginPhone', 'loginEmail'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.required = mode === 'customer';
-    });
-    ['loginUsername', 'loginPass'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.required = mode === 'staff';
-    });
-  }
 
   function switchTab(tab) {
     document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
     document.getElementById('loginForm').classList.toggle('active', tab === 'login');
     document.getElementById('registerForm').classList.toggle('active', tab === 'register');
     document.getElementById('authSubtitle').textContent = tab === 'login' ? 'به حساب خود وارد شوید' : 'حساب جدید بسازید';
+    if (tab === 'login') document.getElementById('adminLoginFields').style.display = 'none';
   }
 
   function togglePassword(inputId, btn) {
@@ -192,75 +206,83 @@
     else { inp.type = 'password'; btn.textContent = '👁️'; }
   }
 
-  function saveSession(d) {
+  function toggleAdminLogin() {
+    const box = document.getElementById('adminLoginFields');
+    const open = box.style.display === 'none';
+    box.style.display = open ? '' : 'none';
+    document.getElementById('adminBtnLogin').textContent = open ? '👑 بستن ورود مدیر' : '👑 ورود مدیر';
+    if (open) document.getElementById('adminUsername').focus();
+  }
+
+  function saveSession(d, goAdmin) {
     localStorage.setItem('farhan_auth', JSON.stringify(d.data.user));
     localStorage.setItem('fp_token', d.data.token);
     if (d.data.user.role === 'admin') localStorage.setItem('admin_token', d.data.token);
+    if (goAdmin) location.href = 'admin/index.html';
+    else location.href = nextUrl;
   }
 
   async function handleLogin(e) {
     e.preventDefault();
     const btn = document.getElementById('loginBtn');
-    const payload = loginMode === 'staff'
-      ? { username: document.getElementById('loginUsername').value.trim(), password: document.getElementById('loginPass').value }
-      : {
-          national_id: document.getElementById('loginNationalId').value.trim(),
-          phone: document.getElementById('loginPhone').value.trim(),
-          email: document.getElementById('loginEmail').value.trim()
-        };
-
+    const phone = document.getElementById('loginPhone').value.trim();
+    const password = document.getElementById('loginPass').value;
     btn.disabled = true; btn.innerHTML = '⏳ بررسی...';
     try {
       const r = await fetch('/api/auth/login', {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ phone, password })
       });
       const d = await r.json();
-      if (d.success) {
-        saveSession(d);
-        showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success');
-        setTimeout(() => window.location.href = nextUrl, 700);
-      } else {
-        showToast(d.message || 'خطا در ورود', 'error');
-      }
-    } catch (err) {
-      showToast('خطا در ارتباط با سرور', 'error');
-    }
+      if (d.success) { showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success'); setTimeout(() => saveSession(d, false), 500); }
+      else showToast(d.message || 'خطا در ورود', 'error');
+    } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ورود به حساب';
+  }
+
+  async function handleAdminLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('adminUsername').value.trim();
+    const password = document.getElementById('adminPassword').value;
+    if (!username || !password) { showToast('نام کاربری و رمز عبور مدیر را وارد کنید', 'error'); return; }
+    try {
+      const r = await fetch('/api/auth/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ username, password })
+      });
+      const d = await r.json();
+      if (d.success && d.data.user.role === 'admin') { showToast('ورود مدیر موفق', 'success'); setTimeout(() => saveSession(d, true), 500); }
+      else showToast(d.message || 'دسترسی غیرمجاز', 'error');
+    } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
   }
 
   async function handleRegister(e) {
     e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const family = document.getElementById('regFamily').value.trim();
     const national_id = document.getElementById('regNationalId').value.trim();
     const phone = document.getElementById('regPhone').value.trim();
     const email = document.getElementById('regEmail').value.trim();
+    const province = document.getElementById('regProvince').value;
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+    if (password !== confirm) { showToast('رمز عبور و تکرار آن مطابقت ندارند', 'error'); return; }
     const btn = document.getElementById('regBtn');
-
     btn.disabled = true; btn.innerHTML = '⏳ ثبت...';
     try {
       const r = await fetch('/api/auth/register', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ national_id, phone, email })
+        body: JSON.stringify({ name: name + ' ' + family, national_id, phone, email, province, password })
       });
       const d = await r.json();
-      if (d.success) {
-        saveSession(d);
-        showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success');
-        setTimeout(() => window.location.href = nextUrl, 700);
-      } else {
-        showToast(d.message || 'خطا در ثبت نام', 'error');
-      }
-    } catch (err) {
-      showToast('خطا در ارتباط با سرور', 'error');
-    }
+      if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); setTimeout(() => saveSession(d, false), 500); }
+      else showToast(d.message || 'خطا در ثبت نام', 'error');
+    } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ثبت نام';
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    setLoginMode('customer');
-    updateCartUI();
-  });
-</script>
-<style>
+  document.addEventListener('DOMContentLoaded', () => updateCartUI());
+</script><style>
   .form-divider { text-align:center; margin:20px 0; position:relative; }
   .form-divider::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--border-color); }
   .form-divider span { background:var(--bg-card); padding:0 12px; position:relative; color:var(--text-muted); font-size:13px; }

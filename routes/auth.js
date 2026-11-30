@@ -31,14 +31,18 @@ function publicUser(user) {
     phone: user.phone || '',
     national_id: user.national_id || '',
     email: user.email || '',
+    province: user.province || '',
     role: user.role || 'customer',
   };
 }
 
-// POST /api/auth/register — customers register with national ID, phone and email only.
+// POST /api/auth/register — customers register with their details and a password.
 router.post('/register', (req, res) => {
   try {
-    const { national_id, phone, email } = req.body;
+    const { name, national_id, phone, email, province, password } = req.body;
+    if (!name || String(name).trim().length < 2) {
+      return res.status(400).json({ success: false, message: 'نام و نام خانوادگی الزامی است' });
+    }
     if (!validNationalId(national_id)) {
       return res.status(400).json({ success: false, message: 'کد ملی معتبر نیست' });
     }
@@ -48,10 +52,13 @@ router.post('/register', (req, res) => {
     if (!validEmail(email)) {
       return res.status(400).json({ success: false, message: 'ایمیل معتبر نیست' });
     }
+    if (!password || String(password).length < 6) {
+      return res.status(400).json({ success: false, message: 'رمز عبور حداقل ۶ کاراکتر است' });
+    }
 
     const db = loadDB();
     const duplicate = db.users.find(u =>
-      u.phone === phone || u.national_id === national_id || (u.email || '').toLowerCase() === email.toLowerCase()
+      u.phone === phone || u.national_id === national_id || (u.email || '').toLowerCase() === String(email).toLowerCase()
     );
     if (duplicate) {
       return res.status(409).json({ success: false, message: 'این مشخصات قبلاً ثبت شده است' });
@@ -60,10 +67,12 @@ router.post('/register', (req, res) => {
     const user = {
       id: 'CUST-' + Date.now().toString(),
       username: '',
-      name: String(email).split('@')[0] || 'مشتری',
+      name: String(name).trim(),
       phone,
       national_id,
       email,
+      province: province || '',
+      password: hashPassword(String(password)),
       role: 'customer',
       created_at: Date.now(),
     };
@@ -78,8 +87,9 @@ router.post('/register', (req, res) => {
 });
 
 // POST /api/auth/login
-// - staff: { username, password } or { phone, password }
-// - customer: { national_id, phone, email }
+// - main form: { phone, password }
+// - admin button: { username, password }
+// - legacy customer: { national_id, phone, email }
 router.post('/login', (req, res) => {
   try {
     const db = loadDB();
@@ -91,7 +101,7 @@ router.post('/login', (req, res) => {
         (username && u.username === username) || (!username && u.phone === phone)
       );
       if (!user || !user.password || !comparePassword(password, user.password)) {
-        return res.status(401).json({ success: false, message: 'نام کاربری یا رمز عبور اشتباه است' });
+        return res.status(401).json({ success: false, message: 'شماره همراه یا رمز عبور اشتباه است' });
       }
       const token = generateToken(user);
       return res.json({ success: true, message: 'ورود موفق', data: { token, user: publicUser(user), login: String(loginName) } });
