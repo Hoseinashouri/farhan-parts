@@ -32,6 +32,9 @@ function publicUser(user) {
     national_id: user.national_id || '',
     email: user.email || '',
     province: user.province || '',
+    address: user.address || '',
+    city: user.city || '',
+    postal_code: user.postal_code || '',
     role: user.role || 'customer',
   };
 }
@@ -39,7 +42,7 @@ function publicUser(user) {
 // POST /api/auth/register — customers register with their details and a password.
 router.post('/register', (req, res) => {
   try {
-    const { name, national_id, phone, email, province, password } = req.body;
+    const { name, national_id, phone, email, province, address, postal_code, password } = req.body;
     if (!name || String(name).trim().length < 2) {
       return res.status(400).json({ success: false, message: 'نام و نام خانوادگی الزامی است' });
     }
@@ -72,6 +75,8 @@ router.post('/register', (req, res) => {
       national_id,
       email,
       province: province || '',
+      address: address || '',
+      postal_code: postal_code || '',
       password: hashPassword(String(password)),
       role: 'customer',
       created_at: Date.now(),

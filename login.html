@@ -54,7 +54,7 @@
     <div class="header-top">
       <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
       <div class="header-actions">
-        <button class="header-btn" id="loginBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button class="header-btn" id="headerLoginBtn" onclick="document.getElementById('loginPhone').focus();document.querySelector('.auth-card').scrollIntoView({behavior:'smooth',block:'start'})" title="ورود / ثبت نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
         <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
         <button class="header-btn" onclick="window.location.href='checkout.html'">🛒<span class="badge-count" id="cartCount">0</span></button>
       </div>
@@ -93,7 +93,7 @@
         <input type="password" id="loginPass" class="field-input" placeholder="رمز عبور" required autocomplete="current-password">
         <button type="button" onclick="togglePassword('loginPass', this)">👁️</button>
       </div>
-      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">ورود به حساب</button>
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">ورود به حساب</button>
 
       <button type="button" class="btn btn-outline btn-block" id="adminBtnLogin" onclick="toggleAdminLogin()" style="margin-top:12px">👑 ورود مدیر</button>
       <div id="adminLoginFields" style="display:none;margin-top:16px;padding:16px;border:1px solid var(--border-color);border-radius:var(--radius-md)">
@@ -150,6 +150,14 @@
           <option value="کرمان">کرمان</option>
           <option value="سایر">سایر استانها</option>
         </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">آدرس</label>
+        <input type="text" id="regAddress" class="field-input" placeholder="آدرس کامل" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label">کد پستی</label>
+        <input type="text" id="regPostal" class="field-input" placeholder="۱۰ رقمی" maxlength="10" inputmode="numeric" required>
       </div>
       <div class="form-row">
         <div class="field-group password-toggle">
@@ -211,7 +219,10 @@
     const open = box.style.display === 'none';
     box.style.display = open ? '' : 'none';
     document.getElementById('adminBtnLogin').textContent = open ? '👑 بستن ورود مدیر' : '👑 ورود مدیر';
-    if (open) document.getElementById('adminUsername').focus();
+    if (open) {
+      document.getElementById('adminUsername').focus();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   function saveSession(d, goAdmin) {
@@ -224,7 +235,7 @@
 
   async function handleLogin(e) {
     e.preventDefault();
-    const btn = document.getElementById('loginBtn');
+    const btn = document.getElementById('loginSubmitBtn');
     const phone = document.getElementById('loginPhone').value.trim();
     const password = document.getElementById('loginPass').value;
     btn.disabled = true; btn.innerHTML = '⏳ بررسی...';
@@ -264,6 +275,8 @@
     const phone = document.getElementById('regPhone').value.trim();
     const email = document.getElementById('regEmail').value.trim();
     const province = document.getElementById('regProvince').value;
+    const address = document.getElementById('regAddress').value.trim();
+    const postal_code = document.getElementById('regPostal').value.trim();
     const password = document.getElementById('regPassword').value;
     const confirm = document.getElementById('regConfirm').value;
     if (password !== confirm) { showToast('رمز عبور و تکرار آن مطابقت ندارند', 'error'); return; }
@@ -272,7 +285,7 @@
     try {
       const r = await fetch('/api/auth/register', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ name: name + ' ' + family, national_id, phone, email, province, password })
+        body: JSON.stringify({ name: name + ' ' + family, national_id, phone, email, province, address, postal_code, password })
       });
       const d = await r.json();
       if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); setTimeout(() => saveSession(d, false), 500); }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'farhan-parts-v18';
+const CACHE_NAME = 'farhan-parts-v19';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
