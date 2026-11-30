@@ -17,7 +17,7 @@ globalThis.__farhanPartsDeps = {
 
 // Load persisted store data from Netlify Blobs before the app accepts traffic.
 await initDB();
-app.ensureAdmin();
+// models/db.js creates and repairs the single super-admin account on load.
 
 onShutdown(async ({ drained }) => {
   await drained;
