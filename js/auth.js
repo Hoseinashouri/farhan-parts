@@ -116,6 +116,23 @@ function updateAuthUI() {
 
   document.getElementById('userDropdown')?.remove();
 
+  const adminHeaderBtn = document.getElementById('adminHeaderBtn');
+  if (adminHeaderBtn) {
+    adminHeaderBtn.style.display = isSuperAdmin() ? 'flex' : 'none';
+  } else if (isSuperAdmin()) {
+    const actions = document.querySelector('.header-actions');
+    if (actions) {
+      const btn = document.createElement('a');
+      btn.href = 'admin/login.html';
+      btn.id = 'adminHeaderBtn';
+      btn.className = 'header-btn admin-header-btn';
+      btn.title = 'ورود مدیر';
+      btn.style.display = 'flex';
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`;
+      actions.appendChild(btn);
+    }
+  }
+
   if (loginBtn) {
     loginBtn.removeAttribute('onclick');
     loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;

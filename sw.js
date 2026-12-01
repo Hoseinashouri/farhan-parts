@@ -1,4 +1,4 @@
-const CACHE_NAME = 'farhan-parts-v23';
+const CACHE_NAME = 'farhan-parts-v25';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -15,7 +15,7 @@ const STATIC_ASSETS = [
   '/credit.html',
   '/wishlist.html',
   '/track-order.html',
-  '/css/main.css?v=40',
+  '/css/main.css?v=41',
   '/css/swiper-bundle.min.css',
   '/css/vazirmatn.css',
   '/css/fonts/vazirmatn-arabic.woff2',
@@ -26,7 +26,7 @@ const STATIC_ASSETS = [
   '/js/menu-toggle.js',
   '/js/cart.js?v=11',
   '/js/payment.js?v=1',
-  '/js/auth.js?v=10',
+  '/js/auth.js?v=11',
   '/data/products.json',
   '/data/categories.json',
 ];
