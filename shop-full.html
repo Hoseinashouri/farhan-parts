@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <script src="js/ga-inline.js?v=1"></script>
   <script src="js/numbers.js?v=1"></script>
-  <link rel="stylesheet" href="css/main.css?v=37">
+  <link rel="stylesheet" href="css/main.css?v=38">
   <link rel="stylesheet" href="css/vazirmatn.css">
   <style>
     /* منو کمی به سمت راست (غیروسط) در صفحات پهن */
@@ -332,7 +332,7 @@
 
 <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
 
-<script src="js/main.js?v=22"></script>
+<script src="js/main.js?v=23"></script>
 <script src="js/auth.js?v=9"></script>
 <script src="js/cart.js?v=11"></script>
 <script>
@@ -533,13 +533,18 @@
       if (typeof productsData !== 'undefined' && productsData) {
         productsData.products = allProducts;
       }
-      const urlCat = new URLSearchParams(location.search).get('cat');
-      if (urlCat && CATS.some(c => c.id === urlCat)) currentCats = [urlCat];
+      const params = new URLSearchParams(location.search);
+      const urlCat = params.get('cat');
+      if (urlCat) currentCats = urlCat.split(',').map(s => s.trim()).filter(id => CATS.some(c => c.id === id));
+      const urlBrand = params.get('brand');
+      if (urlBrand) selectedBrands = urlBrand.split(',').map(s => s.trim()).filter(Boolean);
+      const urlCar = params.get('car') || params.get('model');
+      if (urlCar) selectedCars = urlCar.split(',').map(s => s.trim()).filter(Boolean);
       renderCatFilters();
       renderBrandFilters();
       renderCarFilters();
       renderPriceFilters();
-      currentSearch = (new URLSearchParams(location.search).get('q') || '').trim();
+      currentSearch = (params.get('q') || '').trim();
       const searchEl = document.getElementById('searchInput');
       if (searchEl) searchEl.value = currentSearch;
       displayedCount = 0;

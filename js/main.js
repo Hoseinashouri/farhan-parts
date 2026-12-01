@@ -66,6 +66,7 @@ async function loadAllData() {
     
     initCarFilter();
     initSearch();
+    initQuickSearch();
   } catch(e) {
     console.error('loadAllData error:', e);
   }
@@ -772,6 +773,62 @@ function filterByCar() {
   window.location.href = `shop-full.html?${params.toString()}`;
 }
 
+function initQuickSearch() {
+  const form = document.getElementById('quickSearchForm');
+  if (!form || form.dataset.ready) return;
+  form.dataset.ready = '1';
+
+  const catSel = document.getElementById('qsCategory');
+  const brandSel = document.getElementById('qsBrand');
+  const carSel = document.getElementById('qsCar');
+
+  const cats = Array.isArray(productsData?.categories) ? productsData.categories : [];
+  const catSource = cats.length ? cats : [
+    { id: 'brakes', name: 'ترمز' }, { id: 'suspension', name: 'جلوبندی و تعلیق' },
+    { id: 'engine', name: 'موتوری' }, { id: 'electric', name: 'قطعات برقی' },
+    { id: 'filters', name: 'فیلترها' }, { id: 'cooling', name: 'خنک کننده' }
+  ];
+  catSource.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id || '';
+    opt.textContent = c.name || c.id;
+    catSel.appendChild(opt);
+  });
+
+  const brands = [...new Set((productsData?.products || []).map(p => p.brand).filter(Boolean))]
+    .sort((a, b) => String(a).localeCompare(String(b), 'fa'));
+  brands.forEach(b => {
+    const opt = document.createElement('option');
+    opt.value = b;
+    opt.textContent = b;
+    brandSel.appendChild(opt);
+  });
+
+  const cars = [...new Set((productsData?.products || []).flatMap(p => p.compatible_cars || []).filter(Boolean))]
+    .sort((a, b) => String(a).localeCompare(String(b), 'fa'));
+  cars.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    carSel.appendChild(opt);
+  });
+}
+
+function submitQuickSearch(e) {
+  e.preventDefault();
+  const params = new URLSearchParams();
+  const q = document.getElementById('qsQuery')?.value.trim();
+  const cat = document.getElementById('qsCategory')?.value;
+  const brand = document.getElementById('qsBrand')?.value;
+  const car = document.getElementById('qsCar')?.value;
+  if (q) params.set('q', q);
+  if (cat) params.set('cat', cat);
+  if (brand) params.set('brand', brand);
+  if (car) params.set('car', car);
+  window.location.href = 'shop-full.html' + (params.toString() ? '?' + params.toString() : '');
+  return false;
+}
+
 // ===== Search Autocomplete (anchored dropdown panel) =====
 function initSearch() {
   const input = document.getElementById('searchInput');
@@ -947,7 +1004,7 @@ function initSwiper() {
 // ===== PWA Service Worker Registration =====
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js?v=17')
+    navigator.serviceWorker.register('/sw.js?v=18')
       .then(reg => console.log('SW registered:', reg.scope))
       .catch(err => console.log('SW registration failed:', err));
   });
