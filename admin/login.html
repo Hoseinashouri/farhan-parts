@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,nocache">
+  <meta name="referrer" content="no-referrer">
+  <title>ورود اختصاصی مدیریت | فرهان پارت</title>
+  <link rel="stylesheet" href="../css/main.css?v=40">
+  <link rel="stylesheet" href="../css/vazirmatn.css">
+  <style>
+    body { background: radial-gradient(circle at 20% 20%, rgba(124,58,237,0.13), transparent 45%), var(--bg-primary); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .admin-login-card { width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+    .admin-login-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(124,58,237,0.12); color: #7c3aed; font-size: 12px; font-weight: 800; margin-bottom: 16px; }
+    .admin-login-title { font-size: 24px; font-weight: 900; color: var(--text-primary); margin: 0 0 6px; }
+    .admin-login-desc { color: var(--text-muted); font-size: 13px; margin: 0 0 24px; line-height: 1.8; }
+    .admin-login-field { margin-bottom: 16px; }
+    .admin-login-field label { display: block; font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .admin-login-field input { width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; font-size: 14px; outline: none; }
+    .admin-login-field input:focus { border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,0.12); }
+    .pw-wrap { position: relative; }
+    .pw-wrap button { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
+    .admin-login-actions { display: grid; gap: 10px; margin-top: 24px; }
+    .admin-login-btn { padding: 13px 18px; border-radius: 12px; border: 0; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+    .admin-login-btn.primary { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; }
+    .admin-login-btn.secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-color); }
+    .admin-login-btn:hover { transform: translateY(-2px); }
+    .admin-login-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .admin-login-foot { margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-muted); }
+    .admin-login-foot a { color: var(--accent-primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="admin-login-card">
+    <span class="admin-login-badge">🔒 بخش اختصاصی مدیریت</span>
+    <h1 class="admin-login-title">ورود به پنل مدیریت</h1>
+    <p class="admin-login-desc">این صفحه در منوی عمومی سایت نمایش داده نمی‌شود. فقط حساب مدیر کل مجاز به ورود است.</p>
+    <form id="adminLoginForm" onsubmit="return handleAdminLogin(event)">
+      <div class="admin-login-field">
+        <label for="adminUsername">نام کاربری</label>
+        <input type="text" id="adminUsername" autocomplete="username" placeholder="farhan" required autofocus>
+      </div>
+      <div class="admin-login-field">
+        <label for="adminPassword">رمز عبور</label>
+        <div class="pw-wrap">
+          <input type="password" id="adminPassword" autocomplete="current-password" placeholder="رمز عبور" required>
+          <button type="button" onclick="togglePw(this)" aria-label="نمایش رمز">👁️</button>
+        </div>
+      </div>
+      <div class="admin-login-actions">
+        <button type="button" class="admin-login-btn primary" onclick="loginAs('admin')">👑 مشاهده به عنوان مدیر</button>
+        <button type="button" class="admin-login-btn secondary" onclick="loginAs('user')">👤 مشاهده به عنوان کاربر</button>
+      </div>
+    </form>
+    <div class="admin-login-foot"><a href="../index.html">← بازگشت به سایت</a></div>
+  </main>
+
+  <script>
+    function togglePw(btn) {
+      const input = btn.parentElement.querySelector('input');
+      if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+      else { input.type = 'password'; btn.textContent = '👁️'; }
+    }
+
+    function showToast(message, type) {
+      const el = document.createElement('div');
+      el.textContent = message;
+      el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:' + (type === 'error' ? '#ef4444' : '#22c55e') + ';color:white;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    async function loginAs(mode) {
+      const username = document.getElementById('adminUsername').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      if (!username || !password) { showToast('نام کاربری و رمز عبور را وارد کنید', 'error'); return; }
+      try {
+        const r = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const d = await r.json();
+        if (!d.success || d.data.user.role !== 'admin') {
+          showToast(d.message || 'دسترسی غیرمجاز', 'error');
+          return;
+        }
+        localStorage.setItem('farhan_auth', JSON.stringify(d.data.user));
+        localStorage.setItem('fp_token', d.data.token);
+        localStorage.setItem('admin_token', d.data.token);
+        localStorage.setItem('fp_view_mode', mode);
+        location.href = mode === 'admin' ? 'index.html' : '../index.html';
+      } catch (e) {
+        showToast('خطا در ارتباط با سرور', 'error');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      loginAs('admin');
+      return false;
+    }
+  </script>
+</body>
+</html>

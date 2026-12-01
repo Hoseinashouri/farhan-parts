@@ -7,7 +7,7 @@
   <meta name="description" content="ورود یا ثبت‌نام در فرهان پارت - فروشگاه آنلاین لوازم یدکی خودرو">
   <link rel="manifest" href="manifest.json">
   <script src="js/ga-inline.js?v=1"></script>
-  <link rel="stylesheet" href="css/main.css?v=38">
+  <link rel="stylesheet" href="css/main.css?v=40">
   <link rel="stylesheet" href="css/vazirmatn.css">
   <style>
     .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: radial-gradient(ellipse at 20% 40%, rgba(245,158,11,0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 60%, rgba(59,130,246,0.05) 0%, transparent 50%), var(--bg-primary); }
@@ -55,7 +55,6 @@
       <a href="index.html" class="logo"><div class="logo-icon">F</div><div class="logo-text"><span class="brand-name">فرهان پارت</span><span class="brand-sub">FARHAN PART</span></div></a>
       <div class="header-actions">
         <button class="header-btn" id="headerLoginBtn" onclick="headerPersonClick()" title="حساب کاربری"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
-        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
         <button class="header-btn" onclick="window.location.href='checkout.html'">🛒<span class="badge-count" id="cartCount">0</span></button>
       </div>
     </div>
@@ -95,20 +94,6 @@
       </div>
       <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">ورود به حساب</button>
 
-      <button type="button" class="btn btn-outline btn-block" id="adminBtnLogin" onclick="toggleAdminLogin()" style="margin-top:12px">👑 ورود مدیر</button>
-      <div id="adminLoginFields" style="display:none;margin-top:16px;padding:16px;border:1px solid var(--border-color);border-radius:var(--radius-md)">
-        <div class="field-group">
-          <label class="field-label">نام کاربری مدیر</label>
-          <input type="text" id="adminUsername" class="field-input" placeholder="farhan" autocomplete="username">
-        </div>
-        <div class="field-group password-toggle">
-          <label class="field-label">رمز عبور مدیر</label>
-          <input type="password" id="adminPassword" class="field-input" placeholder="رمز عبور" autocomplete="current-password">
-          <button type="button" onclick="togglePassword('adminPassword', this)">👁️</button>
-        </div>
-        <button type="button" class="btn btn-primary btn-block" onclick="handleAdminLogin(event,'admin')">👑 مشاهده به عنوان مدیر</button>
-        <button type="button" class="btn btn-outline btn-block" onclick="handleAdminLogin(event,'user')" style="margin-top:8px">👤 مشاهده به عنوان کاربر</button>
-      </div>
     </form>
 
     <!-- Register Form -->
@@ -222,7 +207,6 @@
     document.getElementById('loginForm').classList.toggle('active', tab === 'login');
     document.getElementById('registerForm').classList.toggle('active', tab === 'register');
     document.getElementById('authSubtitle').textContent = tab === 'login' ? 'به حساب خود وارد شوید' : 'حساب جدید بسازید';
-    if (tab === 'login') document.getElementById('adminLoginFields').style.display = 'none';
   }
 
   function togglePassword(inputId, btn) {
@@ -231,24 +215,11 @@
     else { inp.type = 'password'; btn.textContent = '👁️'; }
   }
 
-  function toggleAdminLogin() {
-    const box = document.getElementById('adminLoginFields');
-    const open = box.style.display === 'none';
-    box.style.display = open ? '' : 'none';
-    document.getElementById('adminBtnLogin').textContent = open ? '👑 بستن ورود مدیر' : '👑 ورود مدیر';
-    if (open) {
-      document.getElementById('adminUsername').focus();
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-
-  function saveSession(d, target) {
+  function saveSession(d) {
     localStorage.setItem('farhan_auth', JSON.stringify(d.data.user));
     localStorage.setItem('fp_token', d.data.token);
     if (d.data.user.role === 'admin') localStorage.setItem('admin_token', d.data.token);
-    if (target === 'admin') { localStorage.setItem('fp_view_mode', 'admin'); location.href = 'admin/index.html'; }
-    else if (target === 'user') { localStorage.setItem('fp_view_mode', 'user'); location.href = 'index.html'; }
-    else location.href = nextUrl;
+    location.href = nextUrl;
   }
 
   async function handleLogin(e) {
@@ -263,26 +234,10 @@
         body: JSON.stringify({ phone, password })
       });
       const d = await r.json();
-      if (d.success) { showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success'); saveSession(d, null); }
+      if (d.success) { showToast(`سلام ${d.data.user.name || 'کاربر'}! خوش آمدید 👋`, 'success'); saveSession(d); }
       else showToast(d.message || 'خطا در ورود', 'error');
     } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ورود به حساب';
-  }
-
-  async function handleAdminLogin(e, target) {
-    e.preventDefault();
-    const username = document.getElementById('adminUsername').value.trim();
-    const password = document.getElementById('adminPassword').value;
-    if (!username || !password) { showToast('نام کاربری و رمز عبور مدیر را وارد کنید', 'error'); return; }
-    try {
-      const r = await fetch('/api/auth/login', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ username, password })
-      });
-      const d = await r.json();
-      if (d.success && d.data.user.role === 'admin') { showToast('ورود مدیر موفق', 'success'); saveSession(d, target); }
-      else showToast(d.message || 'دسترسی غیرمجاز', 'error');
-    } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
   }
 
   async function handleRegister(e) {
@@ -306,7 +261,7 @@
         body: JSON.stringify({ name: name + ' ' + family, national_id, phone, email, province, address, postal_code, password })
       });
       const d = await r.json();
-      if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); saveSession(d, null); }
+      if (d.success) { showToast('ثبت نام موفق! می‌توانید خرید خود را ادامه دهید 🎉', 'success'); saveSession(d); }
       else showToast(d.message || 'خطا در ثبت نام', 'error');
     } catch (err) { showToast('خطا در ارتباط با سرور', 'error'); }
     btn.disabled = false; btn.innerHTML = 'ثبت نام';

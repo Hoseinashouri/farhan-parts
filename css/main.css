@@ -137,7 +137,7 @@ body { margin: 0; padding: 0; }
 .search-bar input:focus { border-color: var(--accent-primary); background: var(--bg-card); }
 .search-bar .search-submit, .search-bar button:not(.search-filter-btn) { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: var(--accent-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; }
 .search-bar .search-submit svg, .search-bar button:not(.search-filter-btn) svg { width: 16px; height: 16px; }
-.search-bar .search-filter-btn { position: absolute; left: 44px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; font-size: 14px; }
+.search-bar .search-filter-btn { position: absolute; left: 44px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; font-size: 14px; text-decoration: none; }
 .search-bar .search-filter-btn:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
 
 /* ===== Search autocomplete dropdown ===== */
@@ -616,12 +616,12 @@ body.view-as-user [data-admin-only] { display: none !important; }
 }
 
 /* Quick search (home) */
-.quick-search { padding-top: 24px; padding-bottom: 8px; }
+.quick-search { padding-top: 24px; padding-bottom: 8px; scroll-margin-top: 96px; }
 .quick-search-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-sm); }
 .quick-search-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .quick-search-title { font-size: clamp(22px,3vw,30px); font-weight: 900; color: var(--text-primary); margin: 0 0 6px; }
 .quick-search-desc { color: var(--text-muted); font-size: 14px; margin: 0; }
-.quick-search-form { display: grid; grid-template-columns: minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto; gap: 12px; align-items: end; }
+.quick-search-form { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) auto; gap: 12px; align-items: end; }
 .qs-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .qs-field span { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
 .qs-field input, .qs-field select { width: 100%; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-secondary); color: var(--text-primary); font-family: inherit; font-size: 14px; outline: none; transition: var(--transition); }

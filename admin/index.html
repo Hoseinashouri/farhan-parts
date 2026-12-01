@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>پنل مدیریت | فرهان پارت</title>
-  <link rel="stylesheet" href="../css/main.css?v=38">
+  <link rel="stylesheet" href="../css/main.css?v=40">
   <link href="../css/vazirmatn.css" rel="stylesheet">
   <script src="../js/numbers.js?v=1"></script>
-  <script src="../js/auth.js?v=9"></script>
+  <script src="../js/auth.js?v=10"></script>
   <style>
     body { display: flex; min-height: 100vh; background: #f1f5f9; }
     .admin-sidebar { width: 270px; background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); padding: 0; position: fixed; right: 0; top: 0; bottom: 0; overflow-y: auto; z-index: 50; box-shadow: -4px 0 20px rgba(0,0,0,0.15); }
@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let authUser = {};
   try { authUser = JSON.parse(localStorage.getItem('farhan_auth') || '{}'); } catch {}
   const isSuper = authUser.role === 'admin' || authUser.username === 'farhan';
-  if (!token || !isSuper) { window.location.href = '../login.html?next=admin%2Findex.html'; return; }
+  if (!token || !isSuper) { window.location.href = 'login.html'; return; }
   
   // Date
   document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fa-IR', {weekday:'long', year:'numeric', month:'long', day:'numeric'});

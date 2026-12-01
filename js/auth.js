@@ -76,8 +76,6 @@ function setViewMode(mode, silent) {
     return;
   }
 
-  const adminBtn = document.getElementById('adminBtn');
-  if (adminBtn) adminBtn.style.display = (isSuperAdmin() && next === 'admin') ? 'flex' : 'none';
 
   document.querySelectorAll('[data-admin-only]').forEach(el => {
     el.style.display = next === 'user' ? 'none' : '';
@@ -115,10 +113,8 @@ function initViewSwitch() {
 function updateAuthUI() {
   const user = getAuthUser();
   const loginBtn = document.getElementById('loginBtn');
-  const adminBtn = document.getElementById('adminBtn');
 
   document.getElementById('userDropdown')?.remove();
-  if (adminBtn) adminBtn.style.display = isSuperAdmin() ? 'flex' : 'none';
 
   if (loginBtn) {
     loginBtn.removeAttribute('onclick');

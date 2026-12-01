@@ -12,7 +12,7 @@
   <script src="js/ga-inline.js?v=1"></script>
   <script src="js/lazy-load.js?v=1"></script>
   <script src="js/numbers.js?v=1"></script>
-  <link rel="stylesheet" href="css/main.css?v=38">
+  <link rel="stylesheet" href="css/main.css?v=40">
   <link rel="stylesheet" href="css/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/vazirmatn.css">
   <style>
@@ -65,7 +65,7 @@
       </a>
       <div class="search-bar">
         <input type="text" placeholder="دنبال چه قطعه‌ای می‌گردی؟" id="searchInput" autocomplete="off">
-        <button type="button" class="search-filter-btn" aria-label="فیلتر جستجو" onclick="document.getElementById('quickSearch').scrollIntoView({behavior:'smooth',block:'start'})">⚙️</button>
+        <a href="#quickSearch" class="search-filter-btn" aria-label="فیلتر جستجو">⚙️</a>
         <button class="search-submit" aria-label="جستجو">
           <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
@@ -73,9 +73,6 @@
       <div class="header-actions">
         <button class="header-btn" id="loginBtn" title="حساب کاربری" data-tip="ورود / ثبت نام — حساب کاربری">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </button>
-        <button class="header-btn" id="adminBtn" onclick="window.location.href='admin/index.html'" title="پنل مدیریت" data-tip="پنل مدیریت" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
         </button>
         <button class="header-btn" onclick="window.location.href='wishlist.html'" title="علاقه مندی" data-tip="علاقه مندی ها — محصولات ذخیره شده">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -167,28 +164,25 @@
         <div>
           <div class="section-tag" style="margin-bottom:8px">🔎 جستجوی هوشمند</div>
           <h2 class="quick-search-title">قطعه موردنظر خود را سریع پیدا کنید</h2>
-          <p class="quick-search-desc">قبل از جستجو می‌توانید فیلتر ماشین، برند یا دسته‌بندی را انتخاب کنید.</p>
+          <p class="quick-search-desc">خودرو و دسته‌بندی را انتخاب کنید.</p>
         </div>
       </div>
       <form class="quick-search-form" id="quickSearchForm" onsubmit="return submitQuickSearch(event)">
-        <label class="qs-field qs-field-wide">
-          <span>نام قطعه یا کد</span>
-          <input type="search" id="qsQuery" placeholder="مثلاً لنت ترمز، کمک فنر..." autocomplete="off">
+        <label class="qs-field">
+          <span>خودرو</span>
+          <select id="qsCar"><option value="">همه خودروها</option></select>
         </label>
         <label class="qs-field">
           <span>دسته‌بندی</span>
           <select id="qsCategory"><option value="">همه دسته‌ها</option></select>
         </label>
-        <label class="qs-field">
-          <span>برند قطعه</span>
-          <select id="qsBrand"><option value="">همه برندها</option></select>
-        </label>
-        <label class="qs-field">
-          <span>خودرو</span>
-          <select id="qsCar"><option value="">همه خودروها</option></select>
+        <label class="qs-field qs-field-wide">
+          <span>نام قطعه یا کد</span>
+          <input type="search" id="qsQuery" placeholder="مثلاً لنت ترمز، کمک فنر..." autocomplete="off">
         </label>
         <button type="submit" class="btn btn-primary qs-submit">جستجوی کالا</button>
       </form>
+
     </div>
   </div>
 </section>
@@ -408,8 +402,8 @@
 <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">↑</button>
 
 <script src="js/swiper-bundle.min.js"></script>
-<script src="js/main.js?v=23"></script>
-<script src="js/auth.js?v=9"></script>
+<script src="js/main.js?v=24"></script>
+<script src="js/auth.js?v=10"></script>
 <script src="js/cart.js?v=11"></script>
 <script>
   // Init Swiper - single banner
