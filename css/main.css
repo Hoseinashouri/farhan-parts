@@ -348,6 +348,7 @@ body { margin: 0; padding: 0; }
 }
 @media (max-width: 768px) {
   .trust-section { padding: 16px 0; }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
   .trust-card { padding: 10px 6px; }
   .trust-icon { font-size: 20px; margin-bottom: 4px; }
   .trust-title { font-size: 11px; margin-bottom: 2px; }
