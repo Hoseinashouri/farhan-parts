@@ -347,11 +347,11 @@ body { margin: 0; padding: 0; }
   .trust-title { font-size: 13px; }
 }
 @media (max-width: 768px) {
-  .trust-section { padding: 20px 0; }
-  .trust-card { padding: 12px 8px; }
-  .trust-icon { font-size: 22px; margin-bottom: 5px; }
-  .trust-title { font-size: 12px; margin-bottom: 3px; }
-  .trust-desc { font-size: 10px; }
+  .trust-section { padding: 16px 0; }
+  .trust-card { padding: 10px 6px; }
+  .trust-icon { font-size: 20px; margin-bottom: 4px; }
+  .trust-title { font-size: 11px; margin-bottom: 2px; }
+  .trust-desc { font-size: 9px; }
 }
 
 /* ===== Category Showcase ===== */
@@ -611,7 +611,11 @@ body { margin: 0; padding: 0; }
 @media (max-width: 480px) {
   .features-grid, .products-grid { grid-template-columns: 1fr; }
   .logo-text .brand-name { font-size: 18px; }
-  .trust-grid { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .trust-card { padding: 10px 6px; }
+  .trust-icon { font-size: 20px; margin-bottom: 4px; }
+  .trust-title { font-size: 11px; margin-bottom: 2px; }
+  .trust-desc { font-size: 9px; }
   .cat-showcase-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
