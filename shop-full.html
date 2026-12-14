@@ -612,10 +612,14 @@
           '<a class="product-name" href="product.html?id=' + encodeURIComponent(p.id) + '">' + p.name + '</a>' +
           '<div class="product-price"><span class="product-new-price">' + formatPrice(finalPrice) + '</span>' +
           (p.originalPrice && p.discount ? '<span class="product-old-price">' + formatPrice(p.originalPrice) + '</span>' : '') +
-          '<span style="font-size:11px;color:var(--text-muted)">تومان</span></div>' +
-          '<div class="product-stock ' + (p.stock !== false ? 'in-stock' : 'out-stock') + '">' + (p.stock === false ? 'ناموجود' : 'موجود') + '</div>' +
+          (Number(finalPrice||0) > 0 ? '<span style="font-size:11px;color:var(--text-muted)">تومان</span>' : '') + '</div>' +
+          '<div class="product-stock ' + (p.stock !== false ? 'in-stock' : 'out-stock') + '">' + (p.stock !== false ? ('موجود' + (p.stockQty != null ? ' (' + toPersianNum(p.stockQty) + ' عدد)' : '')) : 'ناموجود') + '</div>' +
         '</div>' +
-        '<div class="product-actions"><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();addToCart(\'' + p.id + '\')"' + (p.stock === false ? ' disabled style="opacity:0.4"' : '') + '>افزودن به سبد</button></div>' +
+        '<div class="product-actions">' + (p.stock === false
+            ? '<button class="btn btn-primary btn-sm" disabled style="opacity:0.4">ناموجود</button>'
+            : (Number(p.price || 0) > 0
+              ? '<button class="btn btn-primary btn-sm" onclick="event.stopPropagation();addToCart(\'' + p.id + '\')">افزودن به سبد</button>'
+              : '<a class="btn btn-primary btn-sm" href="tel:09150770031" style="text-decoration:none">تماس بگیرید</a>')) + '</div>' +
       '</div>';
     }).join('');
     const wished = JSON.parse(localStorage.getItem('fp_wishlist') || '[]');

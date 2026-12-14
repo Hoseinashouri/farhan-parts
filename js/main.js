@@ -214,7 +214,7 @@ function createProductCard(p) {
           <span>کد: ${p.sku}</span>
         </div>
         <div class="product-stock ${p.stock !== false ? 'stock-available' : 'stock-unavailable'}">
-          ${p.stock !== false ? '✓ موجود' : '✕ ناموجود'}
+          ${p.stock !== false ? ('✓ موجود' + (p.stockQty != null ? ' (' + toPersianNum(p.stockQty) + ' عدد)' : '')) : '✕ ناموجود'}
         </div>
       </div>
       
@@ -223,11 +223,15 @@ function createProductCard(p) {
           <span class="price-current">${priceStr}</span>
           ${origStr ? `<span class="price-original">${origStr}</span>` : ''}
         </div>
-        ${p.stock !== false ? `
-          <button class="add-to-cart-btn" onclick="addToCart('${p.id}')" title="افزودن به سبد">
+        ${p.stock !== false
+          ? (Number(p.price || 0) > 0
+            ? `<button class="add-to-cart-btn" onclick="addToCart('${p.id}')" title="افزودن به سبد">
             <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="width:18px;height:18px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-        ` : '<button class="btn btn-sm btn-outline" onclick="notifyStock(this,\'${p.id}\')">اطلاع‌رسانی</button>'}
+          </button>`
+            : `<a class="add-to-cart-btn" href="tel:09150770031" title="تماس برای قیمت" style="text-decoration:none;display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 10.81 19.79 19.79 0 01.12 2.16 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+          </a>`)
+          : `<button class="btn btn-sm btn-outline" onclick="notifyStock(this,'${p.id}')">اطلاع‌رسانی</button>`}
       </div>
       
       <div class="product-actions" style="display:flex;gap:6px;padding:0 16px 12px">
@@ -969,7 +973,7 @@ function renderBrands() {
 
 // ===== Utility =====
 function toPersianNum(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
-function formatPrice(price) { return toPersianNum(Number(price || 0).toLocaleString('en-US')) + ' تومان'; }
+function formatPrice(price) { const n = Number(price || 0); if (!n) return 'تماس بگیرید'; return toPersianNum(n.toLocaleString('en-US')) + ' تومان'; }
 
 // ===== Swiper Init (for banners) =====
 function initSwiper() {
