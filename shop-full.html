@@ -558,9 +558,16 @@
     };
     if (Array.isArray(window.__SSR_PRODUCTS__)) { apply(window.__SSR_PRODUCTS__); return; }
     try {
-      const r = await fetch('/api/products?limit=100');
+      const r = await fetch('data/products.json?v=' + Date.now());
+      const d = await r.json();
+      const list = Array.isArray(d) ? d : (d.products || d.data || []);
+      if (list.length) { apply(list); return; }
+    } catch(e) { console.warn('products.json load failed', e); }
+    try {
+      const r = await fetch('/api/products?limit=2000');
       const d = await r.json();
       if (d.success && d.data) apply(d.data);
+      else if (Array.isArray(d)) apply(d);
     } catch(e) { console.error(e); }
   }
 
